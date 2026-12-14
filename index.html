@@ -1595,10 +1595,18 @@ body.calendar-view-fixed .page#pg-cal .month-cal .cm-week .cd>b{top:7px;left:8px
 .wk-h>.ww-week-number-column{display:grid;place-items:center}
 .ww-week-number-desktop{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s3);color:var(--tx2);font-size:11px;font-weight:600;line-height:1;user-select:none}
 .ww-week-number-mobile{display:none}
+.ww-week-toggle-group{display:contents}
 @media(max-width:720px){
-  .cn.ww-has-week-number .seg .ww-week-number-mobile{
+  .cn .ww-week-toggle-group{
+    grid-column:1;display:flex;align-items:center;gap:4px;
+    width:100%;min-width:0
+  }
+  .cn .ww-week-toggle-group .seg{
+    flex:1 1 auto;width:auto;min-width:0;margin:0!important
+  }
+  .cn .ww-week-toggle-group .ww-week-number-mobile{
     display:grid;flex:0 0 30px;place-items:center;width:30px;height:30px;
-    margin:0 4px 0 2px;border-radius:50%;background:var(--s3);color:var(--tx2);
+    margin:0;border-radius:50%;background:var(--s3);color:var(--tx2);
     font-size:12px;font-weight:600;line-height:1;user-select:none
   }
   .ww-week-number-desktop{display:none}
@@ -1606,8 +1614,8 @@ body.calendar-view-fixed .page#pg-cal .month-cal .cm-week .cd>b{top:7px;left:8px
 @media(max-width:360px){
   .cn{grid-template-columns:minmax(0,1fr) repeat(3,34px);gap:4px}
   .cn .ib{width:34px;height:34px}
-  .cn .seg button{padding:0 3px;font-size:11.5px}
-  .cn.ww-has-week-number .seg .ww-week-number-mobile{flex-basis:28px;width:28px;height:28px;margin-right:3px}
+  .cn .ww-week-toggle-group .seg button{padding:0 3px;font-size:11.5px}
+  .cn .ww-week-toggle-group .ww-week-number-mobile{flex-basis:28px;width:28px;height:28px}
 }
 </style>
 </head>
@@ -3471,6 +3479,6 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 </script>
 <script src="./ics-import.js" integrity="sha256-KrBLApE/mSjPBZrvbUKIbNX0jFZcl9rF5CbrqwGaBBQ=" crossorigin="anonymous"></script>
 <script src="./calendar-mobile-polish.js?rev=4.0.33" integrity="sha256-9DrzLadaKLUM6qsyL6+EmoSJdFLdZiBynGPPDxGkdgg=" crossorigin="anonymous"></script>
-<script src="./calendar-week-number.js?rev=2"></script>
+<script src="./calendar-week-number.js?rev=3"></script>
 </body>
 </html>
