@@ -43,7 +43,6 @@ jobs:
           const actualHashes = scripts.map(script =>
             crypto.createHash("sha256").update(script, "utf8").digest("base64")
           );
-          console.log("DEBUG_ACTUAL_HASHES=" + actualHashes.join(","));
           if (actualHashes.some((hash, index) => hash !== csp[index + 1])) {
             throw new Error("CSP hashes do not match the inline scripts");
           }
