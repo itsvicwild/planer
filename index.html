@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-o19SMJwtVQ1N9PQaR/wXfVqVc3hCjC8PeMBwUzJgFhE=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-H2mtSCt2oWVCOWZWO2x+mq7j2Wu5D/kROIv5B/gR95w=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -1934,7 +1934,10 @@ html[data-festival="christmas"] main{padding-top:62px!important}
 
 .google-calendar-actions{display:flex;flex-wrap:nowrap;gap:8px;justify-content:stretch}.google-calendar-actions .bt2{flex:1 1 0;min-width:0;justify-content:center;padding:0 12px;white-space:nowrap}@media(max-width:420px){.google-calendar-actions{gap:6px}.google-calendar-actions .bt2{padding:0 7px;font-size:12.5px}}
 .profile-account-actions-paired{display:flex;flex-wrap:nowrap;gap:8px;justify-content:stretch;align-items:center;width:100%}.profile-account-actions-paired .btn{flex:1 1 0;min-width:0;white-space:nowrap;justify-content:center;text-align:center;padding:0 12px}
-@media(max-width:420px){.profile-account-actions-paired{gap:6px}.profile-account-actions-paired .btn{flex:1 1 0;padding:0 7px;font-size:12.5px;gap:5px}}</style>
+@media(max-width:420px){.profile-account-actions-paired{gap:6px}.profile-account-actions-paired .btn{flex:1 1 0;padding:0 7px;font-size:12.5px;gap:5px}}
+/* Accent color is controlled by the seasonal theme while a festive theme is active. */
+html[data-festival="halloween"] .settings-accent-row,html[data-festival="christmas"] .settings-accent-row{display:none!important}
+</style>
 </head>
 <body>
 <div class="christmas-atmosphere-overlay" aria-hidden="true">
@@ -3053,14 +3056,14 @@ ${canShowGoogleCalendar?`<section class="card set profile-google-calendar"><h2><
 <div class="sr settings-language-row"><div class="nm">Язык интерфейса</div><div class="locale-switch" role="group" aria-label="Interface language"><button type="button" class="locale-switch-btn ${SET.locale==="ru"?"on":""}" data-locale-choice="ru" aria-pressed="${SET.locale==="ru"}">RU</button><button type="button" class="locale-switch-btn ${SET.locale==="en"?"on":""}" data-locale-choice="en" aria-pressed="${SET.locale==="en"}">EN</button></div></div>
 <div class="settings-subsection settings-festival"><h3 class="settings-subtitle"><span class="i f">celebration</span>Праздничные темы</h3><div class="festival-theme-picker" role="group" aria-label="Праздничная тема"><button type="button" class="festival-choice ${(!SET.festival||SET.festival==="none")?"on":""}" data-festival-choice="none" aria-pressed="${!SET.festival||SET.festival==="none"}"><span aria-hidden="true">🌿</span> Обычная</button><button type="button" class="festival-choice ${SET.festival==="halloween"?"on":""}" data-festival-choice="halloween" aria-pressed="${SET.festival==="halloween"}"><span aria-hidden="true">🎃</span> Хэллоуин</button><button type="button" class="festival-choice ${SET.festival==="christmas"?"on":""}" data-festival-choice="christmas" aria-pressed="${SET.festival==="christmas"}"><span aria-hidden="true">🎄</span> Рождество</button></div></div>
 
-<div class="sr"><div class="nm">Акцентный цвет</div><div class="sw">${sw}</div></div>
+<div class="sr settings-accent-row"><div class="nm">Акцентный цвет</div><div class="sw">${sw}</div></div>
 <div class="settings-subsection settings-load"><h3 class="settings-subtitle"><span class="i f">speed</span>Нагрузка</h3><div class="sr"><div class="nm">Жёлтая неделя от<small>часов в неделю</small></div><input class="nu" type="number" min="5" max="120" data-lv="0" value="${LV[0]}" aria-label="Порог жёлтой недели, часов"></div><div class="sr"><div class="nm">Красная неделя от<small>часов в неделю</small></div><input class="nu" type="number" min="5" max="140" data-lv="1" value="${LV[1]}" aria-label="Порог красной недели, часов"></div></div>
 </section>
 <section class="card set profile-shortcuts"><h2><span class="i f">keyboard</span>Быстрые клавиши</h2><p class="settings-copy">На компьютере можно управлять планером с клавиатуры. Комбинации работают, когда фокус не находится в поле ввода.</p><div class="ww-shortcut-grid">
 <div class="ww-shortcut"><kbd>T</kbd><span>Создать задачу</span></div><div class="ww-shortcut"><kbd>E</kbd><span>Создать мероприятие</span></div>
-<div class="ww-shortcut"><kbd>S</kbd><span>Открыть статистику</span></div><div class="ww-shortcut"><kbd>H</kbd><span>Главная</span></div>
+<div class="ww-shortcut"><kbd>S</kbd><kbd>P</kbd><span>Настройки</span></div><div class="ww-shortcut"><kbd>H</kbd><span>Главная</span></div>
 <div class="ww-shortcut"><kbd>C</kbd><span>Календарь</span></div><div class="ww-shortcut"><kbd>G</kbd><span>Задачи</span></div>
-<div class="ww-shortcut"><kbd>P</kbd><span>Настройки</span></div><div class="ww-shortcut"><kbd>/</kbd><span>Перейти к поиску</span></div>
+<div class="ww-shortcut"><kbd>L</kbd><span>Библиотека</span></div><div class="ww-shortcut"><kbd>/</kbd><span>Перейти к поиску</span></div>
 </div></section>
 <section class="card set profile-data"><h2><span class="i f">database</span>Данные и резервные копии</h2><div class="sr"><div class="nm">Резервная копия<small>JSON — задачи, мероприятия, блоки и настройки; .ics — календарь для импорта.</small></div><div class="profile-action-stack"><button type="button" class="bt2" id="ex1">Скачать JSON</button><button type="button" class="bt2" id="ex2">Скачать .ics для календаря</button></div></div><div class="sr"><div class="nm">Добавить данные из JSON<small>Добавляет только новые задачи, мероприятия, праздники, привычки, блоки и книги. Текущие данные и настройки не заменяются.</small></div><label class="bt2 profile-file-button">Добавить файл<input type="file" id="impMerge" accept=".json,application/json" hidden></label></div><div class="sr"><div class="nm">Полное восстановление<small>Заменяет текущие данные резервной копией из JSON.</small></div><label class="bt2 profile-file-button">Восстановить JSON<input type="file" id="imp" accept=".json,application/json" hidden></label></div><div class="sr"><div class="nm">Очистить это устройство<small>Удалит данные и локальный вход только в этом браузере. Облачная копия и другие устройства останутся без изменений.</small></div><button type="button" class="bt2 danger-text" id="rs">Очистить устройство</button></div><div class="sr"><div class="nm">Удалить все данные аккаунта<small>Перед удалением приложение скачает резервную копию, затем попросит ввести слово-подтверждение. Будут удалены данные планера из облака и с этого устройства; сам аккаунт Supabase не удаляется.</small></div><button type="button" class="bt2 danger-text" data-start-account-delete>Удалить все данные аккаунта</button></div></section>
 ${activitySectionMarkup()}
@@ -3808,7 +3811,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 }
 </script>
 <script src="./ics-import.js" integrity="sha256-KrBLApE/mSjPBZrvbUKIbNX0jFZcl9rF5CbrqwGaBBQ=" crossorigin="anonymous"></script>
-<script src="./calendar-mobile-polish.js?rev=4.0.33" integrity="sha256-9DrzLadaKLUM6qsyL6+EmoSJdFLdZiBynGPPDxGkdgg=" crossorigin="anonymous"></script>
+<script src="./calendar-mobile-polish.js?rev=4.0.34" integrity="sha256-XdOy37897hyn4BR1IdNOYHt3shZBKdE+kfRUH5fQp9E=" crossorigin="anonymous"></script>
 <script src="./calendar-week-number.js?rev=4"></script>
 </body>
 </html>

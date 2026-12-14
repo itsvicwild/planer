@@ -399,10 +399,11 @@
     const actions={
       KeyT:()=>typeof window.formT==="function"?window.formT():document.querySelector("#addT,[data-add-current-task]")?.click(),
       KeyE:()=>typeof window.formE==="function"?window.formE():document.querySelector("#addE,[data-cal-add]")?.click(),
-      KeyS:()=>typeof window.go==="function"?window.go("stats"):document.querySelector('[data-p="stats"]')?.click(),
+      KeyS:()=>typeof window.go==="function"?window.go("profile"):document.querySelector('[data-p="profile"]')?.click(),
       KeyH:()=>typeof window.go==="function"?window.go("home"):document.querySelector('[data-p="home"]')?.click(),
       KeyC:()=>typeof window.go==="function"?window.go("cal"):document.querySelector('[data-p="cal"]')?.click(),
       KeyG:()=>typeof window.go==="function"?window.go("tasks"):document.querySelector('[data-p="tasks"]')?.click(),
+      KeyL:()=>typeof window.go==="function"?window.go("library"):document.querySelector('[data-p="library"]')?.click(),
       KeyP:()=>typeof window.go==="function"?window.go("profile"):document.querySelector('[data-p="profile"]')?.click()
     };
     const action=actions[event.code];
