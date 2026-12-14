@@ -36,6 +36,7 @@
 
     const controls = root.querySelector(".cn");
     if (controls) {
+      controls.classList.toggle("ww-has-week-number", week !== null);
       let number = controls.querySelector(".ww-week-number-mobile");
       if (week !== null) {
         if (!number) {
