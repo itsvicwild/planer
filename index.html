@@ -1754,6 +1754,136 @@ html[data-festival="christmas"] #focus .emo[data-mood="5"]{
   }
 }
 
+
+/* Christmas finishing touches — warm details, no extra clutter. */
+html[data-festival="christmas"] .festival-atmosphere::after{
+  display:block!important;
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:auto;
+  height:auto;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:
+    radial-gradient(circle 64px at 9% 18%,rgba(210,184,132,.16) 0%,transparent 100%),
+    radial-gradient(circle 48px at 84% 21%,rgba(224,211,172,.11) 0%,transparent 100%),
+    radial-gradient(circle 76px at 72% 77%,rgba(105,135,101,.13) 0%,transparent 100%),
+    radial-gradient(circle 42px at 28% 86%,rgba(205,180,128,.09) 0%,transparent 100%),
+    radial-gradient(circle 54px at 96% 55%,rgba(148,169,132,.08) 0%,transparent 100%);
+  opacity:.62;
+  pointer-events:none;
+  animation:christmasBokehBreathe 28s ease-in-out infinite alternate;
+}
+html[data-festival="christmas"] .festival-particle{z-index:1}
+@keyframes christmasBokehBreathe{
+  from{opacity:.42}
+  to{opacity:.72}
+}
+
+/* Completion effects use the same evergreen, candlelight and paper palette. */
+html[data-festival="christmas"] .mini-confetti-burst i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#d4bd87!important;
+  box-shadow:0 0 7px rgba(212,189,135,.28);
+}
+html[data-festival="christmas"] .mini-confetti-burst i:nth-child(3n+2){
+  background:#b8c5a5!important;
+  box-shadow:0 0 7px rgba(184,197,165,.24);
+}
+html[data-festival="christmas"] .mini-confetti-burst i:nth-child(3n){
+  background:#eee9da!important;
+  box-shadow:0 0 7px rgba(238,233,218,.22);
+}
+html[data-festival="christmas"] .row.done:not(.habit-check-row) .chk,
+html[data-festival="christmas"] .habit-item .row.done .chk{
+  box-shadow:0 0 0 3px rgba(205,181,128,.13),0 0 12px rgba(205,181,128,.12);
+}
+html[data-festival="christmas"] .sub-check.checked .i{
+  color:#cdb47c;
+  text-shadow:0 0 7px rgba(205,180,124,.2);
+}
+html[data-festival="christmas"] #focus .bar i{
+  background:linear-gradient(90deg,var(--p) 0%,#cdb47c 100%);
+  box-shadow:0 0 9px rgba(205,180,124,.2);
+}
+
+/* A warm metal-like rim quietly marks today in both calendar layouts. */
+html[data-festival="christmas"] .wh.t b{
+  box-shadow:0 0 0 2px var(--s2),0 0 0 3px rgba(205,180,124,.48);
+}
+html[data-festival="christmas"] .cd.t{
+  outline-color:color-mix(in srgb,#cdb47c 58%,var(--p));
+  box-shadow:inset 0 0 0 1px rgba(205,180,124,.08);
+}
+
+/* The cybercat gets one tiny knitted scarf only while sweeping a completed task. */
+html[data-festival="christmas"] .cyber-cat-sweep .cat-body::after{
+  content:""!important;
+  display:block!important;
+  position:absolute;
+  right:5px;
+  top:19px;
+  width:18px;
+  height:5px;
+  border-radius:5px;
+  background:linear-gradient(90deg,#829675 0 42%,#d4bd87 42% 59%,#829675 59%);
+  transform:rotate(20deg);
+  box-shadow:0 1px 3px rgba(0,0,0,.22);
+}
+html[data-festival="christmas"] .cyber-cat-sweep .cat-spark{
+  color:#e0c58d;
+  text-shadow:0 0 9px rgba(224,197,141,.58);
+}
+
+/* The larger daily/weekly celebration becomes a snowfall of warm paper tones. */
+html[data-festival="christmas"] #celebrate{
+  background:radial-gradient(ellipse at 50% 22%,color-mix(in srgb,#cdb47c 17%,var(--pc)),var(--bg) 72%);
+}
+html[data-festival="christmas"] #celebrate .celebrate-sky i{
+  width:6px;
+  height:8px;
+  border-radius:50%;
+  background:#d4bd87!important;
+  box-shadow:0 0 8px rgba(212,189,135,.24);
+  opacity:.72;
+}
+html[data-festival="christmas"] #celebrate .celebrate-sky i:nth-child(3n+2){
+  background:#b8c5a5!important;
+  box-shadow:0 0 8px rgba(184,197,165,.22);
+}
+html[data-festival="christmas"] #celebrate .celebrate-sky i:nth-child(3n){
+  background:#eee9da!important;
+  box-shadow:0 0 8px rgba(238,233,218,.2);
+}
+html[data-festival="christmas"] #celebrate .celebrate-icon{
+  background:linear-gradient(145deg,var(--pc),color-mix(in srgb,#cdb47c 22%,var(--pc)));
+  box-shadow:0 12px 34px rgba(205,180,124,.18);
+}
+html[data-festival="christmas"] #celebrate .celebrate-kicker{
+  color:#d4bd87;
+}
+html[data-festival="christmas"] #celebrate .celebrate-note{
+  border-top-color:color-mix(in srgb,#cdb47c 28%,var(--ol));
+}
+
+@media(hover:hover){
+  html[data-festival="christmas"] .btn:not(.o):not(.d):hover,
+  html[data-festival="christmas"] .bt2:hover{
+    box-shadow:0 5px 16px rgba(75,105,73,.15),0 0 0 1px rgba(205,180,124,.2);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-festival="christmas"] .festival-atmosphere::after{
+    animation:none!important;
+    opacity:.48;
+  }
+}
+
 </style>
 </head>
 <body>
