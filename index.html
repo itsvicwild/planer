@@ -1941,6 +1941,8 @@ html[data-festival="christmas"] .christmas-atmosphere-overlay::after{
 html[data-theme="light"] .christmas-atmosphere-overlay::before{opacity:.56}
 html[data-theme="light"] .christmas-atmosphere-overlay::after{opacity:.38;mix-blend-mode:multiply}
 
+html[data-festival="christmas"] .festival-particle{display:none!important}
+
 /* A slim, softly glowing garland follows the top edge on every section. */
 .christmas-garland{
   position:absolute;
@@ -1973,7 +1975,7 @@ html[data-theme="light"] .christmas-atmosphere-overlay::after{opacity:.38;mix-bl
 .christmas-mini-tree{
   position:absolute;
   z-index:4;
-  top:6px;
+  top:calc(env(safe-area-inset-top,0px) + 6px);
   right:13px;
   width:36px;
   height:46px;
@@ -2035,7 +2037,7 @@ html[data-festival="christmas"] main{padding-top:62px!important}
 @media(max-width:720px){
   html[data-festival="christmas"] main{padding-top:58px!important}
   .christmas-garland{left:12px;right:49px;height:42px}
-  .christmas-mini-tree{top:5px;right:8px;width:30px;height:39px}
+  .christmas-mini-tree{top:calc(env(safe-area-inset-top,0px) + 5px);right:8px;width:30px;height:39px}
   .christmas-snowflake{font-size:clamp(8px,var(--snow-size),12px)}
   html[data-festival="christmas"] .christmas-atmosphere-overlay::before{filter:blur(18px);opacity:.72}
   html[data-theme="light"] .christmas-atmosphere-overlay::before{opacity:.46}
