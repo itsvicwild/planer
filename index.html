@@ -1598,6 +1598,162 @@ body.calendar-view-fixed .page#pg-cal .month-cal .cm-week .cd>b{top:7px;left:8px
   /* Reuse the existing 26px calendar gutter; do not alter the seven-day grid. */
   .ww-week-number-desktop{width:22px;height:22px;font-size:10px}
 }
+
+
+/* Christmas refresh — cozy winter evening, isolated from the other themes. */
+html[data-festival="christmas"][data-theme="dark"]{
+  --p:#c4d2ad!important;
+  --onp:#243126!important;
+  --pc:#354c3b!important;
+  --onpc:#e7efdf!important;
+}
+html[data-festival="christmas"][data-theme="light"]{
+  --p:#466d50!important;
+  --onp:#ffffff!important;
+  --pc:#e4ecdf!important;
+  --onpc:#2d4532!important;
+}
+
+/* A quiet amber-and-evergreen ambient glow replaces the decorative window. */
+html[data-festival="christmas"] .festival-atmosphere{
+  opacity:.72!important;
+}
+html[data-festival="christmas"] .festival-atmosphere::before{
+  left:auto;
+  right:-15vw;
+  top:-20vw;
+  bottom:auto;
+  width:min(58vw,680px);
+  height:min(58vw,680px);
+  border-radius:50%;
+  background:radial-gradient(circle at 52% 52%,
+    rgba(198,166,105,.17),
+    rgba(91,129,91,.095) 36%,
+    transparent 72%);
+  filter:blur(42px);
+  opacity:.72;
+}
+html[data-festival="christmas"] .festival-atmosphere::after{
+  display:none!important;
+}
+
+/* Fewer, finer flakes; the existing particle container remains unchanged. */
+html[data-festival="christmas"] .festival-particle{
+  color:transparent!important;
+  opacity:.2!important;
+  filter:none!important;
+  animation:christmasSnowDrift var(--dur) linear var(--delay) infinite!important;
+}
+html[data-festival="christmas"] .festival-particle::before{
+  content:"❄";
+  display:block;
+  color:rgba(231,239,222,.72);
+  font-size:clamp(8px,var(--size),13px);
+  line-height:1;
+  text-shadow:0 0 9px rgba(226,235,215,.2);
+}
+html[data-festival="christmas"] .festival-particle:nth-child(4n+2)::before{
+  content:"✧";
+  color:rgba(218,190,133,.78);
+  font-size:clamp(8px,var(--size),12px);
+}
+html[data-festival="christmas"] .festival-particle:nth-child(4n+3)::before{
+  content:"❅";
+  color:rgba(216,229,211,.7);
+}
+html[data-festival="christmas"] .festival-particle:nth-child(4n)::before{
+  content:"✦";
+  color:rgba(210,184,127,.66);
+  font-size:clamp(7px,var(--size),10px);
+}
+html[data-festival="christmas"] .festival-particle:nth-child(n+15){
+  display:none!important;
+}
+@keyframes christmasSnowDrift{
+  0%{transform:translate3d(0,-3vh,0) rotate(0deg);opacity:0}
+  12%{opacity:.42}
+  78%{opacity:.25}
+  100%{transform:translate3d(var(--sway),105vh,0) rotate(180deg);opacity:0}
+}
+
+/* Restore a warm, understated Material You surface treatment. */
+html[data-festival="christmas"] .card{
+  border:1px solid color-mix(in srgb,#b99a61 13%,var(--ol));
+  background-image:linear-gradient(145deg,rgba(91,126,91,.055),transparent 70%);
+  box-shadow:0 7px 24px rgba(0,0,0,.055);
+}
+html[data-festival="christmas"] #dlCard,
+html[data-festival="christmas"] #wkc,
+html[data-festival="christmas"] #pg-home>.card.c5,
+html[data-festival="christmas"] #pg-home>.card.c7{
+  border:1px solid color-mix(in srgb,#b99a61 17%,var(--ol));
+  background-image:
+    radial-gradient(ellipse at top left,rgba(173,154,105,.075),transparent 38%),
+    linear-gradient(145deg,rgba(91,126,91,.045),transparent 74%);
+  box-shadow:0 7px 24px rgba(0,0,0,.06);
+}
+html[data-festival="christmas"] .card h2 .i{
+  color:var(--p);
+  filter:drop-shadow(0 1px 5px rgba(190,166,112,.14));
+}
+html[data-festival="christmas"] .rail{
+  background-image:linear-gradient(180deg,rgba(91,126,91,.10),transparent 52%,rgba(185,151,91,.045));
+}
+html[data-festival="christmas"] .festival-choice.on{
+  background:var(--pc);
+  color:var(--onpc);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 23%,transparent);
+}
+html[data-festival="christmas"] .btn:not(.o):not(.d){
+  box-shadow:0 2px 9px rgba(70,105,73,.09);
+}
+html[data-festival="christmas"] .bar i{
+  box-shadow:0 0 8px rgba(185,207,164,.18);
+}
+html[data-festival="christmas"] .chk{
+  box-shadow:0 0 0 1px rgba(185,164,112,.07);
+}
+
+/* One small festive mark is enough; remove repeated Santa overlays from every cat. */
+html[data-festival="christmas"] .logo{
+  box-shadow:0 7px 22px rgba(91,126,91,.17);
+  outline:none;
+}
+html[data-festival="christmas"] .logo::after{
+  content:"✦";
+  right:-5px;
+  top:-5px;
+  color:#d3b77d;
+  font-size:13px;
+  line-height:1;
+  filter:drop-shadow(0 1px 3px rgba(65,49,22,.24));
+  animation:festivalBob 4.2s ease-in-out infinite;
+}
+html[data-festival="christmas"] .empty-cat-face::after,
+html[data-festival="christmas"] .cat-face::after,
+html[data-festival="christmas"] .cozy-cat-pianist::after,
+html[data-festival="christmas"] .cat-body::after,
+html[data-festival="christmas"] .rail-cat::after{
+  content:none!important;
+  display:none!important;
+}
+html[data-festival="christmas"] #focus .emo[data-mood="4"]{
+  filter:drop-shadow(0 0 5px rgba(202,174,116,.22));
+}
+html[data-festival="christmas"] #focus .emo[data-mood="5"]{
+  filter:drop-shadow(0 0 9px rgba(202,174,116,.34));
+}
+
+@media(prefers-reduced-motion:reduce){
+  html[data-festival="christmas"] .festival-particle{
+    animation:none!important;
+    opacity:.12!important;
+  }
+  html[data-festival="christmas"] .logo::after{
+    animation:none!important;
+  }
+}
+
 </style>
 </head>
 <body>
