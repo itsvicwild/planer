@@ -1590,6 +1590,16 @@ body.calendar-view-fixed .page#pg-cal .month-cal .cm-week .cd>b{top:7px;left:8px
  body.calendar-view-fixed .page#pg-cal .month-cal .cm-week .cd>b{top:4px;left:3px}
 }
 
+
+/* Week numbers in the calendar header. */
+.wk-h>.ww-week-number-column{display:grid;place-items:center}
+.ww-week-number-desktop{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s3);color:var(--tx2);font-size:11px;font-weight:600;line-height:1;user-select:none}
+.ww-week-number-mobile{display:none}
+@media(max-width:720px){
+  .cn{grid-template-columns:32px minmax(0,1fr) repeat(3,38px)!important}
+  .ww-week-number-mobile{display:grid;place-items:center;width:30px;height:30px;justify-self:center;align-self:center;border-radius:50%;background:var(--s3);color:var(--tx2);font-size:12px;font-weight:600;line-height:1;user-select:none}
+  .ww-week-number-desktop{display:none}
+}
 </style>
 </head>
 <body>
@@ -3452,5 +3462,6 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 </script>
 <script src="./ics-import.js" integrity="sha256-KrBLApE/mSjPBZrvbUKIbNX0jFZcl9rF5CbrqwGaBBQ=" crossorigin="anonymous"></script>
 <script src="./calendar-mobile-polish.js?rev=4.0.33" integrity="sha256-9DrzLadaKLUM6qsyL6+EmoSJdFLdZiBynGPPDxGkdgg=" crossorigin="anonymous"></script>
+<script src="./calendar-week-number.js?rev=1"></script>
 </body>
 </html>
