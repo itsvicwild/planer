@@ -43,7 +43,7 @@
           number = document.createElement("span");
           number.className = "ww-week-number-mobile";
           const toggle = controls.querySelector(".seg");
-          if (toggle) controls.insertBefore(number, toggle);
+          if (toggle) toggle.insertBefore(number, toggle.firstElementChild);
           else controls.appendChild(number);
         }
         number.textContent = String(week);
