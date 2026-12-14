@@ -1884,9 +1884,223 @@ html[data-festival="christmas"] #celebrate .celebrate-note{
   }
 }
 
+
+/* Christmas atmosphere layer — shared by every page and kept out of the way. */
+.christmas-atmosphere-overlay{display:none}
+html[data-festival="christmas"] .christmas-atmosphere-overlay{
+  display:block;
+  position:fixed;
+  inset:0;
+  z-index:2;
+  overflow:hidden;
+  pointer-events:none;
+  isolation:isolate;
+}
+html[data-festival="christmas"] .christmas-atmosphere-overlay::before{
+  content:"";
+  position:absolute;
+  inset:-8%;
+  z-index:0;
+  background:
+    radial-gradient(ellipse at 2% 12%,rgba(223,174,104,.22),transparent 25%),
+    radial-gradient(ellipse at 97% 17%,rgba(237,197,128,.19),transparent 24%),
+    radial-gradient(ellipse at 92% 84%,rgba(191,157,99,.17),transparent 24%),
+    radial-gradient(ellipse at 7% 89%,rgba(111,145,103,.19),transparent 25%),
+    radial-gradient(ellipse at 49% 4%,rgba(228,196,139,.10),transparent 28%);
+  filter:blur(24px);
+  opacity:.88;
+  animation:christmasRoomGlow 25s ease-in-out infinite alternate;
+}
+html[data-festival="christmas"] .christmas-atmosphere-overlay::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+    radial-gradient(circle 12px at 7% 18%,rgba(255,224,166,.38) 0 16%,transparent 100%),
+    radial-gradient(circle 8px at 16% 61%,rgba(228,202,151,.29) 0 16%,transparent 100%),
+    radial-gradient(circle 17px at 28% 87%,rgba(194,164,111,.23) 0 14%,transparent 100%),
+    radial-gradient(circle 10px at 43% 29%,rgba(255,231,184,.24) 0 18%,transparent 100%),
+    radial-gradient(circle 14px at 61% 76%,rgba(225,193,132,.25) 0 14%,transparent 100%),
+    radial-gradient(circle 9px at 73% 15%,rgba(255,229,182,.34) 0 18%,transparent 100%),
+    radial-gradient(circle 19px at 86% 48%,rgba(190,158,103,.22) 0 14%,transparent 100%),
+    radial-gradient(circle 10px at 96% 88%,rgba(247,220,171,.31) 0 16%,transparent 100%);
+  opacity:.76;
+  filter:blur(1.5px);
+  animation:christmasBokehTwinkle 8s ease-in-out infinite alternate;
+}
+@keyframes christmasRoomGlow{
+  from{transform:translate3d(-1.2%,.5%,0) scale(.98);opacity:.62}
+  to{transform:translate3d(1.1%,-.5%,0) scale(1.025);opacity:.96}
+}
+@keyframes christmasBokehTwinkle{
+  0%,100%{opacity:.52}
+  48%{opacity:.82}
+  72%{opacity:.68}
+}
+html[data-theme="light"] .christmas-atmosphere-overlay::before{opacity:.56}
+html[data-theme="light"] .christmas-atmosphere-overlay::after{opacity:.38;mix-blend-mode:multiply}
+
+/* A slim, softly glowing garland follows the top edge on every section. */
+.christmas-garland{
+  position:absolute;
+  z-index:3;
+  top:env(safe-area-inset-top,0px);
+  left:112px;
+  right:58px;
+  height:48px;
+  filter:drop-shadow(0 2px 6px rgba(205,174,116,.22));
+  opacity:.96;
+}
+.christmas-garland svg{display:block;width:100%;height:100%;overflow:visible}
+.garland-cable{fill:none;stroke:#718367;stroke-width:2.1;stroke-linecap:round;opacity:.82}
+.garland-needles path{stroke-width:2.2}
+.garland-bulbs path{stroke:#ad956b;stroke-width:1.45}
+.garland-bulb{
+  transform-box:fill-box;
+  transform-origin:center;
+  filter:drop-shadow(0 0 5px rgba(244,205,130,.72));
+  animation:christmasBulbGlow 3.4s ease-in-out infinite;
+}
+.garland-bulb:nth-of-type(2n){animation-delay:-1.25s}
+.garland-bulb:nth-of-type(3n){animation-delay:-2.1s}
+@keyframes christmasBulbGlow{
+  0%,100%{opacity:.72}
+  50%{opacity:1;filter:drop-shadow(0 0 8px rgba(255,218,148,.94))}
+}
+
+/* One small illustrated tree anchors the right end of the garland. */
+.christmas-mini-tree{
+  position:absolute;
+  z-index:4;
+  top:6px;
+  right:13px;
+  width:36px;
+  height:46px;
+  overflow:visible;
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,.18));
+}
+.tree-light{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:christmasTreeLight 2.8s ease-in-out infinite;
+}
+.tree-light-b{animation-delay:-.9s}
+.tree-light-c{animation-delay:-1.8s}
+@keyframes christmasTreeLight{
+  0%,100%{opacity:.64}
+  50%{opacity:1;filter:drop-shadow(0 0 4px rgba(245,210,143,.86))}
+}
+
+/* Snow stays visible above cards, but drifts slowly and avoids the mobile nav edge. */
+.christmas-snow{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  overflow:hidden;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 86%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 86%,transparent 100%);
+}
+.christmas-snowflake{
+  position:absolute;
+  top:-5vh;
+  left:var(--snow-left);
+  color:rgba(245,239,222,.34);
+  font-size:var(--snow-size);
+  line-height:1;
+  text-shadow:0 0 8px rgba(238,229,206,.24);
+  opacity:0;
+  animation:christmasForegroundSnow var(--snow-duration) linear var(--snow-delay) infinite;
+}
+.christmas-snowflake:nth-child(1){--snow-left:5%;--snow-size:12px;--snow-duration:34s;--snow-delay:-19s;--snow-drift:22px}
+.christmas-snowflake:nth-child(2){--snow-left:17%;--snow-size:9px;--snow-duration:39s;--snow-delay:-8s;--snow-drift:-18px}
+.christmas-snowflake:nth-child(3){--snow-left:29%;--snow-size:14px;--snow-duration:42s;--snow-delay:-27s;--snow-drift:16px}
+.christmas-snowflake:nth-child(4){--snow-left:41%;--snow-size:10px;--snow-duration:31s;--snow-delay:-13s;--snow-drift:-22px}
+.christmas-snowflake:nth-child(5){--snow-left:53%;--snow-size:12px;--snow-duration:37s;--snow-delay:-31s;--snow-drift:20px}
+.christmas-snowflake:nth-child(6){--snow-left:64%;--snow-size:9px;--snow-duration:43s;--snow-delay:-16s;--snow-drift:-15px}
+.christmas-snowflake:nth-child(7){--snow-left:73%;--snow-size:13px;--snow-duration:35s;--snow-delay:-24s;--snow-drift:24px}
+.christmas-snowflake:nth-child(8){--snow-left:82%;--snow-size:10px;--snow-duration:40s;--snow-delay:-5s;--snow-drift:-20px}
+.christmas-snowflake:nth-child(9){--snow-left:91%;--snow-size:14px;--snow-duration:32s;--snow-delay:-22s;--snow-drift:18px}
+.christmas-snowflake:nth-child(10){--snow-left:97%;--snow-size:8px;--snow-duration:45s;--snow-delay:-36s;--snow-drift:-12px}
+@keyframes christmasForegroundSnow{
+  0%{transform:translate3d(0,-6vh,0) rotate(0deg);opacity:0}
+  12%{opacity:.28}
+  80%{opacity:.2}
+  100%{transform:translate3d(var(--snow-drift),108vh,0) rotate(190deg);opacity:0}
+}
+html[data-theme="light"] .christmas-snowflake{color:rgba(91,119,91,.25);text-shadow:0 0 7px rgba(126,148,111,.16)}
+
+/* Reserve a quiet strip so the garland never collides with page headings. */
+html[data-festival="christmas"] main{padding-top:62px!important}
+@media(max-width:720px){
+  html[data-festival="christmas"] main{padding-top:58px!important}
+  .christmas-garland{left:12px;right:49px;height:42px}
+  .christmas-mini-tree{top:5px;right:8px;width:30px;height:39px}
+  .christmas-snowflake{font-size:clamp(8px,var(--snow-size),12px)}
+  html[data-festival="christmas"] .christmas-atmosphere-overlay::before{filter:blur(18px);opacity:.72}
+  html[data-theme="light"] .christmas-atmosphere-overlay::before{opacity:.46}
+}
+@media(max-width:380px){
+  .christmas-garland{left:8px;right:42px}
+  .christmas-mini-tree{right:5px;width:27px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-festival="christmas"] .christmas-atmosphere-overlay::before,
+  html[data-festival="christmas"] .christmas-atmosphere-overlay::after,
+  html[data-festival="christmas"] .christmas-snowflake,
+  html[data-festival="christmas"] .garland-bulb,
+  html[data-festival="christmas"] .tree-light{
+    animation:none!important;
+  }
+  html[data-festival="christmas"] .christmas-snowflake{opacity:.14}
+}
+
 </style>
 </head>
 <body>
+<div class="christmas-atmosphere-overlay" aria-hidden="true">
+  <div class="christmas-garland">
+    <svg viewBox="0 0 1400 54" preserveAspectRatio="none" focusable="false">
+      <path class="garland-cable" d="M0 9 C150 42 260 40 385 24 S625 5 760 22 S1010 43 1145 24 S1300 7 1400 18"/>
+      <g class="garland-needles">
+        <path d="M178 25l-26-13m26 13l-25-3m25 3l-18 10m18-10l-8-16m8 16l2 13m226-10l-21-14m21 14l-25-2m25 2l-15 12m15-12l-3-15m3 15l8 10m205-6l-24-14m24 14l-25-1m25 1l-14 12m14-12l-2-15m2 15l8 10m235 0l-22-14m22 14l-25-2m25 2l-15 12m15-12l-1-15m1 15l8 10m220-5l-23-14m23 14l-25-2m25 2l-14 12m14-12l-2-15m2 15l8 10"
+          fill="none" stroke="#718568" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <g class="garland-bulbs">
+        <path d="M95 27v7m124 3v7m134-12v8m141-13v8m141-13v8m145-2v8m146 10v8m145-6v8m126-11v8m112-15v8m83-12v8"
+          fill="none" stroke="#9e8a63" stroke-width="1.35" stroke-linecap="round" opacity=".72"/>
+        <circle class="garland-bulb" cx="95" cy="36" r="3.4" fill="#e7c889"/>
+        <circle class="garland-bulb" cx="219" cy="44" r="3.1" fill="#f3e5bf"/>
+        <circle class="garland-bulb" cx="353" cy="36" r="3.5" fill="#d9b675"/>
+        <circle class="garland-bulb" cx="494" cy="32" r="3.1" fill="#f1dfb1"/>
+        <circle class="garland-bulb" cx="635" cy="27" r="3.6" fill="#e6c27b"/>
+        <circle class="garland-bulb" cx="780" cy="30" r="3.2" fill="#f1e4c2"/>
+        <circle class="garland-bulb" cx="926" cy="40" r="3.5" fill="#dfbb79"/>
+        <circle class="garland-bulb" cx="1071" cy="34" r="3.1" fill="#f1e3bd"/>
+        <circle class="garland-bulb" cx="1197" cy="29" r="3.5" fill="#e3c17f"/>
+        <circle class="garland-bulb" cx="1309" cy="22" r="3.2" fill="#f3e6c5"/>
+      </g>
+    </svg>
+  </div>
+  <svg class="christmas-mini-tree" viewBox="0 0 48 60" focusable="false">
+    <path d="M24 1l2.2 5.1 5.5.7-4 3.7 1.1 5.4-4.8-2.7-4.8 2.7 1.1-5.4-4-3.7 5.5-.7z" fill="#d8bd83"/>
+    <path d="M24 11L13 25h6L8 39h10L4 53h40L30 39h10L29 25h6z" fill="#405d43"/>
+    <path d="M24 13L16 25h5L11 38h9L8 50h32L28 38h9L27 25h5z" fill="#597553" opacity=".92"/>
+    <path d="M21.5 51h5v7h-5z" fill="#8d7450"/>
+    <circle class="tree-light" cx="17" cy="29" r="1.8" fill="#e5c27c"/>
+    <circle class="tree-light tree-light-b" cx="31" cy="39" r="1.8" fill="#f1e5c6"/>
+    <circle class="tree-light" cx="17" cy="45" r="1.8" fill="#e5c27c"/>
+    <circle class="tree-light tree-light-c" cx="27" cy="24" r="1.7" fill="#f1e5c6"/>
+    <circle class="tree-light" cx="34" cy="48" r="1.7" fill="#e6c27b"/>
+  </svg>
+  <div class="christmas-snow">
+    <span class="christmas-snowflake">❄</span><span class="christmas-snowflake">✧</span>
+    <span class="christmas-snowflake">❅</span><span class="christmas-snowflake">❄</span>
+    <span class="christmas-snowflake">✧</span><span class="christmas-snowflake">❅</span>
+    <span class="christmas-snowflake">❄</span><span class="christmas-snowflake">✧</span>
+    <span class="christmas-snowflake">❅</span><span class="christmas-snowflake">❄</span>
+  </div>
+</div>
 <div class="app">
 <nav class="rail" aria-label="Разделы">
   <button type="button" class="logo" title="Нажми для маленького сюрприза ✨" aria-label="Wild Workspace — сюрприз" data-wild-easter><span class="brand-w">W</span></button><div class="brand-label">Wild Workspace</div>
