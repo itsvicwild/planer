@@ -34,35 +34,6 @@
       }
     }
 
-    const controls = root.querySelector(".cn");
-    if (controls) {
-      controls.classList.toggle("ww-has-week-number", week !== null);
-      const toggle = controls.querySelector(".seg");
-      let group = controls.querySelector(".ww-week-toggle-group");
-
-      if (toggle && !group) {
-        group = document.createElement("div");
-        group.className = "ww-week-toggle-group";
-        controls.insertBefore(group, toggle);
-        group.appendChild(toggle);
-      }
-
-      if (group && toggle) {
-        let number = group.querySelector(".ww-week-number-mobile");
-        if (week !== null) {
-          if (!number) {
-            number = document.createElement("span");
-            number.className = "ww-week-number-mobile";
-            group.insertBefore(number, toggle);
-          }
-          number.textContent = String(week);
-          number.title = label + " " + week;
-          number.setAttribute("aria-label", label + " " + week);
-        } else if (number) {
-          number.remove();
-        }
-      }
-    }
   }
 
   const originalRenderCal = window.renderCal;
