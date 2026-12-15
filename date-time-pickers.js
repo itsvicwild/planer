@@ -302,8 +302,17 @@
         if (!timeDialog.id) timeDialog.id = "ww-m3-time-" + Math.random().toString(36).slice(2);
         trigger.setAttribute("aria-controls", timeDialog.id);
       }
+      let changeCommitted = false;
       timePicker.on("change", (payload) => {
         if (payload && typeof payload.value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(payload.value)) {
+          changeCommitted = true;
+          dispatchValue(input, payload.value);
+        }
+      });
+      timePicker.on("confirm", (payload) => {
+        // A blank optional field starts at the current time. Confirm must
+        // commit it even when the person accepts that initial value unchanged.
+        if (!changeCommitted && payload && typeof payload.value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(payload.value)) {
           dispatchValue(input, payload.value);
         }
       });
