@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CIe3U6Z94DZLmK8B9WhITk3Op65JoCv+fkZqZ6ooX/g=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YeN8bbnf8OKz+wHMMO1OGL27fJy39fZQpNyZAn3bbVw=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -1980,6 +1980,20 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
 /* Disable the browser's default tap flash throughout the app; keep authored active and focus states. */
 *,*::before,*::after{-webkit-tap-highlight-color:transparent}
 
+
+/* Home edge gesture: pull past the bottom to open Tasks. */
+.home-edge-jump-hint{position:fixed;left:50%;bottom:24px;z-index:42;display:flex;align-items:center;gap:12px;width:min(330px,calc(100vw - 32px));padding:12px 14px 17px;border:1px solid color-mix(in srgb,var(--p) 28%,var(--ol));border-radius:20px;background:color-mix(in srgb,var(--s2) 96%,transparent);color:var(--tx);box-shadow:0 12px 34px rgba(0,0,0,.3);opacity:0;transform:translate(-50%,14px) scale(.98);pointer-events:none;transition:opacity .18s ease,transform .2s cubic-bezier(.2,.8,.2,1)}
+.home-edge-jump-hint.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.home-edge-jump-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:14px;background:var(--pc);color:var(--onpc)}
+.home-edge-jump-icon .i{font-size:23px}
+.home-edge-jump-copy{flex:1;min-width:0}
+.home-edge-jump-copy b{display:block;font-size:14px;font-weight:600;line-height:1.25}
+.home-edge-jump-copy small{display:block;margin-top:3px;color:var(--tx2);font-size:12px;line-height:1.25}
+.home-edge-jump-progress{position:absolute;left:14px;right:14px;bottom:8px;height:3px;border-radius:99px;background:var(--s4);overflow:hidden}
+.home-edge-jump-progress i{display:block;width:0;height:100%;border-radius:inherit;background:var(--p);transition:width .68s linear}
+@media(max-width:720px){.home-edge-jump-hint{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.home-edge-jump-hint,.home-edge-jump-progress i{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -3808,6 +3822,109 @@ function initSwipeNavigation(){
   tasksRoot.addEventListener("touchend",e=>{if(PG!=="tasks"||!tasksTouch||e.changedTouches.length!==1){tasksTouch=null;return}const t=e.changedTouches[0],dx=t.clientX-tasksTouch.x,dy=t.clientY-tasksTouch.y;tasksTouch=null;if(Math.abs(dx)<58||Math.abs(dx)<Math.abs(dy)*1.25)return;const keys=["all",...orderedBlockEntries().map(([key])=>key)];const current=keys.indexOf(BK);if(current<0)return;const next=current+(dx<0?1:-1);if(next<0||next>=keys.length)return;SUP=performance.now();swipeMotion(tasksRoot,dx<0?1:-1,()=>{BK=keys[next];renderTasks()})},{passive:true});
   tasksRoot.addEventListener("touchcancel",()=>{tasksTouch=null},{passive:true});
 }
+
+function initHomeEdgeNavigation(){
+  if(window.__wwHomeEdgeNavigationReady)return;
+  window.__wwHomeEdgeNavigationReady=true;
+  let hint=null,subtitle=null,progress=null,gesture=null,holdTimer=null;
+  const getHint=()=>{
+    if(hint)return hint;
+    hint=document.createElement("div");
+    hint.className="home-edge-jump-hint";
+    hint.setAttribute("role","status");
+    hint.setAttribute("aria-live","polite");
+    hint.innerHTML='<span class="home-edge-jump-icon"><span class="i">task_alt</span></span><span class="home-edge-jump-copy"><b></b><small></small></span><span class="home-edge-jump-progress"><i></i></span>';
+    subtitle=hint.querySelector("small");progress=hint.querySelector(".home-edge-jump-progress i");
+    document.body.appendChild(hint);
+    return hint;
+  };
+  const labels=()=>SET?.locale==="en"
+    ? {title:"Open tasks",pull:"Pull a little further",hold:"Hold to open"}
+    : {title:"Перейти к задачам",pull:"Потяните ещё немного",hold:"Удерживайте, чтобы открыть"};
+  const showHint=(message)=>{
+    const el=getHint(),copy=el.querySelector("b"),text=labels();
+    copy.textContent=text.title;
+    subtitle.textContent=message;
+    el.classList.add("show");
+  };
+  const hideHint=()=>{
+    if(!hint)return;
+    hint.classList.remove("show");
+    progress.style.transition="none";
+    progress.style.width="0%";
+  };
+  const cancelHold=()=>{
+    if(holdTimer){clearTimeout(holdTimer);holdTimer=null}
+    if(progress){progress.style.transition="none";progress.style.width="0%"}
+  };
+  const reset=()=>{
+    cancelHold();
+    gesture=null;
+    hideHint();
+  };
+  const atBottom=()=>{
+    const scroller=document.scrollingElement||document.documentElement;
+    return window.scrollY+window.innerHeight>=scroller.scrollHeight-4;
+  };
+  const ignored=target=>target instanceof Element&&!!target.closest('input,textarea,select,button,a,[contenteditable="true"],[role="button"],.wcard,.ov,.rail,.mobile-fab,.mobile-quick-menu');
+  document.addEventListener("touchstart",e=>{
+    if(PG!=="home"||e.touches.length!==1||ignored(e.target)){reset();return}
+    const t=e.touches[0];
+    cancelHold();
+    hideHint();
+    gesture={id:t.identifier,startX:t.clientX,startY:t.clientY,lastY:t.clientY,edgeY:0,pull:0,active:false};
+  },{passive:true});
+  document.addEventListener("touchmove",e=>{
+    const g=gesture;
+    if(!g||PG!=="home"||e.touches.length!==1)return;
+    const t=Array.from(e.touches).find(x=>x.identifier===g.id);
+    if(!t){reset();return}
+    const totalY=g.startY-t.clientY,dx=t.clientX-g.startX;
+    if(Math.abs(dx)>18&&Math.abs(dx)>Math.abs(totalY)*1.2){reset();return}
+    if(!g.active){
+      if(t.clientY>=g.lastY||!atBottom()){g.lastY=t.clientY;return}
+      g.active=true;
+      g.edgeY=g.lastY;
+    }
+    g.pull=g.edgeY-t.clientY;
+    g.lastY=t.clientY;
+    if(g.pull>8)e.preventDefault();
+    if(g.pull<18){
+      cancelHold();
+      hideHint();
+      return;
+    }
+    const text=labels();
+    if(g.pull<58){
+      cancelHold();
+      showHint(text.pull);
+      return;
+    }
+    showHint(text.hold);
+    if(!holdTimer){
+      progress.style.transition="none";
+      progress.style.width="0%";
+      void progress.offsetWidth;
+      progress.style.transition="width .68s linear";
+      requestAnimationFrame(()=>{if(gesture===g&&progress)progress.style.width="100%"});
+      holdTimer=setTimeout(()=>{
+        if(gesture!==g||PG!=="home"||g.pull<58)return;
+        reset();
+        go("tasks");
+        const htmlRoot=document.documentElement,oldBehavior=htmlRoot.style.scrollBehavior;
+        htmlRoot.style.scrollBehavior="auto";
+        window.scrollTo(0,0);
+        requestAnimationFrame(()=>{htmlRoot.style.scrollBehavior=oldBehavior});
+      },680);
+    }
+  },{passive:false});
+  document.addEventListener("touchend",e=>{
+    if(!gesture)return;
+    if(Array.from(e.changedTouches).some(t=>t.identifier===gesture.id))reset();
+  },{passive:true});
+  document.addEventListener("touchcancel",()=>reset(),{passive:true});
+}
+
 let CLOUD_POLL_TIMER=null;function restartCloudPolling(){if(CLOUD_POLL_TIMER)clearInterval(CLOUD_POLL_TIMER);CLOUD_POLL_TIMER=setInterval(()=>{if(AUTH?.user&&CLOUD.enabled&&!CLOUD.applying&&!CLOUD.choicePending&&!CLOUD.authRequired)restoreCloudSession()},document.hidden?180000:45000)}
 window.addEventListener("online",()=>{if(!AUTH?.user||CLOUD.authRequired)return;CLOUD.enabled=true;if(CLOUD.choicePending){setCloudSyncState("choice");return}clearTimeout(CLOUD.retryTimer);CLOUD.retryTimer=null;CLOUD.retryDelay=3000;setCloudSyncState("pending");restoreCloudSession()});document.addEventListener("visibilitychange",()=>{refreshClock();restartCloudPolling();if(document.visibilityState==="visible"&&AUTH?.user&&!CLOUD.authRequired&&!CLOUD.choicePending){CLOUD.enabled=true;restoreCloudSession()}});
 
@@ -3839,7 +3956,7 @@ window.__wwMobileNavigationBridge = {
 const HOME_WEEK_MEDIA_QUERY=window.matchMedia("(max-width:720px)");
 HOME_VW=HOME_WEEK_MEDIA_QUERY.matches?"list":"board";
 document.querySelectorAll("[data-home-vw]").forEach(button=>button.classList.toggle("on",button.dataset.homeVw===HOME_VW));
-initAppBackNavigation();initSwipeNavigation();initLocaleObserver();applyAcc();applyTheme();applyLocale(document.body);head();all();applyLocale(document.body);if(!SET.onboarded)showWelcome();if(AUTH?.user)setTimeout(restoreCloudSession,0);restartCloudPolling();if(!AUTH?.user)setTimeout(()=>collectOrphanAttachments(false).catch(()=>{}),10000);setInterval(()=>{if(AUTH?.user&&CLOUD.syncState==="synced"&&!CLOUD.choicePending)scheduleAttachmentGarbageCollection(true);else if(!AUTH?.user)collectOrphanAttachments(false).catch(()=>{})},15*60*1000)
+initAppBackNavigation();initSwipeNavigation();initHomeEdgeNavigation();initLocaleObserver();applyAcc();applyTheme();applyLocale(document.body);head();all();applyLocale(document.body);if(!SET.onboarded)showWelcome();if(AUTH?.user)setTimeout(restoreCloudSession,0);restartCloudPolling();if(!AUTH?.user)setTimeout(()=>collectOrphanAttachments(false).catch(()=>{}),10000);setInterval(()=>{if(AUTH?.user&&CLOUD.syncState==="synced"&&!CLOUD.choicePending)scheduleAttachmentGarbageCollection(true);else if(!AUTH?.user)collectOrphanAttachments(false).catch(()=>{})},15*60*1000)
 </script>
 <script>NAMES.library="Библиотека";(()=>{const $=s=>document.querySelector(s);let page="home";function sync(p){const top=$(".top"),title=$("#topTitleDate"),search=$("#srch"),add=$("#addT"),compact=["cal","tasks","stats"].includes(p),desktop=p==="tasks"&&window.matchMedia("(min-width:721px)").matches;if(title){if(compact)title.style.setProperty("display","none","important");else title.style.removeProperty("display")}if(top){top.classList.toggle("quiet-page-head",compact);top.classList.toggle("compact-add-controls",p==="cal"||p==="tasks");if(desktop)top.style.setProperty("display","none","important");else top.style.removeProperty("display")}if(!desktop&&search&&top&&!top.contains(search))top.insertBefore(search,add||null);if(desktop&&search){const bar=$("#pg-tasks .bts"),plus=bar&&bar.querySelector(".tasks-add-plus");if(bar&&plus){search.classList.add("tasks-inline-search");search.classList.remove("hide");bar.insertBefore(search,plus)}}else if(search)search.classList.remove("tasks-inline-search")}const oldRender=window.renderTasks;if(typeof oldRender==="function"){window.renderTasks=function(...args){const desktop=page==="tasks"&&window.matchMedia("(min-width:721px)").matches;if(!desktop)return oldRender.apply(this,args);const wrap=$("#srch"),input=wrap&&wrap.querySelector("input"),top=$(".top"),focused=input&&document.activeElement===input,start=focused?input.selectionStart:null,end=focused?input.selectionEnd:null;if(wrap&&top&&!top.contains(wrap))top.insertBefore(wrap,$("#addT")||null);const result=oldRender.apply(this,args);sync(page);if(focused&&input){input.focus({preventScroll:true});if(Number.isInteger(start)&&Number.isInteger(end))input.setSelectionRange(start,end)}return result}}const oldGo=window.go;if(typeof oldGo==="function"){window.go=function(p,...args){page=p;const result=oldGo.apply(this,[p,...args]);sync(p);return result}}window.addEventListener("resize",()=>sync(page),{passive:true});sync(page)})();</script>
 <script src="./additive-json-import.js?rev=2"></script>
