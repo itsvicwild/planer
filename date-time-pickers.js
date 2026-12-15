@@ -8,7 +8,7 @@
   const TIME_SELECTOR = 'input[type="time"]';
   const ALL_SELECTOR = DATE_SELECTOR + "," + TIME_SELECTOR;
   const MATERIAL_ASSETS = [
-    CDN + "/styles/base?bundle",
+    CDN + "/styles/base-lite?bundle",
     CDN + "/styles/typography?bundle",
     CDN + "/styles/datepicker?bundle",
     CDN + "/styles/timepicker?bundle",
@@ -37,7 +37,7 @@
     style.textContent = [
       'body{margin:0!important;padding:0!important;background-color:var(--bg)!important;color:var(--tx)!important;font:400 15px/1.45 "Roboto Flex",Roboto,system-ui,sans-serif!important}',
       'html{scroll-behavior:auto!important}'
-    ].join("\\n");
+    ].join("\n");
     document.head.append(style);
   }
 
