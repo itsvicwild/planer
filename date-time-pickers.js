@@ -260,8 +260,20 @@
         animate: true
       });
       host.append(datePicker.element);
-      const record = registerInstance(datePicker, host, input, trigger);
       const dateDialog = datePicker.element.querySelector("dialog");
+      // The factory renders its own field and trigger beside the modal. Our
+      // app field remains the visible control, so keep the library's hidden
+      // helper controls out of the accessibility and tab order.
+      if (dateDialog) {
+        Array.from(datePicker.element.children).forEach((child) => {
+          if (child === dateDialog) return;
+          child.setAttribute("aria-hidden", "true");
+          child.querySelectorAll("input,button,a,[tabindex]").forEach((node) => {
+            node.tabIndex = -1;
+          });
+        });
+      }
+      const record = registerInstance(datePicker, host, input, trigger);
       if (dateDialog) {
         if (!dateDialog.id) dateDialog.id = "ww-m3-date-" + Math.random().toString(36).slice(2);
         trigger.setAttribute("aria-controls", dateDialog.id);
