@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YeN8bbnf8OKz+wHMMO1OGL27fJy39fZQpNyZAn3bbVw=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+lQSlg6TbPtecArmLxPUnddZ22TlQ9MTFY+WD7fqc2E=' 'sha256-vEQJyT1oqp/Pf4MkDFxzEhG3Z3r0IMrSoogOVZhLCkE=' 'sha256-W78HeGyaPIH9o4yMEEOrit8wVzbr7CKotBhogMkHu48='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -1981,18 +1981,12 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
 *,*::before,*::after{-webkit-tap-highlight-color:transparent}
 
 
-/* Home edge gesture: pull past the bottom to open Tasks. */
-.home-edge-jump-hint{position:fixed;left:50%;bottom:24px;z-index:42;display:flex;align-items:center;gap:12px;width:min(330px,calc(100vw - 32px));padding:12px 14px 17px;border:1px solid color-mix(in srgb,var(--p) 28%,var(--ol));border-radius:20px;background:color-mix(in srgb,var(--s2) 96%,transparent);color:var(--tx);box-shadow:0 12px 34px rgba(0,0,0,.3);opacity:0;transform:translate(-50%,14px) scale(.98);pointer-events:none;transition:opacity .18s ease,transform .2s cubic-bezier(.2,.8,.2,1)}
-.home-edge-jump-hint.show{opacity:1;transform:translate(-50%,0) scale(1)}
-.home-edge-jump-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:14px;background:var(--pc);color:var(--onpc)}
-.home-edge-jump-icon .i{font-size:23px}
-.home-edge-jump-copy{flex:1;min-width:0}
-.home-edge-jump-copy b{display:block;font-size:14px;font-weight:600;line-height:1.25}
-.home-edge-jump-copy small{display:block;margin-top:3px;color:var(--tx2);font-size:12px;line-height:1.25}
-.home-edge-jump-progress{position:absolute;left:14px;right:14px;bottom:8px;height:3px;border-radius:99px;background:var(--s4);overflow:hidden}
-.home-edge-jump-progress i{display:block;width:0;height:100%;border-radius:inherit;background:var(--p);transition:width .68s linear}
-@media(max-width:720px){.home-edge-jump-hint{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
-@media(prefers-reduced-motion:reduce){.home-edge-jump-hint,.home-edge-jump-progress i{transition:none!important}}
+/* Minimal home-to-tasks edge hint, revealed by overscroll distance. */
+.home-edge-jump-hint{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;margin:2px 0 0;padding:0 12px;color:var(--tx2);font-size:13px;font-weight:550;letter-spacing:.01em;opacity:.12;transform:translate3d(0,4px,0);transition:opacity .22s ease,transform .22s ease;pointer-events:none;user-select:none}
+.home-edge-jump-hint.is-pulling{transition:none}
+.home-edge-jump-hint .i{font-size:18px;transform:translateX(-2px);transition:transform .22s ease}
+.home-edge-jump-hint.is-pulling .i{transition:none}
+@media(prefers-reduced-motion:reduce){.home-edge-jump-hint,.home-edge-jump-hint .i{transition:none!important}}
 
 </style>
 </head>
@@ -2078,6 +2072,7 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
     <section class="card c4" id="wkc"><h2><span class="i f">target</span>Неделя <span id="wk"></span></h2><div id="focus"></div></section>
     <section class="card c12"><div class="home-week-head"><h2><span class="i f">view_kanban</span>Задачи на неделю</h2><div class="home-week-actions"><button type="button" class="cyber-cat-button cat-quick" data-cat-talk title="Поговорить с киберкотиком" aria-label="Поговорить с киберкотиком"><span class="cat-face">🐈‍⬛</span><span class="cat-quick-label">Котик</span></button><div class="seg" style="margin:0"><button type="button" data-home-vw="board" class="on">Доска</button><button type="button" data-home-vw="list">Список</button></div></div></div><div class="board w" id="board"></div></section>
     <section class="card c12"><h2><span class="i f">bar_chart</span>Загруженность по неделям, часы</h2><div class="bars" id="bars"></div><div class="weekly-load-detail" id="weeklyLoadDetail" hidden></div></section>
+    <div class="home-edge-jump-hint" id="homeEdgeJumpHint" aria-hidden="true"><span>К задачам</span><span class="i">arrow_forward</span></div>
   </div>
   <div class="page" id="pg-cal"></div><div class="page" id="pg-tasks"></div><div class="page" id="pg-library"></div><div class="page" id="pg-archive"></div><div class="page" id="pg-set"></div>
 </main>
@@ -3826,103 +3821,90 @@ function initSwipeNavigation(){
 function initHomeEdgeNavigation(){
   if(window.__wwHomeEdgeNavigationReady)return;
   window.__wwHomeEdgeNavigationReady=true;
-  let hint=null,subtitle=null,progress=null,gesture=null,holdTimer=null;
-  const getHint=()=>{
-    if(hint)return hint;
-    hint=document.createElement("div");
-    hint.className="home-edge-jump-hint";
-    hint.setAttribute("role","status");
-    hint.setAttribute("aria-live","polite");
-    hint.innerHTML='<span class="home-edge-jump-icon"><span class="i">task_alt</span></span><span class="home-edge-jump-copy"><b></b><small></small></span><span class="home-edge-jump-progress"><i></i></span>';
-    subtitle=hint.querySelector("small");progress=hint.querySelector(".home-edge-jump-progress i");
-    document.body.appendChild(hint);
-    return hint;
+  const hint=$("homeEdgeJumpHint");
+  if(!hint)return;
+  const arrow=hint.querySelector(".i");
+  let gesture=null;
+  const threshold=90;
+  const labels=()=>SET?.locale==="en"?"To tasks":"К задачам";
+  const setHintLabel=()=>{hint.querySelector("span").textContent=labels()};
+  const resetHint=()=>{
+    hint.classList.remove("is-pulling");
+    hint.style.opacity="";
+    hint.style.transform="";
+    if(arrow)arrow.style.transform="";
   };
-  const labels=()=>SET?.locale==="en"
-    ? {title:"Open tasks",pull:"Pull a little further",hold:"Hold to open"}
-    : {title:"Перейти к задачам",pull:"Потяните ещё немного",hold:"Удерживайте, чтобы открыть"};
-  const showHint=(message)=>{
-    const el=getHint(),copy=el.querySelector("b"),text=labels();
-    copy.textContent=text.title;
-    subtitle.textContent=message;
-    el.classList.add("show");
-  };
-  const hideHint=()=>{
-    if(!hint)return;
-    hint.classList.remove("show");
-    progress.style.transition="none";
-    progress.style.width="0%";
-  };
-  const cancelHold=()=>{
-    if(holdTimer){clearTimeout(holdTimer);holdTimer=null}
-    if(progress){progress.style.transition="none";progress.style.width="0%"}
-  };
-  const reset=()=>{
-    cancelHold();
-    gesture=null;
-    hideHint();
+  const setPullProgress=value=>{
+    const progress=Math.max(0,Math.min(1,value/threshold));
+    hint.classList.add("is-pulling");
+    hint.style.opacity=String(.12+.88*progress);
+    hint.style.transform="translate3d(0,"+(4*(1-progress))+"px,0)";
+    if(arrow)arrow.style.transform="translateX("+(-2+5*progress)+"px)";
   };
   const atBottom=()=>{
     const scroller=document.scrollingElement||document.documentElement;
-    return window.scrollY+window.innerHeight>=scroller.scrollHeight-4;
+    return scroller.scrollTop+window.innerHeight>=scroller.scrollHeight-3;
   };
-  const ignored=target=>target instanceof Element&&!!target.closest('input,textarea,select,button,a,[contenteditable="true"],[role="button"],.wcard,.ov,.rail,.mobile-fab,.mobile-quick-menu');
+  const isIgnoredTarget=target=>{
+    if(!(target instanceof Element))return true;
+    if(!$("pg-home")?.contains(target))return true;
+    if(target.closest('input,textarea,select,button,a,[contenteditable="true"],[role="button"],.ov,.rail,.mobile-fab,.mobile-quick-menu'))return true;
+    let node=target;
+    while(node&&node!==$("pg-home")){
+      const style=getComputedStyle(node);
+      if(/auto|scroll/.test(style.overflowY)&&node.scrollHeight>node.clientHeight+1)return true;
+      node=node.parentElement;
+    }
+    return false;
+  };
+  const clearGesture=()=>{
+    gesture=null;
+    resetHint();
+  };
+  const openTasks=()=>{
+    clearGesture();
+    go("tasks");
+    const root=document.documentElement,oldBehavior=root.style.scrollBehavior;
+    root.style.scrollBehavior="auto";
+    window.scrollTo(0,0);
+    requestAnimationFrame(()=>{root.style.scrollBehavior=oldBehavior});
+  };
+  setHintLabel();
   document.addEventListener("touchstart",e=>{
-    if(PG!=="home"||e.touches.length!==1||ignored(e.target)){reset();return}
+    if(PG!=="home"||e.touches.length!==1||isIgnoredTarget(e.target)){clearGesture();return}
     const t=e.touches[0];
-    cancelHold();
-    hideHint();
-    gesture={id:t.identifier,startX:t.clientX,startY:t.clientY,lastY:t.clientY,edgeY:0,pull:0,active:false};
+    setHintLabel();
+    resetHint();
+    gesture={id:t.identifier,lastY:t.clientY,pull:0,active:false};
   },{passive:true});
   document.addEventListener("touchmove",e=>{
     const g=gesture;
     if(!g||PG!=="home"||e.touches.length!==1)return;
-    const t=Array.from(e.touches).find(x=>x.identifier===g.id);
-    if(!t){reset();return}
-    const totalY=g.startY-t.clientY,dx=t.clientX-g.startX;
-    if(Math.abs(dx)>18&&Math.abs(dx)>Math.abs(totalY)*1.2){reset();return}
-    if(!g.active){
-      if(t.clientY>=g.lastY||!atBottom()){g.lastY=t.clientY;return}
-      g.active=true;
-      g.edgeY=g.lastY;
-    }
-    g.pull=g.edgeY-t.clientY;
+    const t=Array.from(e.touches).find(item=>item.identifier===g.id);
+    if(!t){clearGesture();return}
+    const deltaY=g.lastY-t.clientY;
     g.lastY=t.clientY;
-    if(g.pull>8)e.preventDefault();
-    if(g.pull<18){
-      cancelHold();
-      hideHint();
-      return;
+    if(!g.active){
+      if(deltaY<=0||!atBottom())return;
+      g.active=true;
+      g.pull=0;
     }
-    const text=labels();
-    if(g.pull<58){
-      cancelHold();
-      showHint(text.pull);
-      return;
-    }
-    showHint(text.hold);
-    if(!holdTimer){
-      progress.style.transition="none";
-      progress.style.width="0%";
-      void progress.offsetWidth;
-      progress.style.transition="width .68s linear";
-      requestAnimationFrame(()=>{if(gesture===g&&progress)progress.style.width="100%"});
-      holdTimer=setTimeout(()=>{
-        if(gesture!==g||PG!=="home"||g.pull<58)return;
-        reset();
-        go("tasks");
-        const htmlRoot=document.documentElement,oldBehavior=htmlRoot.style.scrollBehavior;
-        htmlRoot.style.scrollBehavior="auto";
-        window.scrollTo(0,0);
-        requestAnimationFrame(()=>{htmlRoot.style.scrollBehavior=oldBehavior});
-      },680);
+    if(deltaY>0||g.pull>0)e.preventDefault();
+    g.pull=Math.max(0,g.pull+deltaY);
+    if(g.pull>0)setPullProgress(g.pull);
+    else{
+      resetHint();
+      g.active=false;
     }
   },{passive:false});
   document.addEventListener("touchend",e=>{
-    if(!gesture)return;
-    if(Array.from(e.changedTouches).some(t=>t.identifier===gesture.id))reset();
+    const g=gesture;
+    if(!g||!Array.from(e.changedTouches).some(t=>t.identifier===g.id))return;
+    if(PG==="home"&&g.active&&g.pull>=threshold)openTasks();
+    else clearGesture();
   },{passive:true});
-  document.addEventListener("touchcancel",()=>reset(),{passive:true});
+  document.addEventListener("touchcancel",()=>clearGesture(),{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearGesture()});
 }
 
 let CLOUD_POLL_TIMER=null;function restartCloudPolling(){if(CLOUD_POLL_TIMER)clearInterval(CLOUD_POLL_TIMER);CLOUD_POLL_TIMER=setInterval(()=>{if(AUTH?.user&&CLOUD.enabled&&!CLOUD.applying&&!CLOUD.choicePending&&!CLOUD.authRequired)restoreCloudSession()},document.hidden?180000:45000)}
