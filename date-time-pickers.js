@@ -75,7 +75,7 @@
   function labelFor(input) {
     const aria = input.getAttribute("aria-label");
     if (aria) return aria;
-    const label = input.labels && input.labels[0];
+    const label = (input.labels && input.labels[0]) || input.closest("label");
     if (label) {
       const clone = label.cloneNode(true);
       clone.querySelectorAll("input,button,select,textarea").forEach((node) => node.remove());
