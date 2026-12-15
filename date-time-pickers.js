@@ -106,12 +106,16 @@
     return '<span class="ww-m3-picker-value">' + value.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]) + '</span><span class="i ww-m3-picker-icon" aria-hidden="true">' + icon + "</span>";
   }
 
+  function eventIsAllDay() {
+    return !!document.getElementById("f_allDay")?.checked || document.getElementById("f_k")?.value === "holiday";
+  }
+
   function refreshTrigger(input) {
     const button = input && input._wwM3Trigger;
     if (!button) return;
     if (input.dataset.wwPickerType === "date") button.innerHTML = triggerMarkup(input);
     else button.innerHTML = triggerMarkup(input);
-    button.disabled = !!input.disabled;
+    button.disabled = !!input.disabled || ((input.id === "f_a" || input.id === "f_z") && eventIsAllDay());
     button.setAttribute("aria-label", labelFor(input) + ": " + (input.dataset.wwPickerType === "date" ? dateText(input.value) : input.value || (english() ? "Choose time" : "Выбрать время")));
   }
 
@@ -430,19 +434,23 @@
     }
   }
 
-  document.addEventListener("change", (event) => {
-    const target = event.target;
-    if (!(target instanceof HTMLInputElement)) return;
-    if (target.dataset.wwM3Enhanced !== "true") return;
-    window.queueMicrotask(() => {
-      if (target._wwM3Trigger && target.id !== "f_time") refreshTrigger(target);
-      if (target.id === "f_time") syncTaskTimeClear(target);
-      const allDay = !!document.getElementById("f_allDay")?.checked || document.getElementById("f_k")?.value === "holiday";
-      ["f_a", "f_z"].forEach((id) => {
-        const input = document.getElementById(id);
-        if (input && input._wwM3Trigger) input._wwM3Trigger.disabled = !!input.disabled || allDay;
-      });
+  function syncPickerTriggers() {
+    const inputs = document.querySelectorAll(".ww-m3-picker-source");
+    inputs.forEach((input) => {
+      if (input.id === "f_time") syncTaskTimeClear(input);
+      else refreshTrigger(input);
     });
+  }
+
+  document.addEventListener("change", () => {
+    window.queueMicrotask(syncPickerTriggers);
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target && target.closest("[data-event-holiday]")) {
+      window.queueMicrotask(syncPickerTriggers);
+    }
   });
 
   function refreshForViewport() {
