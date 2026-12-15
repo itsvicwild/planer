@@ -104,6 +104,8 @@
     input.dataset.wwPickerType = type;
     input.dataset.wwPickerMin = input.getAttribute("min") || "";
     input.dataset.wwPickerMax = input.getAttribute("max") || "";
+    input.dataset.wwPickerOldTabindex = input.getAttribute("tabindex") === null ? "__none__" : input.getAttribute("tabindex");
+    input.dataset.wwPickerOldAriaHidden = input.getAttribute("aria-hidden") === null ? "__none__" : input.getAttribute("aria-hidden");
     input.dataset.wwPickerEnhanced = "true";
     input.classList.add("ww-picker-source");
     input.setAttribute("aria-hidden", "true");
@@ -130,6 +132,31 @@
   function enhance(root) {
     if (!desktop() || !root || !root.querySelectorAll) return;
     root.querySelectorAll(SOURCE_SELECTOR).forEach(enhanceInput);
+  }
+
+  function restoreInput(input) {
+    if (!input || input.dataset.wwPickerEnhanced !== "true") return;
+    if (activeInput === input) closePicker(false);
+    const button = input._wwPickerButton;
+    const type = input.dataset.wwPickerType;
+    const oldTabindex = input.dataset.wwPickerOldTabindex;
+    const oldAriaHidden = input.dataset.wwPickerOldAriaHidden;
+    if (button) button.remove();
+    input.type = type;
+    input.classList.remove("ww-picker-source");
+    if (oldTabindex === "__none__") input.removeAttribute("tabindex");
+    else if (oldTabindex !== undefined) input.setAttribute("tabindex", oldTabindex);
+    if (oldAriaHidden === "__none__") input.removeAttribute("aria-hidden");
+    else if (oldAriaHidden !== undefined) input.setAttribute("aria-hidden", oldAriaHidden);
+    delete input._wwPickerButton;
+    ["wwPickerType","wwPickerMin","wwPickerMax","wwPickerEnhanced","wwPickerOldTabindex","wwPickerOldAriaHidden"].forEach(key => delete input.dataset[key]);
+  }
+
+  function refreshForViewport() {
+    const modal = document.getElementById("md");
+    if (!modal) return;
+    if (desktop()) enhance(modal);
+    else modal.querySelectorAll(".ww-picker-source").forEach(restoreInput);
   }
 
   function minMaxFor(input) {
@@ -515,6 +542,13 @@
       if (s.mode === "scroll") {
         s.mode = "input";
       } else {
+        if (s.cleared) {
+          s.mode = "scroll";
+          s.valid = true;
+          renderTimePicker();
+          focusTimeView();
+          return true;
+        }
         const field = dialog.querySelector("#wwTimeTextInput");
         const match = field && /^([01]\d|2[0-3]):([0-5]\d)$/.exec(field.value);
         if (match) {
@@ -613,6 +647,10 @@
       modal.querySelectorAll(".ww-picker-source").forEach(syncTrigger);
     });
   });
+
+  const desktopMedia = window.matchMedia(DESKTOP_QUERY);
+  if (desktopMedia.addEventListener) desktopMedia.addEventListener("change", refreshForViewport);
+  else if (desktopMedia.addListener) desktopMedia.addListener(refreshForViewport);
 
   window.WWDateTimePickers = { enhance };
 })();
