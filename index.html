@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-X1g4mustbbYR/akAi5y17yTpWht5AzWIyuziI5ansTQ=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-c7W2wey53kQ0O2/JVQeBZfDucXLN/y4huhWdOoJBgRI=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -3848,15 +3848,18 @@ function initHomeEdgeNavigation(){
   const isIgnoredTarget=target=>{
     if(!(target instanceof Element))return true;
     if(!$("pg-home")?.contains(target))return true;
-    if(target.closest('input,textarea,select,button,a,[contenteditable="true"],[role="button"],.ov,.rail,.mobile-fab,.mobile-quick-menu'))return true;
+    return !!target.closest('input,textarea,select,button,a,[contenteditable="true"],[role="button"],.ov,.rail,.mobile-fab,.mobile-quick-menu');
+  };
+  const findNestedScroller=target=>{
     let node=target;
     while(node&&node!==$("pg-home")){
       const style=getComputedStyle(node);
-      if(/auto|scroll/.test(style.overflowY)&&node.scrollHeight>node.clientHeight+1)return true;
+      if(/auto|scroll/.test(style.overflowY)&&node.scrollHeight>node.clientHeight+1)return node;
       node=node.parentElement;
     }
-    return false;
+    return null;
   };
+  const nestedAtBottom=node=>!node||node.scrollTop+node.clientHeight>=node.scrollHeight-3;
   const clearGesture=()=>{
     gesture=null;
     resetHint();
@@ -3875,7 +3878,7 @@ function initHomeEdgeNavigation(){
     const t=e.touches[0];
     setHintLabel();
     resetHint();
-    gesture={id:t.identifier,lastY:t.clientY,pull:0,active:false};
+    gesture={id:t.identifier,lastY:t.clientY,pull:0,active:false,nestedScroller:findNestedScroller(e.target)};
   },{passive:true});
   document.addEventListener("touchmove",e=>{
     const g=gesture;
@@ -3885,7 +3888,7 @@ function initHomeEdgeNavigation(){
     const deltaY=g.lastY-t.clientY;
     g.lastY=t.clientY;
     if(!g.active){
-      if(deltaY<=0||!atBottom())return;
+      if(deltaY<=0||!atBottom()||!nestedAtBottom(g.nestedScroller))return;
       g.active=true;
       g.pull=0;
     }
