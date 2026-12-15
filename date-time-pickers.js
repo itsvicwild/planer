@@ -412,6 +412,7 @@
         input._wwM3TaskHandler = handler;
         input._wwM3Trigger = taskTrigger;
         taskTrigger.dataset.wwOriginalControls = taskTrigger.getAttribute("aria-controls") || "__none__";
+        taskTrigger.removeAttribute("aria-controls");
         taskTrigger.setAttribute("aria-haspopup", "dialog");
         taskTrigger.setAttribute("aria-expanded", "false");
         syncTaskTimeClear(input);
@@ -424,7 +425,6 @@
     trigger.className = "ww-m3-picker-trigger ww-m3-" + originalType + "-trigger";
     trigger.setAttribute("aria-haspopup", "dialog");
     trigger.setAttribute("aria-expanded", "false");
-    trigger.setAttribute("aria-controls", "mtrl-" + (originalType === "date" ? "datepicker" : "time-picker"));
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
