@@ -196,10 +196,18 @@
   }
 
   function registerInstance(component, host, source, trigger) {
-    const record = { component, host, source, trigger, destroying: false };
+    const record = {
+      component, host, source, trigger,
+      originalControls: trigger ? trigger.getAttribute("aria-controls") : null,
+      destroying: false
+    };
     activeInstances.add(record);
     component.on("close", () => {
-      if (trigger) trigger.setAttribute("aria-expanded", "false");
+      if (trigger) {
+        trigger.setAttribute("aria-expanded", "false");
+        if (record.originalControls === null) trigger.removeAttribute("aria-controls");
+        else trigger.setAttribute("aria-controls", record.originalControls);
+      }
       window.setTimeout(() => destroyRecord(record), 0);
     });
     if (trigger) trigger.setAttribute("aria-expanded", "true");
@@ -248,6 +256,11 @@
       });
       host.append(datePicker.element);
       const record = registerInstance(datePicker, host, input, trigger);
+      const dateDialog = datePicker.element.querySelector("dialog");
+      if (dateDialog) {
+        if (!dateDialog.id) dateDialog.id = "ww-m3-date-" + Math.random().toString(36).slice(2);
+        trigger.setAttribute("aria-controls", dateDialog.id);
+      }
       datePicker.on("change", (payload) => {
         let value = payload && payload.iso;
         if (!value && payload && payload.value instanceof Date) value = toISO(payload.value);
@@ -284,6 +297,11 @@
       });
       host.append(timePicker.element);
       const record = registerInstance(timePicker, host, input, trigger);
+      const timeDialog = timePicker.dialogElement;
+      if (timeDialog) {
+        if (!timeDialog.id) timeDialog.id = "ww-m3-time-" + Math.random().toString(36).slice(2);
+        trigger.setAttribute("aria-controls", timeDialog.id);
+      }
       timePicker.on("change", (payload) => {
         if (payload && typeof payload.value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(payload.value)) {
           dispatchValue(input, payload.value);
@@ -310,7 +328,9 @@
     input.dataset.wwPickerMin = input.getAttribute("min") || "";
     input.dataset.wwPickerMax = input.getAttribute("max") || "";
     input.dataset.wwOriginalTabindex = input.getAttribute("tabindex") === null ? "__none__" : input.getAttribute("tabindex");
+    const originalValue = input.value;
     input.type = "hidden";
+    input.value = originalValue;
 
     if (input.id === "f_time") {
       const taskTrigger = document.querySelector('[data-toggle-extra="time"]');
@@ -324,8 +344,8 @@
         taskTrigger.addEventListener("click", handler);
         input._wwM3TaskHandler = handler;
         input._wwM3Trigger = taskTrigger;
+        taskTrigger.dataset.wwOriginalControls = taskTrigger.getAttribute("aria-controls") || "__none__";
         taskTrigger.setAttribute("aria-haspopup", "dialog");
-        taskTrigger.setAttribute("aria-controls", "wwMaterialTimePicker");
         taskTrigger.setAttribute("aria-expanded", "false");
         syncTaskTimeClear(input);
       }
@@ -367,7 +387,9 @@
       const trigger = input._wwM3Trigger;
       if (trigger && input._wwM3TaskHandler) trigger.removeEventListener("click", input._wwM3TaskHandler);
       trigger?.removeAttribute("aria-haspopup");
-      trigger?.removeAttribute("aria-controls");
+      if (trigger?.dataset.wwOriginalControls === "__none__") trigger.removeAttribute("aria-controls");
+      else if (trigger?.dataset.wwOriginalControls) trigger.setAttribute("aria-controls", trigger.dataset.wwOriginalControls);
+      delete trigger?.dataset.wwOriginalControls;
       trigger?.setAttribute("aria-expanded", "false");
       trigger?.parentElement?.querySelector("[data-ww-clear-task-time]")?.remove();
     } else {
@@ -384,9 +406,9 @@
 
   function restoreAll(root) {
     const scope = root && root.querySelectorAll ? root : document;
-    scope.querySelectorAll(".ww-m3-picker-host").forEach((host) => {
-      for (const record of [...activeInstances]) if (record.host === host) destroyRecord(record);
-    });
+    for (const record of [...activeInstances]) {
+      if (!root || !root.contains || root.contains(record.source)) destroyRecord(record);
+    }
     scope.querySelectorAll(".ww-m3-picker-source").forEach(restoreInput);
     scope.querySelectorAll(ALL_SELECTOR).forEach((input) => {
       if (input.dataset.wwM3Enhanced === "true") restoreInput(input);
