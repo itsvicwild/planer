@@ -30,12 +30,24 @@
   const locale = () => english() ? "en-US" : "ru-RU";
   const pad = (value) => String(value).padStart(2, "0");
 
+  function preserveAppDocumentStyles() {
+    if (document.getElementById("ww-m3-document-compat")) return;
+    const style = document.createElement("style");
+    style.id = "ww-m3-document-compat";
+    style.textContent = [
+      'body{margin:0!important;padding:0!important;background-color:var(--bg)!important;color:var(--tx)!important;font:400 15px/1.45 "Roboto Flex",Roboto,system-ui,sans-serif!important}',
+      'html{scroll-behavior:auto!important}'
+    ].join("\\n");
+    document.head.append(style);
+  }
+
   function loadLibrary() {
     if (!libraryPromise) {
       libraryPromise = (async () => {
         // Load the official factory styles in the documented order. The
         // component factories remain framework-free and have no runtime deps.
         for (const url of MATERIAL_ASSETS.slice(0, 4)) await import(url);
+        preserveAppDocumentStyles();
         const [dateModule, timeModule] = await Promise.all([
           import(MATERIAL_ASSETS[4]),
           import(MATERIAL_ASSETS[5])
