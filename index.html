@@ -1948,6 +1948,27 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
 }
 .sth{background:var(--bg)!important;}
 
+
+/* Mobile navigation: icon-only bar with full-size touch targets. */
+@media(max-width:720px){
+  .rail{
+    height:calc(56px + env(safe-area-inset-bottom,0px))!important;
+    padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))!important;
+  }
+  .ni{gap:0!important}
+  .ni .ni-label{display:none!important}
+  .ni .pill{
+    width:48px!important;
+    height:48px!important;
+    border-radius:24px!important;
+  }
+  .mobile-fab{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+  .mobile-quick-menu{bottom:calc(147px + env(safe-area-inset-bottom,0px))!important}
+  body.calendar-view-fixed main{
+    padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
+
 </style>
 </head>
 <body>
