@@ -1949,23 +1949,24 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
 .sth{background:var(--bg)!important;}
 
 
-/* Mobile navigation: icon-only bar with full-size touch targets. */
+/* Mobile navigation: taller bar and generous full-height touch targets. */
 @media(max-width:720px){
   .rail{
-    height:calc(56px + env(safe-area-inset-bottom,0px))!important;
-    padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))!important;
+    height:calc(72px + env(safe-area-inset-bottom,0px))!important;
+    padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))!important;
   }
-  .ni{gap:0!important}
+  .ni{gap:0!important;min-height:56px!important}
   .ni .ni-label{display:none!important}
   .ni .pill{
-    width:56px!important;
-    height:32px!important;
-    border-radius:16px!important;
+    width:60px!important;
+    height:40px!important;
+    border-radius:20px!important;
   }
-  .mobile-fab{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
-  .mobile-quick-menu{bottom:calc(147px + env(safe-area-inset-bottom,0px))!important}
+  main{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))!important}
+  .mobile-fab{bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}
+  .mobile-quick-menu{bottom:calc(163px + env(safe-area-inset-bottom,0px))!important}
   body.calendar-view-fixed main{
-    padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))!important;
+    padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;
   }
 }
 
