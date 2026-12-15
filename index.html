@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+lQSlg6TbPtecArmLxPUnddZ22TlQ9MTFY+WD7fqc2E=' 'sha256-vEQJyT1oqp/Pf4MkDFxzEhG3Z3r0IMrSoogOVZhLCkE=' 'sha256-W78HeGyaPIH9o4yMEEOrit8wVzbr7CKotBhogMkHu48='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-j3YMXM3vm0DTwWsbnJHVFNkmm7fjD4xlTj24fiSyMsU=' 'sha256-K7j4A2LTsYwdT3bTSaEJTScdSBK5ZlmW2fYsuLggVF0=' 'sha256-MAjh6zMoQtIuEg+RjGIFLng9NQ/QJyz3xWBX3X5LpS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -1982,7 +1982,7 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
 
 
 /* Minimal home-to-tasks edge hint, revealed by overscroll distance. */
-.home-edge-jump-hint{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;margin:2px 0 0;padding:0 12px;color:var(--tx2);font-size:13px;font-weight:550;letter-spacing:.01em;opacity:.12;transform:translate3d(0,4px,0);transition:opacity .22s ease,transform .22s ease;pointer-events:none;user-select:none}
+.home-edge-jump-hint{grid-column:1 / -1;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;margin:2px 0 0;padding:0 12px;color:var(--tx2);font-size:13px;font-weight:550;letter-spacing:.01em;opacity:.12;transform:translate3d(0,4px,0);transition:opacity .22s ease,transform .22s ease;pointer-events:none;user-select:none}
 .home-edge-jump-hint.is-pulling{transition:none}
 .home-edge-jump-hint .i{font-size:18px;transform:translateX(-2px);transition:transform .22s ease}
 .home-edge-jump-hint.is-pulling .i{transition:none}
