@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-c7W2wey53kQ0O2/JVQeBZfDucXLN/y4huhWdOoJBgRI=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4aiQge6SMIWo5gOblUhkKB1N0eOSW3klKtPqWnOZLP4=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -96,7 +96,9 @@ main{padding:24px 28px 40px 8px;min-width:0}
 .wcard{max-height:calc(100vh - 230px);min-height:420px;overflow:auto}
 .sth{position:sticky;top:0;z-index:5;background:var(--s2);display:block}.sth>.wk-h,.sth>.ad{position:relative}
 .wg{padding-top:8px}
-.we{touch-action:none;user-select:none;cursor:grab}
+.we{touch-action:pan-y;user-select:none;cursor:grab;padding-right:20px}
+.we-drag-handle{display:none}
+@media (pointer:coarse){.we-drag-handle{display:flex;position:absolute;z-index:2;right:2px;top:2px;bottom:2px;width:15px;align-items:center;justify-content:center;border-radius:5px;background:rgba(0,0,0,.09);color:inherit;opacity:.62;font-size:13px;line-height:1;touch-action:none;cursor:grab}}
 .bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:8px}
 .bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:12px;color:var(--tx2)}.bc em{font-style:normal;color:var(--tx)}
 .st{width:100%;max-width:44px;border-radius:12px 12px 6px 6px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);min-height:6px;transition:height .4s}
@@ -2964,7 +2966,7 @@ const nw=new Date(),nh=nw.getHours()+nw.getMinutes()/60,tt=d=>d.getTime()===toda
 let h=calTop(season(addD(CW,3)),fmt(CW,{day:"numeric",month:"short"})+" – "+fmt(addD(CW,6),{day:"numeric",month:"short",year:"numeric"}))+`<div class="wcard" id="wcard"><div class="sth"><div class="wk-h"><div></div>${dd.map((d,i)=>`<div class="wh ${tt(d)?"t":""}" data-day="${ds(d)}">${DN[i]}<b>${d.getDate()}</b></div>`).join("")}</div>`;
 const spans=allDaySpanSegments(ds(CW),ds(addD(CW,6))),spanLanes=spans.reduce((max,x)=>Math.max(max,x.lane+1),0);
 h+=`<div class="ad" style="--span-lanes:${spanLanes}"><div class="al">весь день</div>${dd.map(d=>`<div>${allDayColumn(d)}</div>`).join("")}${spanLanes?`<div class="ad-span-layer" style="--span-lanes:${spanLanes}">${allDaySpanMarkup(spans,"week")}</div>`:""}</div>`;h+=`</div><div class="wg"><div class="tcol">${Array.from({length:z-a},(_,i)=>`<div class="hr">${pad2(a+i)}:00</div>`).join("")}</div>${dd.map((d,i)=>{const timed=ev[i].filter(e=>!e.allDay).map((e,order)=>({e,order,start:hm(e.a),end:hm(e.z)})).sort((x,y)=>x.start-y.start||y.end-x.end),groups=[];let group=[],groupEnd=-Infinity;for(const item of timed){if(group.length&&item.start>=groupEnd){groups.push(group);group=[];groupEnd=-Infinity}group.push(item);groupEnd=Math.max(groupEnd,item.end)}if(group.length)groups.push(group);const pl=[];for(const cluster of groups){const lanes=[];const placed=cluster.map(item=>{let q=lanes.findIndex(end=>end<=item.start);if(q<0){q=lanes.length;lanes.push(item.end)}else lanes[q]=item.end;return{...item,q}}),L=Math.max(1,lanes.length);placed.forEach(item=>pl.push({...item,L}))}pl.sort((x,y)=>x.order-y.order);
-return `<div class="wc" data-col="${ds(d)}" style="height:${(z-a)*HH}px">${pl.map(({e,q,L,start})=>`<div class="we" data-oe="${e.id}" data-od="${e._occDate||ds(d)}" data-event-day-offset="${Math.max(0,Math.round((pd(ds(d))-pd(e._occDate||e.date))/864e5))}" style="--c:${eventColor(e)};color:${eventTextColor(e)};top:${(start-a)*HH}px;height:${Math.max(22,dur(e)*HH-2)}px;left:calc(${q*100/L}% + 1px);width:calc(${100/L}% - 3px)">${e.k==="holiday"?"🎉 ":""}${esc(e.t)}<small>${e.allDay?"Весь день":e.a+"–"+e.z}</small></div>`).join("")}${tt(d)&&nh>=a&&nh<z?`<i class="nl" style="top:${(nh-a)*HH}px"></i>`:""}</div>`}).join("")}</div></div>`;
+return `<div class="wc" data-col="${ds(d)}" style="height:${(z-a)*HH}px">${pl.map(({e,q,L,start})=>`<div class="we" data-oe="${e.id}" data-od="${e._occDate||ds(d)}" data-event-day-offset="${Math.max(0,Math.round((pd(ds(d))-pd(e._occDate||e.date))/864e5))}" style="--c:${eventColor(e)};color:${eventTextColor(e)};top:${(start-a)*HH}px;height:${Math.max(22,dur(e)*HH-2)}px;left:calc(${q*100/L}% + 1px);width:calc(${100/L}% - 3px)">${e.k==="holiday"?"🎉 ":""}${esc(e.t)}<small>${e.allDay?"Весь день":e.a+"–"+e.z}</small><span class="we-drag-handle" aria-label="Перетащить мероприятие">⠿</span></div>`).join("")}${tt(d)&&nh>=a&&nh<z?`<i class="nl" style="top:${(nh-a)*HH}px"></i>`:""}</div>`}).join("")}</div></div>`;
 const oc=$("wcard"),st=oc?oc.scrollTop:null;$("pg-cal").innerHTML=h+calNote;const fresh=$("wcard");requestAnimationFrame(()=>{if(fresh)fresh.scrollTop=st!=null?st:Math.max(0,(window.innerHeight<520?5:7)*HH)})}
 function ics(){
  const z=n=>String(n).padStart(2,"0"),dt=s=>String(s||"").replace(/-/g,""),stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z"),D=["MO","TU","WE","TH","FR","SA","SU"];
@@ -3757,7 +3759,7 @@ let DG=null,SUP=0;
 const dtip=document.createElement("div");dtip.style.cssText="position:fixed;z-index:40;background:var(--tx);color:var(--bg);padding:6px 10px;border-radius:10px;font-size:12.5px;pointer-events:none;display:none";document.body.appendChild(dtip);
 function dropTarget(x){const c=[...document.querySelectorAll(".wc")].find(c=>{const r=c.getBoundingClientRect();return x>=r.left&&x<r.right});return c?{c,r:c.getBoundingClientRect()}:null}
 const snapMin=(y,r,off)=>Math.round(((y-off-r.top)/HH*60+DS0*60)/15)*15;
-document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest(".we");if(!el||e.button>0)return;DG={el,id:el.dataset.oe,od:el.dataset.od,dayOffset:Math.max(0,Number(el.dataset.eventDayOffset)||0),sx:e.clientX,sy:e.clientY,off:e.clientY-el.getBoundingClientRect().top,moved:false}});
+document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest(".we");if(!el||e.button>0)return;if(e.pointerType==="touch"&&!(e.target.closest&&e.target.closest(".we-drag-handle")))return;DG={el,id:el.dataset.oe,od:el.dataset.od,dayOffset:Math.max(0,Number(el.dataset.eventDayOffset)||0),sx:e.clientX,sy:e.clientY,off:e.clientY-el.getBoundingClientRect().top,moved:false}});
 document.addEventListener("pointermove",e=>{if(!DG)return;const dx=e.clientX-DG.sx,dy=e.clientY-DG.sy;
 if(!DG.moved){if(Math.hypot(dx,dy)<6)return;DG.moved=true;Object.assign(DG.el.style,{pointerEvents:"none",zIndex:10,opacity:".8"});dtip.style.display="block"}
 DG.el.style.transform=`translate(${dx}px,${dy}px)`;const t=dropTarget(e.clientX),ev=E.find(y=>sameId(y.id,DG.id));
@@ -3843,12 +3845,12 @@ function initHomeEdgeNavigation(){
   };
   const atBottom=()=>{
     const scroller=document.scrollingElement||document.documentElement;
-    return scroller.scrollTop+window.innerHeight>=scroller.scrollHeight-3;
+    return scroller.scrollTop+window.innerHeight>=scroller.scrollHeight-8;
   };
   const isIgnoredTarget=target=>{
     if(!(target instanceof Element))return true;
     if(!$("pg-home")?.contains(target))return true;
-    return !!target.closest('input,textarea,select,button,a,[contenteditable="true"],[role="button"],.ov,.rail,.mobile-fab,.mobile-quick-menu');
+    return !!target.closest('input,textarea,select,[contenteditable="true"],.ov,.rail,.mobile-fab,.mobile-quick-menu');
   };
   const findNestedScroller=target=>{
     let node=target;
