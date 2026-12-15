@@ -438,6 +438,10 @@
 
   function enhance(root) {
     if (!desktopMedia.matches || !root || !root.querySelectorAll) return;
+    if (libraryFailure) {
+      restoreAll(root);
+      return;
+    }
     root.querySelectorAll(ALL_SELECTOR).forEach(enhanceInput);
     const allDay = !!root.querySelector("#f_allDay")?.checked || root.querySelector("#f_k")?.value === "holiday";
     if (allDay) {
@@ -472,6 +476,7 @@
   }
 
   function restoreAll(root) {
+    document.documentElement.classList.add("ww-m3-pickers-fallback");
     const scope = root && root.querySelectorAll ? root : document;
     for (const record of [...activeInstances]) {
       if (!root || !root.contains || root.contains(record.source)) destroyRecord(record);
@@ -521,7 +526,11 @@
 
   // Warm the pinned library on the first app load; the service worker caches
   // these versioned CDN modules for subsequent offline launches.
-  void loadLibrary().catch(() => {});
+  void loadLibrary().then(() => {
+    document.documentElement.classList.remove("ww-m3-pickers-fallback");
+  }).catch(() => {
+    document.documentElement.classList.add("ww-m3-pickers-fallback");
+  });
 
   window.WWDateTimePickers = { enhance, cleanup, restoreAll, version: VERSION };
 })();
