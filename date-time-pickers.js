@@ -430,7 +430,7 @@
     let html = "";
     for (let value = 0; value < count; value++) {
       const current = value === selected;
-      html += '<button type="button" class="ww-time-option' + (current ? " is-current" : "") + '" data-action="time-value" data-time-part="' + part + '" data-time-index="' + value + '" aria-selected="' + String(current) + '">' + pad(value) + "</button>";
+      html += '<button type="button" role="option" class="ww-time-option' + (current ? " is-current" : "") + '" data-action="time-value" data-time-part="' + part + '" data-time-index="' + value + '" aria-selected="' + String(current) + '">' + pad(value) + "</button>";
     }
     return html;
   }
@@ -448,9 +448,9 @@
     if (s.mode === "scroll") {
       selection =
         '<div class="ww-time-columns">' +
-          '<div class="ww-time-column"><div class="ww-time-column-label">' + (english ? "Hour" : "Часы") + '</div><div class="ww-time-track"><div class="ww-time-options" data-time-part="hours" aria-label="' + (english ? "Hours" : "Часы") + '">' + buildTimeOptions("hours", 24, s.hours) + '</div></div></div>' +
+          '<div class="ww-time-column"><div class="ww-time-column-label">' + (english ? "Hour" : "Часы") + '</div><div class="ww-time-track"><div class="ww-time-options" role="listbox" aria-orientation="vertical" data-time-part="hours" aria-label="' + (english ? "Hours" : "Часы") + '">' + buildTimeOptions("hours", 24, s.hours) + '</div></div></div>' +
           '<div class="ww-time-separator" aria-hidden="true">:</div>' +
-          '<div class="ww-time-column"><div class="ww-time-column-label">' + (english ? "Minute" : "Минуты") + '</div><div class="ww-time-track"><div class="ww-time-options" data-time-part="minutes" aria-label="' + (english ? "Minutes" : "Минуты") + '">' + buildTimeOptions("minutes", 60, s.minutes) + "</div></div></div>" +
+          '<div class="ww-time-column"><div class="ww-time-column-label">' + (english ? "Minute" : "Минуты") + '</div><div class="ww-time-track"><div class="ww-time-options" role="listbox" aria-orientation="vertical" data-time-part="minutes" aria-label="' + (english ? "Minutes" : "Минуты") + '">' + buildTimeOptions("minutes", 60, s.minutes) + "</div></div></div>" +
         "</div>";
     } else {
       selection =
@@ -555,11 +555,9 @@
           s.hours = Number(match[1]);
           s.minutes = Number(match[2]);
           s.valid = true;
+          s.cleared = false;
         } else {
-          s.valid = false;
-          updateTimeReadout();
-          if (field) field.focus();
-          return true;
+          s.valid = true;
         }
         s.mode = "scroll";
       }
@@ -609,7 +607,42 @@
   }
 
   function handleDialogKeydown(event) {
-    if (!pickerState || pickerState.kind !== "date" || pickerState.view !== "day") return;
+    if (!pickerState) return;
+    if (pickerState.kind === "time") {
+      if (pickerState.mode === "input" && event.target.id === "wwTimeTextInput" && event.key === "Enter" && pickerState.valid !== false) {
+        event.preventDefault();
+        closePicker(true);
+        return;
+      }
+      if (pickerState.mode === "scroll") {
+        const option = event.target.closest && event.target.closest(".ww-time-option");
+        if (!option) return;
+        const part = option.dataset.timePart;
+        if (part !== "hours" && part !== "minutes") return;
+        const maximum = part === "hours" ? 23 : 59;
+        const current = pickerState[part];
+        let next = current;
+        if (event.key === "ArrowUp") next = Math.max(0, current - 1);
+        else if (event.key === "ArrowDown") next = Math.min(maximum, current + 1);
+        else if (event.key === "PageUp") next = Math.max(0, current - 5);
+        else if (event.key === "PageDown") next = Math.min(maximum, current + 5);
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = maximum;
+        else return;
+        event.preventDefault();
+        pickerState[part] = next;
+        pickerState.cleared = false;
+        pickerState.valid = true;
+        const list = dialog.querySelector('.ww-time-options[data-time-part="' + part + '"]');
+        if (list) list.scrollTop = next * ROW_HEIGHT;
+        updateTimeReadout();
+        const target = dialog.querySelector('.ww-time-option[data-time-part="' + part + '"][data-time-index="' + next + '"]');
+        if (target) target.focus({ preventScroll: true });
+        return;
+      }
+      return;
+    }
+    if (pickerState.kind !== "date" || pickerState.view !== "day") return;
     const focused = event.target.closest && event.target.closest("[data-date]");
     if (!focused) return;
     const date = parseISO(focused.dataset.date);
