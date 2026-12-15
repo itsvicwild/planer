@@ -222,6 +222,7 @@
     if (!record || record.destroying) return;
     record.destroying = true;
     try {
+      record.observer?.disconnect();
       record.component.destroy();
     } catch (error) {
       console.warn("Wild Workspace: Material picker cleanup failed", error);
@@ -264,6 +265,21 @@
       if (dateDialog) {
         if (!dateDialog.id) dateDialog.id = "ww-m3-date-" + Math.random().toString(36).slice(2);
         trigger.setAttribute("aria-controls", dateDialog.id);
+        const localize = () => {
+          const cancel = dateDialog.querySelector('[data-action="cancel"]');
+          const confirm = dateDialog.querySelector('[data-action="confirm"]');
+          const cancelText = english() ? "Cancel" : "Отмена";
+          const confirmText = english() ? "OK" : "Готово";
+          if (cancel && cancel.textContent !== cancelText) cancel.textContent = cancelText;
+          if (cancel && cancel.getAttribute("aria-label") !== cancelText) cancel.setAttribute("aria-label", cancelText);
+          if (confirm && confirm.textContent !== confirmText) confirm.textContent = confirmText;
+          if (confirm && confirm.getAttribute("aria-label") !== confirmText) confirm.setAttribute("aria-label", confirmText);
+        };
+        localize();
+        if (typeof MutationObserver === "function") {
+          record.observer = new MutationObserver(localize);
+          record.observer.observe(dateDialog, { childList: true, subtree: true });
+        }
       }
       datePicker.on("change", (payload) => {
         let value = payload && payload.iso;
@@ -297,7 +313,9 @@
         format: "24h",
         orientation: "vertical",
         inline: false,
-        minuteStep: 1
+        minuteStep: 1,
+        cancelText: english() ? "Cancel" : "Отмена",
+        confirmText: english() ? "OK" : "Готово"
       });
       host.append(timePicker.element);
       const record = registerInstance(timePicker, host, input, trigger);
@@ -305,6 +323,30 @@
       if (timeDialog) {
         if (!timeDialog.id) timeDialog.id = "ww-m3-time-" + Math.random().toString(36).slice(2);
         trigger.setAttribute("aria-controls", timeDialog.id);
+        const localize = () => {
+          const toggle = timeDialog.querySelector(".mtrl-time-picker__toggle-type");
+          const selectors = timeDialog.querySelector(".mtrl-time-picker__selectors");
+          const unitNames = english()
+            ? { hour: "Hour", minute: "Minute", second: "Second" }
+            : { hour: "Часы", minute: "Минуты", second: "Секунды" };
+          if (toggle) {
+            const text = english() ? "Toggle time input" : "Переключить ввод времени";
+            if (toggle.getAttribute("aria-label") !== text) toggle.setAttribute("aria-label", text);
+          }
+          if (selectors) {
+            const text = english() ? "Time" : "Время";
+            if (selectors.getAttribute("aria-label") !== text) selectors.setAttribute("aria-label", text);
+          }
+          Object.entries(unitNames).forEach(([unit, text]) => {
+            const field = timeDialog.querySelector('[data-type="' + unit + '"][role="spinbutton"]');
+            if (field && field.getAttribute("aria-label") !== text) field.setAttribute("aria-label", text);
+          });
+        };
+        localize();
+        if (typeof MutationObserver === "function") {
+          record.observer = new MutationObserver(localize);
+          record.observer.observe(timeDialog, { childList: true, subtree: true });
+        }
       }
       let changeCommitted = false;
       timePicker.on("change", (payload) => {
