@@ -1937,6 +1937,17 @@ html[data-festival="christmas"] main{padding-top:62px!important}
 @media(max-width:420px){.profile-account-actions-paired{gap:6px}.profile-account-actions-paired .btn{flex:1 1 0;padding:0 7px;font-size:12.5px;gap:5px}}
 /* Accent color is controlled by the seasonal theme while a festive theme is active. */
 html[data-festival="halloween"] .settings-accent-row,html[data-festival="christmas"] .settings-accent-row{display:none!important}
+
+/* Calendar surface: seamless with the app background; keep .wcard as the scroll viewport. */
+.wcard{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+.sth{background:var(--bg)!important;}
+
 </style>
 </head>
 <body>
