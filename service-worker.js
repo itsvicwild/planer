@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "wild-workspace-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v5.2.98";
+const CACHE_NAME = CACHE_PREFIX + "v5.2.99";
 const scopeUrl = self.registration.scope;
 const asset = (path) => new URL(path, scopeUrl).href;
 const CORE_ASSETS = [
@@ -19,7 +19,7 @@ const CORE_ASSETS = [
 const MATERIAL_VERSION = "3.18.7";
 const MATERIAL_CDN = "https://esm.sh/material@" + MATERIAL_VERSION;
 const OPTIONAL_VENDOR_ASSETS = [
-  MATERIAL_CDN + "/styles/base?bundle",
+  MATERIAL_CDN + "/styles/base-lite?bundle",
   MATERIAL_CDN + "/styles/typography?bundle",
   MATERIAL_CDN + "/styles/datepicker?bundle",
   MATERIAL_CDN + "/styles/timepicker?bundle",
