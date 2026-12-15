@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-c7W2wey53kQ0O2/JVQeBZfDucXLN/y4huhWdOoJBgRI=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-slEUaHZuRFnTTfJ+QnNWAd1y0QZ4Kden2OXDMvwgCg4=' 'sha256-c9s1/TeQHI2bgTiSMu5qnvoqQ9HIv1AshFNszuVM5+E=' 'sha256-7/MDc0kRD1tkhkjzFb1QfB93HfzYGKrfrzJq2DiqYZI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -3843,7 +3843,7 @@ function initHomeEdgeNavigation(){
   };
   const atBottom=()=>{
     const scroller=document.scrollingElement||document.documentElement;
-    return scroller.scrollTop+window.innerHeight>=scroller.scrollHeight-3;
+    return scroller.scrollTop+window.innerHeight>=scroller.scrollHeight-18;
   };
   const isIgnoredTarget=target=>{
     if(!(target instanceof Element))return true;
@@ -3890,7 +3890,7 @@ function initHomeEdgeNavigation(){
     if(!g.active){
       if(deltaY<=0||!atBottom()||!nestedAtBottom(g.nestedScroller))return;
       g.active=true;
-      g.pull=0;
+      g.pull=Math.max(0,deltaY);
     }
     if(deltaY>0||g.pull>0)e.preventDefault();
     g.pull=Math.max(0,g.pull+deltaY);
