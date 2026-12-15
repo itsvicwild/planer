@@ -451,7 +451,7 @@
     if (desktopMedia.matches) enhance(modal);
     else {
       cleanup(modal);
-      modal.querySelectorAll(ALL_SELECTOR).forEach(restoreInput);
+      modal.querySelectorAll(".ww-m3-picker-source").forEach(restoreInput);
     }
   }
   if (desktopMedia.addEventListener) desktopMedia.addEventListener("change", refreshForViewport);
