@@ -303,7 +303,8 @@
       return record;
     } catch (error) {
       console.error("Wild Workspace: Material DatePicker failed to load", error);
-      if (libraryFailure) restoreAll(document.getElementById("md"));
+      libraryFailure = libraryFailure || error;
+      restoreAll(document.getElementById("md"));
       ownToast(english() ? "Material date picker could not load. Check your connection." : "Не удалось загрузить календарь Material. Проверь подключение к интернету.");
     } finally {
       delete trigger.dataset.wwPickerBusy;
@@ -378,7 +379,8 @@
       return record;
     } catch (error) {
       console.error("Wild Workspace: Material TimePicker failed to load", error);
-      if (libraryFailure) restoreAll(document.getElementById("md"));
+      libraryFailure = libraryFailure || error;
+      restoreAll(document.getElementById("md"));
       ownToast(english() ? "Material time picker could not load. Check your connection." : "Не удалось загрузить выбор времени Material. Проверь подключение к интернету.");
     } finally {
       delete trigger.dataset.wwPickerBusy;
