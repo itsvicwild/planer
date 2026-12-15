@@ -48,6 +48,17 @@
     return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(value || "")) ? value : (isEnglish() ? "Choose time" : "Выбрать время");
   }
 
+  function fieldLabel(input) {
+    if (input.getAttribute("aria-label")) return input.getAttribute("aria-label");
+    const labels = {
+      f_time: isEnglish() ? "Task time" : "Время выполнения",
+      f_until: isEnglish() ? "Repeat until" : "Повторять до",
+      f_mv: isEnglish() ? "New date" : "Новая дата",
+      overdueMoveDate: isEnglish() ? "Move date" : "Дата переноса"
+    };
+    return labels[input.id] || input.id || (input.dataset.wwPickerType === "date" ? "Date" : "Time");
+  }
+
   function makeDialog() {
     if (dialog) return dialog;
     dialog = document.createElement("dialog");
@@ -80,7 +91,7 @@
     const valueNode = button.querySelector(".ww-picker-value");
     if (valueNode) valueNode.textContent = value;
     button.classList.toggle("is-empty", empty);
-    const label = input.getAttribute("aria-label") || input.id || (type === "date" ? "Date" : "Time");
+    const label = fieldLabel(input);
     button.setAttribute("aria-label", label + ": " + value);
     button.disabled = !!input.disabled;
     button.setAttribute("aria-expanded", String(!!(dialog && dialog.open && activeInput === input)));
@@ -194,7 +205,7 @@
       if (pickerState.kind === "date") {
         input.value = pickerState.draft;
       } else {
-        input.value = pad(pickerState.hours) + ":" + pad(pickerState.minutes);
+        input.value = pickerState.cleared ? "" : pad(pickerState.hours) + ":" + pad(pickerState.minutes);
       }
       input.dispatchEvent(new Event("input", { bubbles: true }));
       input.dispatchEvent(new Event("change", { bubbles: true }));
@@ -255,12 +266,14 @@
     dialog.classList.remove("ww-time-dialog");
     dialog.classList.add("ww-date-dialog");
     dialog.setAttribute("aria-labelledby", "wwPickerTitle");
+    const clearable = activeInput && ["f_planDate", "f_d", "f_until"].includes(activeInput.id) && !!activeInput.value;
+    const clearButton = clearable ? '<button type="button" class="ww-picker-clear-button" data-action="clear-date">' + (english ? "Clear" : "Очистить") + '</button>' : "";
     dialog.innerHTML =
       '<div class="ww-picker-content ww-date-picker-content">' +
         '<div class="ww-picker-kicker" id="wwPickerTitle">' + (english ? "SELECT DATE" : "ВЫБОР ДАТЫ") + '</div>' +
         '<div class="ww-picker-headline" id="wwDateHeadline">' + escapeHtml(longDateLabel(s.draft)) + '</div>' +
         '<div class="ww-date-calendar">' + toolbar + body + '</div>' +
-        '<div class="ww-picker-actions"><button type="button" class="ww-picker-text-button" data-action="cancel">' + cancelText + '</button><button type="button" class="ww-picker-confirm-button" data-action="confirm">' + confirmText + '</button></div>' +
+        '<div class="ww-picker-actions">' + clearButton + '<button type="button" class="ww-picker-text-button" data-action="cancel">' + cancelText + '</button><button type="button" class="ww-picker-confirm-button" data-action="confirm">' + confirmText + '</button></div>' +
       "</div>";
   }
 
@@ -339,6 +352,13 @@
     const cursor = parseISO(s.cursor) || new Date();
     if (action === "cancel") { closePicker(false); return true; }
     if (action === "confirm") { closePicker(true); return true; }
+    if (action === "clear-date") {
+      s.draft = "";
+      s.focusDate = s.cursor;
+      renderDatePicker();
+      focusDateView();
+      return true;
+    }
     if (action === "month-view") { s.view = "month"; renderDatePicker(); focusDateView(); return true; }
     if (action === "year-view") {
       s.view = "year";
@@ -392,8 +412,8 @@
     if (!dialog || !pickerState || pickerState.kind !== "time") return;
     const s = pickerState;
     const english = isEnglish();
-    const hour = pad(s.hours);
-    const minute = pad(s.minutes);
+    const hour = s.cleared ? "—" : pad(s.hours);
+    const minute = s.cleared ? "—" : pad(s.minutes);
     const title = english ? "SELECT TIME" : "ВЫБОР ВРЕМЕНИ";
     const cancelText = english ? "Cancel" : "Отмена";
     const confirmText = english ? "OK" : "Готово";
@@ -408,7 +428,7 @@
     } else {
       selection =
         '<label class="ww-time-input-label">' + (english ? "Enter time (24-hour)" : "Введите время (24 часа)") +
-          '<input id="wwTimeTextInput" class="ww-time-text-input" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="HH:MM" value="' + hour + ":" + minute + '" aria-label="' + (english ? "Time in 24-hour format" : "Время в 24-часовом формате") + '">' +
+          '<input id="wwTimeTextInput" class="ww-time-text-input" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="HH:MM" value="' + (s.cleared ? "" : hour + ":" + minute) + '" aria-label="' + (english ? "Time in 24-hour format" : "Время в 24-часовом формате") + '">' +
         "</label>" +
         '<div class="ww-time-input-hint">' + (english ? "Use the 24-hour format, for example 08:45." : "Используйте 24-часовой формат, например 08:45.") + "</div>";
     }
@@ -422,7 +442,7 @@
         '<div class="ww-time-readout" aria-live="polite"><span id="wwTimeHour">' + hour + '</span><span class="ww-time-colon">:</span><span id="wwTimeMinute">' + minute + "</span></div>" +
         selection +
         '<div class="ww-time-mode-row"><button type="button" class="ww-time-mode-button" data-action="toggle-time-mode"><span class="i">' + (s.mode === "scroll" ? "keyboard" : "schedule") + '</span>' + (s.mode === "scroll" ? (english ? "Enter time" : "Ввести время") : (english ? "Choose by scrolling" : "Выбрать прокруткой")) + "</button></div>" +
-        '<div class="ww-picker-actions"><button type="button" class="ww-picker-text-button" data-action="cancel">' + cancelText + '</button><button type="button" class="ww-picker-confirm-button" data-action="confirm">' + confirmText + "</button></div>" +
+        '<div class="ww-picker-actions">' + (activeInput && activeInput.id === "f_time" && activeInput.value ? '<button type="button" class="ww-picker-clear-button" data-action="clear-time">' + (english ? "Clear" : "Очистить") + '</button>' : "") + '<button type="button" class="ww-picker-text-button" data-action="cancel">' + cancelText + '</button><button type="button" class="ww-picker-confirm-button" data-action="confirm">' + confirmText + "</button></div>" +
       "</div>";
 
     if (s.mode === "scroll") {
@@ -452,8 +472,8 @@
   function updateTimeReadout() {
     if (!dialog || !pickerState || pickerState.kind !== "time") return;
     const s = pickerState;
-    const hour = pad(s.hours);
-    const minute = pad(s.minutes);
+    const hour = s.cleared ? "—" : pad(s.hours);
+    const minute = s.cleared ? "—" : pad(s.minutes);
     const hourNode = dialog.querySelector("#wwTimeHour");
     const minuteNode = dialog.querySelector("#wwTimeMinute");
     if (hourNode) hourNode.textContent = hour;
@@ -483,6 +503,14 @@
     if (!s || s.kind !== "time") return false;
     if (action === "cancel") { closePicker(false); return true; }
     if (action === "confirm") { if (s.valid !== false) closePicker(true); return true; }
+    if (action === "clear-time") {
+      s.cleared = true;
+      s.valid = true;
+      const field = dialog.querySelector("#wwTimeTextInput");
+      if (field) field.value = "";
+      updateTimeReadout();
+      return true;
+    }
     if (action === "toggle-time-mode") {
       if (s.mode === "scroll") {
         s.mode = "input";
@@ -511,6 +539,7 @@
       if ((part !== "hours" && part !== "minutes") || !Number.isInteger(index)) return true;
       s[part] = index;
       s.valid = true;
+      s.cleared = false;
       const list = dialog.querySelector('.ww-time-options[data-time-part="' + part + '"]');
       if (list) list.scrollTop = index * ROW_HEIGHT;
       updateTimeReadout();
@@ -538,6 +567,7 @@
       pickerState.hours = Number(match[1]);
       pickerState.minutes = Number(match[2]);
       pickerState.valid = true;
+      pickerState.cleared = false;
     } else {
       pickerState.valid = false;
     }
