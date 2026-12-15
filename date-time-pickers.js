@@ -178,7 +178,7 @@
       const value = rootStyle.getPropertyValue(appVariable).trim();
       if (value) host.style.setProperty(token, value);
     }
-    const font = rootStyle.getPropertyValue("font-family").trim();
+    const font = getComputedStyle(document.body).fontFamily || rootStyle.getPropertyValue("font-family").trim();
     if (font) host.style.setProperty("--mtrl-sys-typeface-plain", font);
   }
 
