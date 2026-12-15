@@ -199,8 +199,10 @@
     const record = { component, host, source, trigger, destroying: false };
     activeInstances.add(record);
     component.on("close", () => {
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
       window.setTimeout(() => destroyRecord(record), 0);
     });
+    if (trigger) trigger.setAttribute("aria-expanded", "true");
     return record;
   }
 
@@ -303,6 +305,7 @@
     const originalType = input.type;
     if (originalType !== "date" && originalType !== "time") return;
     input.dataset.wwM3Enhanced = "true";
+    input.classList.add("ww-m3-picker-source");
     input.dataset.wwPickerType = originalType;
     input.dataset.wwPickerMin = input.getAttribute("min") || "";
     input.dataset.wwPickerMax = input.getAttribute("max") || "";
@@ -322,6 +325,7 @@
         input._wwM3TaskHandler = handler;
         input._wwM3Trigger = taskTrigger;
         taskTrigger.setAttribute("aria-haspopup", "dialog");
+        taskTrigger.setAttribute("aria-controls", "wwMaterialTimePicker");
         taskTrigger.setAttribute("aria-expanded", "false");
         syncTaskTimeClear(input);
       }
@@ -370,6 +374,7 @@
       input._wwM3Trigger?.remove();
     }
     input.type = input.dataset.wwPickerType;
+    input.classList.remove("ww-m3-picker-source");
     if (input.dataset.wwOriginalTabindex === "__none__") input.removeAttribute("tabindex");
     else if (input.dataset.wwOriginalTabindex !== undefined) input.setAttribute("tabindex", input.dataset.wwOriginalTabindex);
     ["wwM3Enhanced", "wwPickerType", "wwPickerMin", "wwPickerMax", "wwOriginalTabindex"].forEach((key) => delete input.dataset[key]);
