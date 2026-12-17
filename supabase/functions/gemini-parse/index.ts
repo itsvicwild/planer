@@ -39,7 +39,7 @@ const RESPONSE_SCHEMA = {
     durationMinutes: { type: "INTEGER", nullable: true },
     allDay: { type: "BOOLEAN" },
     place: { type: "STRING", nullable: true },
-    subtasks: { type: "ARRAY", items: { type: "STRING" }, maxItems: 10, description: "Checklist items for a task. When the user requests checkboxes, a checklist, steps, or a task breakdown, return 2 to 7 short actionable steps as strings. Otherwise return an empty array." },
+    subtasks: { type: "ARRAY", items: { type: "STRING" }, maxItems: 10, description: "Checklist items for a task. When the user requests checkboxes, «чекбоксы», «чек-боксы», «чек боксы», a checklist («чек-лист»), steps, or a task breakdown, return 2 to 7 short actionable steps as strings. Otherwise return an empty array." },
   },
   required: [
     "kind", "title", "planDate", "dueDate", "blockId", "direction",
@@ -261,7 +261,7 @@ async function handleParse(req: Request) {
     "Choose kind=event for an appointment, meeting, visit, call, or other item tied to a specific time. Choose kind=task for work to complete, a reminder, or a deadline.",
     "Never invent a date, time, duration, amount of work, priority, or location. Use null when the user did not state or clearly imply that value.",
     "For an event with a date but no specific time, set allDay=true. For a timed event, set allDay=false and use 24-hour HH:MM values. If the request says «с 18 до 20», «с 18:00 до 20:00», or «18:00–20:00», use startTime=18:00, endTime=20:00, and allDay=false. Never mark an event as all-day when the user gave a clock range. If an end time is not stated, leave it null; the server will suggest a one-hour duration.",
-    "When the user asks for checkboxes, a checklist, steps, or a task breakdown, create 2 to 7 concrete, short, actionable task steps in subtasks. If they list separate steps, preserve those steps. If they do not ask for a checklist or give several explicit actions, return an empty subtasks array.",
+    "When the user asks for checkboxes, «чекбоксы», «чек-боксы», «чек боксы», «чек-лист», «поставь галочки», steps, or a task breakdown, create 2 to 7 concrete, short, actionable task steps in subtasks. If they list separate steps, preserve those steps. If they do not ask for a checklist or give several explicit actions, return an empty subtasks array.",
     "estimatedHours is for tasks only and must be expressed in hours (for example 90 minutes = 1.5).",
     "priority must be high, medium, or low. Return null if the user did not express importance.",
     "Select blockId only from the provided existing blocks. Return the exact id, never a block name. If no block clearly matches, return null.",
