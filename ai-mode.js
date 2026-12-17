@@ -119,7 +119,13 @@
           planDate: plannedDate,
           s0: plannedDate,
           d: typeof data.dueDate === "string" ? data.dueDate : "",
-          desc: String(data.description || "").slice(0, 20000)
+          desc: String(data.description || "").slice(0, 20000),
+          subtasks: Array.isArray(data.subtasks)
+            ? data.subtasks.map(step => {
+                const text = typeof step === "string" ? step : String(step?.t ?? step?.text ?? "");
+                return text.trim().slice(0, 180);
+              }).filter(Boolean).slice(0, 10).map(t => ({ t, done: false }))
+            : []
         };
         const matchedBlock = blocks.find(block => block.id === data.blockId);
         if (matchedBlock) pre.b = matchedBlock.id;

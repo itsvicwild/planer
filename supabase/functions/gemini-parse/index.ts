@@ -34,16 +34,17 @@ const RESPONSE_SCHEMA = {
     description: { type: "STRING", nullable: true },
     eventDate: { type: "STRING", nullable: true, format: "date" },
     eventEndDate: { type: "STRING", nullable: true, format: "date" },
-    startTime: { type: "STRING", nullable: true, format: "time" },
-    endTime: { type: "STRING", nullable: true, format: "time" },
+    startTime: { type: "STRING", nullable: true, description: "Event start time in 24-hour HH:MM format, for example 18:00. Null when no start time was stated." },
+    endTime: { type: "STRING", nullable: true, description: "Event end time in 24-hour HH:MM format, for example 20:00. Null when no end time was stated." },
     durationMinutes: { type: "INTEGER", nullable: true },
     allDay: { type: "BOOLEAN" },
     place: { type: "STRING", nullable: true },
+    subtasks: { type: "ARRAY", items: { type: "STRING" }, maxItems: 10, description: "Checklist items for a task. When the user requests checkboxes, a checklist, steps, or a task breakdown, return 2 to 7 short actionable steps as strings. Otherwise return an empty array." },
   },
   required: [
     "kind", "title", "planDate", "dueDate", "blockId", "direction",
     "estimatedHours", "priority", "description", "eventDate", "eventEndDate",
-    "startTime", "endTime", "durationMinutes", "allDay", "place",
+    "startTime", "endTime", "durationMinutes", "allDay", "place", "subtasks",
   ],
 };
 
@@ -77,6 +78,27 @@ function normalizedTime(value: unknown): string | null {
   return validTime(value) ? value.slice(0, 5) : null;
 }
 
+function parseExplicitTimeRange(text: string): { startTime: string; endTime: string } | null {
+  const patterns = [
+    /\bс\s*(\d{1,2})(?:\s*[:.]\s*(\d{2}))?\s*до\s*(\d{1,2})(?:\s*[:.]\s*(\d{2}))?\b/i,
+    /\b(\d{1,2})[:.](\d{2})\s*(?:до|[-–—])\s*(\d{1,2})[:.](\d{2})\b/i,
+  ];
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (!match) continue;
+    const startHour = Number(match[1]);
+    const startMinute = Number(match[2] || "0");
+    const endHour = Number(match[3]);
+    const endMinute = Number(match[4] || "0");
+    if ([startHour, endHour].some(hour => !Number.isInteger(hour) || hour < 0 || hour > 23)) continue;
+    if ([startMinute, endMinute].some(minute => !Number.isInteger(minute) || minute < 0 || minute > 59)) continue;
+    const format = (hour: number, minute: number) =>
+      String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0");
+    return { startTime: format(startHour, startMinute), endTime: format(endHour, endMinute) };
+  }
+  return null;
+}
+
 function cleanString(value: unknown, maxLength: number): string | null {
   if (typeof value !== "string") return null;
   const cleaned = value.trim().slice(0, maxLength);
@@ -96,10 +118,10 @@ function addDuration(date: string, time: string, durationMinutes: number) {
   return { date: value.toISOString().slice(0, 10), time: value.toISOString().slice(11, 16) };
 }
 
-function normalizeResult(raw: unknown, blocks: Array<{ id: string; name: string }>) {
+function normalizeResult(raw: unknown, blocks: Array<{ id: string; name: string }>, explicitTimeRange: { startTime: string; endTime: string } | null) {
   if (!raw || typeof raw !== "object") throw new Error("Gemini returned an empty result");
   const value = raw as Record<string, unknown>;
-  const kind = value.kind === "event" ? "event" : value.kind === "task" ? "task" : null;
+  const kind = explicitTimeRange ? "event" : value.kind === "event" ? "event" : value.kind === "task" ? "task" : null;
   const title = cleanString(value.title, 240);
   if (!kind || !title) throw new Error("Gemini did not determine the type or title");
 
@@ -113,6 +135,12 @@ function normalizeResult(raw: unknown, blocks: Array<{ id: string; name: string 
     hoursValue >= 0 && hoursValue <= 1000 ? Math.round(hoursValue * 2) / 2 : null;
   const priorityMap: Record<string, number> = { high: 1, medium: 2, low: 3 };
   const priority = typeof value.priority === "string" ? (priorityMap[value.priority] ?? null) : null;
+  const subtasks = Array.isArray(value.subtasks)
+    ? [...new Set(value.subtasks
+        .map(item => cleanString(item, 180))
+        .filter((item): item is string => !!item))]
+        .slice(0, 10)
+    : [];
 
   if (kind === "task") {
     let planDate = validDate(value.planDate) ? value.planDate : null;
@@ -120,17 +148,19 @@ function normalizeResult(raw: unknown, blocks: Array<{ id: string; name: string 
     if (planDate && dueDate && planDate > dueDate) planDate = null;
     return {
       kind, title, planDate, dueDate, blockId, direction,
-      estimatedHours, priority, description,
+      estimatedHours, priority, description, subtasks,
       eventDate: null, eventEndDate: null, startTime: null,
       endTime: null, allDay: false, place: null,
     };
   }
 
-  const eventDate = validDate(value.eventDate) ? value.eventDate : null;
+  const eventDate = validDate(value.eventDate)
+    ? value.eventDate
+    : explicitTimeRange && validDate(value.planDate) ? value.planDate : null;
   let eventEndDate = validDate(value.eventEndDate) ? value.eventEndDate : eventDate;
-  let startTime = normalizedTime(value.startTime);
-  let endTime = normalizedTime(value.endTime);
-  const allDay = value.allDay === true || !startTime;
+  let startTime = explicitTimeRange?.startTime || normalizedTime(value.startTime);
+  let endTime = explicitTimeRange?.endTime || normalizedTime(value.endTime);
+  const allDay = explicitTimeRange ? false : value.allDay === true || !startTime;
   const place = cleanString(value.place, 240);
   const rawDuration = value.durationMinutes;
   const durationMinutes = typeof rawDuration === "number" && Number.isInteger(rawDuration)
@@ -159,7 +189,7 @@ function normalizeResult(raw: unknown, blocks: Array<{ id: string; name: string 
 
   return {
     kind, title, planDate: null, dueDate: null, blockId: null, direction: null,
-    estimatedHours: null, priority, description,
+    estimatedHours: null, priority, description, subtasks: [],
     eventDate, eventEndDate, startTime, endTime, allDay, place,
   };
 }
@@ -188,6 +218,7 @@ async function handleParse(req: Request) {
 
   const text = cleanString(body.text, 1200);
   if (!text) return json({ error: "Напиши, что нужно добавить." }, 400);
+  const explicitTimeRange = parseExplicitTimeRange(text);
 
   const timeZone = typeof body.timezone === "string" && body.timezone.length <= 80
     ? body.timezone : "Europe/Helsinki";
@@ -229,7 +260,8 @@ async function handleParse(req: Request) {
     "Current local date and time: " + localNow + ". Time zone: " + timeZone + ". Resolve relative dates such as today, tomorrow, Friday, and next week using this local date and time.",
     "Choose kind=event for an appointment, meeting, visit, call, or other item tied to a specific time. Choose kind=task for work to complete, a reminder, or a deadline.",
     "Never invent a date, time, duration, amount of work, priority, or location. Use null when the user did not state or clearly imply that value.",
-    "For an event with a date but no specific time, set allDay=true. For a timed event, set allDay=false and use 24-hour HH:MM values. If an end time is not stated, leave it null; the server will suggest a one-hour duration.",
+    "For an event with a date but no specific time, set allDay=true. For a timed event, set allDay=false and use 24-hour HH:MM values. If the request says «с 18 до 20», «с 18:00 до 20:00», or «18:00–20:00», use startTime=18:00, endTime=20:00, and allDay=false. Never mark an event as all-day when the user gave a clock range. If an end time is not stated, leave it null; the server will suggest a one-hour duration.",
+    "When the user asks for checkboxes, a checklist, steps, or a task breakdown, create 2 to 7 concrete, short, actionable task steps in subtasks. If they list separate steps, preserve those steps. If they do not ask for a checklist or give several explicit actions, return an empty subtasks array.",
     "estimatedHours is for tasks only and must be expressed in hours (for example 90 minutes = 1.5).",
     "priority must be high, medium, or low. Return null if the user did not express importance.",
     "Select blockId only from the provided existing blocks. Return the exact id, never a block name. If no block clearly matches, return null.",
@@ -315,7 +347,7 @@ async function handleParse(req: Request) {
   }
 
   try {
-    return json({ ok: true, model, data: normalizeResult(modelResult, blocks) });
+    return json({ ok: true, model, data: normalizeResult(modelResult, blocks, explicitTimeRange) });
   } catch {
     console.error("Gemini result validation failed");
     return json({ error: "Не удалось проверить результат Gemini. Попробуй сформулировать запрос иначе." }, 422);
