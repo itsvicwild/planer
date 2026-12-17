@@ -134,6 +134,9 @@
         }
         if ([1, 2, 3].includes(Number(data.priority))) pre.p = Number(data.priority);
         formT(null, pre);
+        if (pre.subtasks.length) {
+          document.getElementById("taskExtraChecklist")?.classList.add("ai-generated-checklist");
+        }
       } else {
         const eventDate = typeof data.eventDate === "string" && validISODate(data.eventDate)
           ? data.eventDate
