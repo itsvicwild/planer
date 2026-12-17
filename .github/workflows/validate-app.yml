@@ -5,6 +5,7 @@ on:
     paths:
       - "index.html"
       - "service-worker.js"
+      - "ai-mode.js"
       - ".github/workflows/validate-app.yml"
   workflow_dispatch:
 
@@ -53,5 +54,6 @@ jobs:
             execFileSync(process.execPath, ["--check", path], { stdio: "inherit" });
           });
           execFileSync(process.execPath, ["--check", "service-worker.js"], { stdio: "inherit" });
+          execFileSync(process.execPath, ["--check", "ai-mode.js"], { stdio: "inherit" });
           console.log("Inline JavaScript syntax and CSP hashes are valid.");
           NODE
