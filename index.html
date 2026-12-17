@@ -1323,7 +1323,8 @@ body.calendar-view-fixed .page#pg-cal .wcard{height:auto!important;min-height:0!
   .ov.entry-sheet.task-form-overlay:not(.task-create-compact) .task-date-row>.quick-date:not(.plan-date-chip){grid-column:2!important}
   .ov.entry-sheet.task-form-overlay:not(.task-create-compact) .task-date-row>.hours-stepper{grid-column:1!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:3px!important;padding:5px 6px!important;min-width:0!important;min-height:44px!important}
   .ov.entry-sheet.task-form-overlay:not(.task-create-compact) .task-action-row>.priority-cycle{grid-column:2!important}
-  .ov.entry-sheet.task-form-overlay:not(.task-create-compact) .task-action-row>[data-toggle-extra="repeat"]{grid-column:1/-1!important}
+  .ov.entry-sheet.task-form-overlay:not(.task-create-compact) .task-action-row>[data-toggle-extra="repeat"]{grid-column:2!important;grid-row:6!important}
+  .ov.entry-sheet.task-form-overlay:not(.task-create-compact) .task-action-row>[data-attach-picker="file"]{grid-column:1!important;grid-row:6!important}
   .ov.entry-sheet.task-form-overlay:not(.task-create-compact) .task-date-row>.quick-chip{
     display:flex!important;align-items:center!important;gap:4px!important;width:100%!important;min-width:0!important;
     max-width:100%!important;min-height:44px!important;margin:0!important;padding:5px 6px!important;box-sizing:border-box!important
@@ -4020,7 +4021,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   });
 }
 </script>
-<script src="./ai-mode.js?rev=2"></script>
+<script src="./ai-mode.js?rev=3"></script>
 <script src="./ics-import.js" integrity="sha256-KrBLApE/mSjPBZrvbUKIbNX0jFZcl9rF5CbrqwGaBBQ=" crossorigin="anonymous"></script>
 <script src="./calendar-mobile-polish.js?rev=4.0.34" integrity="sha256-XdOy37897hyn4BR1IdNOYHt3shZBKdE+kfRUH5fQp9E=" crossorigin="anonymous"></script>
 <script src="./calendar-week-number.js?rev=4"></script>
