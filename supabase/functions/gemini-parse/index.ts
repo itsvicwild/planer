@@ -30,7 +30,7 @@ const RESPONSE_SCHEMA = {
     blockId: { type: "STRING", nullable: true },
     direction: { type: "STRING", nullable: true },
     estimatedHours: { type: "NUMBER", nullable: true },
-    priority: { type: "INTEGER", nullable: true, enum: [1, 2, 3] },
+    priority: { type: "STRING", nullable: true, enum: ["high", "medium", "low"] },
     description: { type: "STRING", nullable: true },
     eventDate: { type: "STRING", nullable: true, format: "date" },
     eventEndDate: { type: "STRING", nullable: true, format: "date" },
@@ -107,8 +107,8 @@ function normalizeResult(raw: unknown, blocks: Array<{ id: string; name: string 
   const hoursValue = value.estimatedHours;
   const estimatedHours = typeof hoursValue === "number" && Number.isFinite(hoursValue) &&
     hoursValue >= 0 && hoursValue <= 1000 ? Math.round(hoursValue * 2) / 2 : null;
-  const priorityValue = Number(value.priority);
-  const priority = [1, 2, 3].includes(priorityValue) ? priorityValue : null;
+  const priorityMap: Record<string, number> = { high: 1, medium: 2, low: 3 };
+  const priority = typeof value.priority === "string" ? (priorityMap[value.priority] ?? null) : null;
 
   if (kind === "task") {
     let planDate = validDate(value.planDate) ? value.planDate : null;
@@ -227,7 +227,7 @@ async function handleParse(req: Request) {
     "Never invent a date, time, duration, amount of work, priority, or location. Use null when the user did not state or clearly imply that value.",
     "For an event with a date but no specific time, set allDay=true. For a timed event, set allDay=false and use 24-hour HH:MM values. If an end time is not stated, leave it null; the server will suggest a one-hour duration.",
     "estimatedHours is for tasks only and must be expressed in hours (for example 90 minutes = 1.5).",
-    "priority must be 1 for high, 2 for medium, 3 for low. Return null if the user did not express importance.",
+    "priority must be high, medium, or low. Return null if the user did not express importance.",
     "Select blockId only from the provided existing blocks. Return the exact id, never a block name. If no block clearly matches, return null.",
     "Use an existing direction when it matches. If the user explicitly names a new direction or project, return that short label. Do not invent directions.",
     "Do not interpret a deadline as a scheduled event time. The user must describe an appointment or a specific scheduled activity for kind=event.",
