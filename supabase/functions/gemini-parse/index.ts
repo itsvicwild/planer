@@ -70,7 +70,11 @@ function validDate(value: unknown): value is string {
 }
 
 function validTime(value: unknown): value is string {
-  return typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+  return typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(value);
+}
+
+function normalizedTime(value: unknown): string | null {
+  return validTime(value) ? value.slice(0, 5) : null;
 }
 
 function cleanString(value: unknown, maxLength: number): string | null {
@@ -124,8 +128,8 @@ function normalizeResult(raw: unknown, blocks: Array<{ id: string; name: string 
 
   const eventDate = validDate(value.eventDate) ? value.eventDate : null;
   let eventEndDate = validDate(value.eventEndDate) ? value.eventEndDate : eventDate;
-  let startTime = validTime(value.startTime) ? value.startTime : null;
-  let endTime = validTime(value.endTime) ? value.endTime : null;
+  let startTime = normalizedTime(value.startTime);
+  let endTime = normalizedTime(value.endTime);
   const allDay = value.allDay === true || !startTime;
   const place = cleanString(value.place, 240);
   const rawDuration = value.durationMinutes;
