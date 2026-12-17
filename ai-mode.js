@@ -32,11 +32,7 @@
       (en
         ? "E.g. Finish the second chapter by Sunday, about 4 hours, high priority."
         : "Например: дописать второй раздел ВКР к воскресенью, примерно 4 часа, высокая важность.") +
-      '"></textarea></label><p class="ai-mode-note">' +
-      (en
-        ? "Dates are interpreted using this device’s time zone. Check the suggested fields before saving."
-        : "Относительные даты будут рассчитаны по часовому поясу этого устройства. Перед сохранением проверь предложенные поля.") +
-      '</p><p id="aiModeError" class="ai-mode-error" role="alert" aria-live="polite" hidden></p>' +
+      '"></textarea></label><p id="aiModeError" class="ai-mode-error" role="alert" aria-live="polite" hidden></p>' +
       '<div class="act"><button type="button" class="btn n o" data-close>' +
       (en ? "Cancel" : "Отмена") +
       '</button><button type="button" class="btn n" data-ai-parse><span class="i">auto_awesome</span>' +
