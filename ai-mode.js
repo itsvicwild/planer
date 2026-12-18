@@ -269,12 +269,20 @@
     const fields = new Set(data?.fields || []);
     const allDay = fields.has("allDay") ? data.allDay === true : true;
     const date = fields.has("eventDate") && dateOK(data.eventDate) ? data.eventDate : ds(today);
-    const endDate = fields.has("eventEndDate") && dateOK(data.eventEndDate) && data.eventEndDate >= date ? data.eventEndDate : date;
+    let endDate = fields.has("eventEndDate") && dateOK(data.eventEndDate) && data.eventEndDate >= date ? data.eventEndDate : date;
+    const startTime = fields.has("startTime") && timeOK(data.startTime) ? data.startTime : "";
+    let endTime = fields.has("endTime") && timeOK(data.endTime) ? data.endTime : "";
+    if (!allDay && startTime && !endTime) {
+      const [hours, minutes] = startTime.split(":").map(Number);
+      const total = hours * 60 + minutes + 60;
+      endTime = String(Math.floor((total % 1440) / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+      if (total >= 1440 && endDate === date) endDate = ds(addD(pd(date), 1));
+    }
     return {
       k: fields.has("kind") && data.kind === "holiday" ? "holiday" : "work",
       t: data.title || "", date, endDate,
-      a: allDay ? "00:00" : (fields.has("startTime") && timeOK(data.startTime) ? data.startTime : "10:00"),
-      z: allDay ? "23:59" : (fields.has("endTime") && timeOK(data.endTime) ? data.endTime : "11:00"),
+      a: allDay ? "00:00" : (startTime || "10:00"),
+      z: allDay ? "23:59" : (endTime || "11:00"),
       allDay, p: fields.has("place") ? (data.place || "") : "",
       desc: fields.has("description") ? (data.description || "") : "",
       rec: fields.has("recurrence") && ["none","day","week","biweek","month","year"].includes(data.recurrence) ? data.recurrence : "none",
