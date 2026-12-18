@@ -217,7 +217,7 @@ function normalizeTaskPatch(raw: unknown, workspace: Workspace, create: boolean)
     (output.fields as string[]).push(key);
     output[key] = value;
   }
-  if (!output.fields.length || (create && !fields.includes("title")) || (create && !cleanText(output.title,240))) return null;
+  if (!(output.fields as string[]).length || (create && !fields.includes("title")) || (create && !cleanText(output.title,240))) return null;
   if (typeof output.planDate === "string" && typeof output.dueDate === "string" && output.planDate > output.dueDate) return null;
   return output;
 }
@@ -264,7 +264,7 @@ function normalizeEventPatch(raw: unknown, create: boolean) {
     (output.fields as string[]).push(key);
     output[key] = value;
   }
-  if (!output.fields.length || (create && (!fields.includes("title") || !fields.includes("eventDate"))) ||
+  if (!(output.fields as string[]).length || (create && (!fields.includes("title") || !fields.includes("eventDate"))) ||
       (create && (!cleanText(output.title,240) || !validDate(output.eventDate)))) return null;
   if (typeof output.eventDate === "string" && typeof output.eventEndDate === "string" && output.eventEndDate < output.eventDate) return null;
   if (output.allDay === false && create && !validTime(output.startTime)) return null;
