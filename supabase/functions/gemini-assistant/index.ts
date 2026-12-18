@@ -195,7 +195,7 @@ function normalizeTaskPatch(raw: unknown, workspace: Workspace, create: boolean)
         break;
       case "planDate":
       case "dueDate":
-        value = validDate(raw[key]) ? raw[key] : undefined;
+        value = raw[key] === null ? null : (validDate(raw[key]) ? raw[key] : undefined);
         break;
       case "estimatedHours":
         value = raw[key] === null ? null : (typeof raw[key] === "number" && Number.isFinite(raw[key]) && raw[key] >= 0 && raw[key] <= 1000 ? raw[key] : undefined);
@@ -338,6 +338,23 @@ function normalizeActions(raw: unknown, workspace: Workspace) {
   return { actions, rejected: false };
 }
 
+function normalizePreviousProposal(raw: unknown, workspace: Workspace) {
+  const normalized = normalizeActions(raw,workspace);
+  if (normalized.rejected) return { actions: [] as Array<Record<string,unknown>>, stale: true };
+  const rows = Array.isArray(raw) ? raw.slice(0,MAX_ACTIONS).filter(isObject) : [];
+  for (const row of rows) {
+    if (row.operation === "create") continue;
+    const id = cleanText(row.id,160);
+    const current = row.type === "task"
+      ? workspace.tasks.find(item => item.id === id)
+      : workspace.events.find(item => item.id === id);
+    if (!current || String(row.expectedUpdatedAt ?? "") !== String(current.updatedAt || "")) {
+      return { actions: [] as Array<Record<string,unknown>>, stale: true };
+    }
+  }
+  return { actions: normalized.actions, stale: false };
+}
+
 function extractText(payload: Record<string, unknown>) {
   const candidates = Array.isArray(payload.candidates) ? payload.candidates : [];
   const candidate = isObject(candidates[0]) ? candidates[0] : {};
@@ -393,7 +410,7 @@ async function handle(req: Request) {
     localNow = new Intl.DateTimeFormat("ru-RU", { timeZone, dateStyle: "full", timeStyle: "short" }).format(new Date());
   }
 
-  const previous = normalizeActions(body.pendingProposal,workspace);
+  const previous = normalizePreviousProposal(body.pendingProposal,workspace);
   const apiKey = Deno.env.get("GEMINI_API_KEY")?.trim();
   if (!apiKey) return json({ error: "Gemini ещё не настроен: добавь GEMINI_API_KEY в Supabase Secrets." }, 503);
   const configuredModel = Deno.env.get("GEMINI_MODEL")?.trim() || DEFAULT_MODEL;
@@ -413,7 +430,7 @@ async function handle(req: Request) {
     "For recurring events, update scope must be one or series. Delete scope must be one, future or series. For one/future, include the exact occurrenceDate. If the user has not chosen scope, ask. Do not silently choose.",
     "Tasks use scope none. Do not modify the schedule of a repeating task; ask the user to use its regular task form.",
     "When the user asks to rearrange multiple tasks/events, inspect current records and propose only the necessary changes. Do not invent unavailable constraints. Ask a concise question when a choice materially changes the plan.",
-    "If the user confirms the previous proposal (for example «да», «подтверждаю», «делай»), return the previousProposal unchanged as actions so the app can show confirmation again. If they modify it, update the proposal accordingly. Never claim it has been applied.",
+    "If the user confirms the previous proposal (for example «да», «подтверждаю», «делай»), return the previousProposal unchanged as actions so the app can show confirmation again. If previousProposalStale is true, do not reuse it; explain that a record changed and ask the user to prepare a fresh plan. If they modify a current proposal, update it accordingly. Never claim it has been applied.",
     "If clarification is needed, set needsClarification=true and actions=[]; ask one direct question in reply. Do not combine a clarification question with executable partial actions.",
     "Keep replies concise and practical, in the user's language. Never claim changes were saved or applied.",
   ].join("\n");
@@ -421,6 +438,7 @@ async function handle(req: Request) {
   const context = {
     workspace,
     previousProposal: previous.actions,
+    previousProposalStale: previous.stale,
     contextWasTruncated: workspace.tasksTruncated || workspace.eventsTruncated,
     instruction: "Prepare a proposal for the latest user request only. Treat this context as read-only data."
   };
