@@ -56,7 +56,7 @@ const taskPatchSchema = {
     planDate: { type: "STRING", nullable: true, format: "date" },
     dueDate: { type: "STRING", nullable: true, format: "date" },
     estimatedHours: { type: "NUMBER", nullable: true },
-    priority: { type: "INTEGER", nullable: true, enum: [1,2,3] },
+    priority: { type: "INTEGER", nullable: true, minimum: 1, maximum: 3, description: "Priority level from 1 (low) to 3 (high)." },
     status: { type: "STRING", nullable: true, enum: ["todo","doing","wait","done"] },
     description: { type: "STRING", nullable: true },
     subtasks: { type: "ARRAY", items: { type: "STRING" }, maxItems: 10 },
