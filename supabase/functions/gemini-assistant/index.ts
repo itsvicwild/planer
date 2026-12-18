@@ -46,65 +46,6 @@ function getAdminClient() {
 const TASK_FIELDS = ["title","blockId","direction","planDate","dueDate","estimatedHours","priority","status","description","subtasks"];
 const EVENT_FIELDS = ["title","kind","eventDate","eventEndDate","startTime","endTime","allDay","place","description","recurrence","weekdays","until"];
 
-const taskPatchSchema = {
-  type: "OBJECT",
-  properties: {
-    fields: { type: "ARRAY", items: { type: "STRING", enum: TASK_FIELDS }, maxItems: TASK_FIELDS.length },
-    title: { type: "STRING", nullable: true },
-    blockId: { type: "STRING", nullable: true },
-    direction: { type: "STRING", nullable: true },
-    planDate: { type: "STRING", nullable: true, format: "date" },
-    dueDate: { type: "STRING", nullable: true, format: "date" },
-    estimatedHours: { type: "NUMBER", nullable: true },
-    priority: { type: "INTEGER", nullable: true, minimum: 1, maximum: 3, description: "Priority level from 1 (low) to 3 (high)." },
-    status: { type: "STRING", nullable: true, enum: ["todo","doing","wait","done"] },
-    description: { type: "STRING", nullable: true },
-    subtasks: { type: "ARRAY", items: { type: "STRING" }, maxItems: 10 },
-  },
-  required: [...TASK_FIELDS, "fields"],
-};
-const eventPatchSchema = {
-  type: "OBJECT",
-  properties: {
-    fields: { type: "ARRAY", items: { type: "STRING", enum: EVENT_FIELDS }, maxItems: EVENT_FIELDS.length },
-    title: { type: "STRING", nullable: true },
-    kind: { type: "STRING", nullable: true, enum: ["work","holiday"] },
-    eventDate: { type: "STRING", nullable: true, format: "date" },
-    eventEndDate: { type: "STRING", nullable: true, format: "date" },
-    startTime: { type: "STRING", nullable: true },
-    endTime: { type: "STRING", nullable: true },
-    allDay: { type: "BOOLEAN", nullable: true },
-    place: { type: "STRING", nullable: true },
-    description: { type: "STRING", nullable: true },
-    recurrence: { type: "STRING", nullable: true, enum: ["none","day","week","biweek","month","year"] },
-    weekdays: { type: "ARRAY", items: { type: "INTEGER" }, maxItems: 7 },
-    until: { type: "STRING", nullable: true, format: "date" },
-  },
-  required: [...EVENT_FIELDS, "fields"],
-};
-const actionSchema = {
-  type: "OBJECT",
-  properties: {
-    type: { type: "STRING", enum: ["task","event"] },
-    operation: { type: "STRING", enum: ["create","update","delete"] },
-    id: { type: "STRING", nullable: true },
-    scope: { type: "STRING", enum: ["none","one","future","series"] },
-    occurrenceDate: { type: "STRING", nullable: true, format: "date" },
-    task: { type: "OBJECT", nullable: true, properties: taskPatchSchema.properties, required: taskPatchSchema.required },
-    event: { type: "OBJECT", nullable: true, properties: eventPatchSchema.properties, required: eventPatchSchema.required },
-  },
-  required: ["type","operation","id","scope","occurrenceDate","task","event"],
-};
-const responseSchema = {
-  type: "OBJECT",
-  properties: {
-    reply: { type: "STRING" },
-    needsClarification: { type: "BOOLEAN" },
-    actions: { type: "ARRAY", items: actionSchema, maxItems: MAX_ACTIONS },
-  },
-  required: ["reply","needsClarification","actions"],
-};
-
 type TaskRecord = { id: string; title: string; repeating: boolean; updatedAt: string };
 type EventRecord = { id: string; title: string; recurrence: string; updatedAt: string; eventDate: string | null };
 type Workspace = {
@@ -444,6 +385,9 @@ async function handle(req: Request) {
 
   const systemInstruction = [
     "You are the task-and-event assistant inside Wild Workspace, a personal planner.",
+    "Return exactly one valid JSON object. Do not use Markdown fences or put any text outside the JSON object.",
+    "JSON top-level shape: { reply: string, needsClarification: boolean, actions: array }. Every action has type (task or event), operation (create, update or delete), id (existing ID or null for create), scope (none, one, future or series), occurrenceDate (YYYY-MM-DD or null), task (patch object or null), and event (patch object or null). Use at most 20 actions.",
+    "A task patch has fields (an array containing only changed field names) and values for those fields. Allowed task fields: title, blockId, direction, planDate, dueDate, estimatedHours, priority (integer 1-3), status, description, subtasks. An event patch has fields and values for changed fields only. Allowed event fields: title, kind, eventDate, eventEndDate, startTime, endTime, allDay, place, description, recurrence, weekdays, until. For delete actions set the patch for the matching type to null.",
     "You may only help with tasks and calendar events. Do not manage habits, books, shelves, settings, blocks, accounts, or unrelated data.",
     "Do not create analytics, workload scores, productivity summaries, or dashboards. Use task and event records only to fulfil the user's concrete request.",
     "You do not have permission to change or save anything. Return proposals only. The app previews actions and waits for the user to confirm them.",
@@ -489,7 +433,6 @@ async function handle(req: Request) {
           contents,
           generationConfig: {
             responseMimeType: "application/json",
-            responseSchema,
             temperature: 0.2,
             maxOutputTokens: 4096,
             candidateCount: 1
