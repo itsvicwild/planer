@@ -223,7 +223,9 @@
         return '<div class="ai-action-change"><span>' + esc(tr(...fieldLabels[key])) +
           '</span><b>' + change + esc(value) + '</b></div>';
       }).join("") + (action.type === "event" && action.scope === "one"
-        ? '<small>' + esc(tr("Изменится только выбранное повторение.", "Only the selected occurrence changes.")) + '</small>' : "") +
+        ? '<small>' + esc(tr("Изменится только выбранное повторение.", "Only the selected occurrence changes.")) + '</small>'
+        : action.type === "event" && action.scope === "series"
+          ? '<small>' + esc(tr("Изменится вся серия мероприятия.", "The entire event series will change.")) + '</small>' : "") +
       '</div>';
     }
     return '<label class="ai-action-row"><input type="checkbox" data-ai-action-toggle="' + index + '" ' +
