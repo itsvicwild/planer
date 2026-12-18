@@ -2013,6 +2013,7 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
 }
 
 
+.gemini-mark{display:inline-block;flex:none;width:1.15em;height:1.15em;vertical-align:-.18em;fill:currentColor;color:var(--p)}
 .ai-mode-prompt{min-height:124px;resize:vertical;line-height:1.5}
 .ai-mode-note{margin-top:8px;color:var(--tx2);font-size:12px;line-height:1.45}
 .ai-mode-error{margin:12px 0 0;padding:11px 13px;border-radius:13px;background:color-mix(in srgb,var(--err) 13%,var(--s1));border:1px solid color-mix(in srgb,var(--err) 45%,var(--ol));color:var(--err);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
@@ -2133,7 +2134,7 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
     <label class="search hide" id="srch"><span class="i">search</span><input id="q" placeholder="Поиск по задачам" autocomplete="off"></label>
     <button class="btn" id="addT"><span class="i">add</span>Задача</button>
     <button class="btn t" id="addE"><span class="i">event</span>Мероприятие</button>
-    <button type="button" class="btn t ai-mode-button" id="aiModeButton" data-ai-mode-open><span class="i">auto_awesome</span>ИИ-режим</button>
+    <button type="button" class="btn t ai-mode-button" id="aiModeButton" data-ai-mode-open><svg class="gemini-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg>Gemini Assist</button>
     <button type="button" class="btn t desktop-library-action" data-p="library" title="Открыть Библиотеку"><span class="i">menu_book</span>Библиотека</button>
     <button type="button" class="btn desktop-library-action" data-library-add title="Новая книга"><span class="i">add</span>Новая книга</button>
   </div>
@@ -2151,7 +2152,7 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
 <div class="ov" id="ov"><div class="md" id="md"></div></div>
 <div class="celebrate" id="celebrate" aria-live="polite"></div>
 <div class="mobile-quick-backdrop" id="mobileQuickBackdrop" data-mobile-quick-close hidden aria-hidden="true"></div>
-<div class="mobile-quick-menu" id="mobileQuickMenu" hidden aria-hidden="true"><button type="button" class="mobile-quick-option" data-mobile-add="event"><span class="i" aria-hidden="true">calendar_month</span><span>Event</span></button><button type="button" class="mobile-quick-option" data-mobile-add="task"><span class="i" aria-hidden="true">task_alt</span><span>Task</span></button><button type="button" class="mobile-quick-option" data-mobile-add="ai"><span class="i" aria-hidden="true">auto_awesome</span><span>ИИ-режим</span></button></div>
+<div class="mobile-quick-menu" id="mobileQuickMenu" hidden aria-hidden="true"><button type="button" class="mobile-quick-option" data-mobile-add="event"><span class="i" aria-hidden="true">calendar_month</span><span>Event</span></button><button type="button" class="mobile-quick-option" data-mobile-add="task"><span class="i" aria-hidden="true">task_alt</span><span>Task</span></button><button type="button" class="mobile-quick-option" data-mobile-add="ai"><svg class="gemini-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg><span>Gemini Assist</span></button></div>
 <button type="button" id="mobileFab" class="mobile-fab" data-mobile-fab aria-expanded="false" aria-label="Добавить задачу или мероприятие" title="Добавить"><span aria-hidden="true">+</span></button>
 <div class="undo-toast" id="undoToast" role="status" aria-live="polite"></div>
 
@@ -4047,7 +4048,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   });
 }
 </script>
-<script src="./ai-mode.js?rev=5"></script>
+<script src="./ai-mode.js?rev=6"></script>
 <script src="./ics-import.js" integrity="sha256-KrBLApE/mSjPBZrvbUKIbNX0jFZcl9rF5CbrqwGaBBQ=" crossorigin="anonymous"></script>
 <script src="./calendar-mobile-polish.js?rev=4.0.34" integrity="sha256-XdOy37897hyn4BR1IdNOYHt3shZBKdE+kfRUH5fQp9E=" crossorigin="anonymous"></script>
 <script src="./calendar-week-number.js?rev=4"></script>
