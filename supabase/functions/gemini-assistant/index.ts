@@ -326,6 +326,9 @@ function normalizeActions(raw: unknown, workspace: Workspace) {
         } else if (operation === "update") {
           if (!["one","series"].includes(scope)) return { actions: [], rejected: true };
           if (scope === "one" && !occurrenceDate) return { actions: [], rejected: true };
+          if (scope === "one" && (eventPatch?.fields as string[]).some(field => ["recurrence","weekdays","until"].includes(field))) {
+            return { actions: [], rejected: true };
+          }
         } else {
           if (!["one","future","series"].includes(scope)) return { actions: [], rejected: true };
           if (["one","future"].includes(scope) && !occurrenceDate) return { actions: [], rejected: true };
@@ -431,7 +434,7 @@ async function handle(req: Request) {
     "For an update, include only fields that should change in the patch fields array. Omitted fields stay unchanged. Use null only when the user explicitly wants to clear a clearable value. Do not reset fields just because they are unknown.",
     "For a new task, title is required. Only choose blockId from supplied blocks. Use an existing direction when suitable. When asked to break down a project, propose concrete tasks and/or checklist subtasks. A batch has at most 20 actions.",
     "For a new event, title and date are required. If no clock time is stated, set allDay=true. If a clock time is stated, set allDay=false and preserve it; never invent dates, times, locations, estimates or priorities.",
-    "For recurring events, update scope must be one or series. Delete scope must be one, future or series. For one/future, include the exact occurrenceDate. If the user has not chosen scope, ask. Do not silently choose.",
+    "For recurring events, update scope must be one or series. A one-occurrence edit cannot change recurrence, weekdays or repeat-until settings; those are series-wide fields and must be discussed separately. Delete scope must be one, future or series. For one/future, include the exact occurrenceDate. If the user has not chosen scope, ask. Do not silently choose.",
     "Tasks use scope none. Do not modify the schedule of a repeating task. Do not mark a repeating task done with an update; ask the user to use its normal completion control so the next occurrence is created.",
     "When the user asks to rearrange multiple tasks/events, inspect current records and propose only the necessary changes. Do not invent unavailable constraints. Ask a concise question when a choice materially changes the plan.",
     "If the user confirms the previous proposal (for example «да», «подтверждаю», «делай»), return the previousProposal unchanged as actions so the app can show confirmation again. If previousProposalStale is true, do not reuse it; explain that a record changed and ask the user to prepare a fresh plan. If they modify a current proposal, update it accordingly. Never claim it has been applied.",
