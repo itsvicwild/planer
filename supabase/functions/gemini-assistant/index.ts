@@ -268,6 +268,25 @@ function normalizeEventPatch(raw: unknown, create: boolean) {
       (create && (!cleanText(output.title,240) || !validDate(output.eventDate)))) return null;
   if (typeof output.eventDate === "string" && typeof output.eventEndDate === "string" && output.eventEndDate < output.eventDate) return null;
   if (output.allDay === false && create && !validTime(output.startTime)) return null;
+  if (create && output.allDay === false && validTime(output.startTime) &&
+      (output.endTime === null || !validTime(output.endTime))) {
+    const [hour, minute] = output.startTime.split(":").map(Number);
+    const total = hour * 60 + minute + 60;
+    output.endTime = String(Math.floor((total % 1440) / 60)).padStart(2,"0") + ":" + String(total % 60).padStart(2,"0");
+    if (!(output.fields as string[]).includes("endTime")) (output.fields as string[]).push("endTime");
+    if (total >= 1440 && !validDate(output.eventEndDate)) {
+      const nextDate = new Date(String(output.eventDate) + "T00:00:00.000Z");
+      nextDate.setUTCDate(nextDate.getUTCDate() + 1);
+      output.eventEndDate = nextDate.toISOString().slice(0,10);
+      if (!(output.fields as string[]).includes("eventEndDate")) (output.fields as string[]).push("eventEndDate");
+    }
+  } else if (create && output.allDay === false && validTime(output.startTime) && validTime(output.endTime) &&
+      output.endTime <= output.startTime && !validDate(output.eventEndDate)) {
+    const nextDate = new Date(String(output.eventDate) + "T00:00:00.000Z");
+    nextDate.setUTCDate(nextDate.getUTCDate() + 1);
+    output.eventEndDate = nextDate.toISOString().slice(0,10);
+    if (!(output.fields as string[]).includes("eventEndDate")) (output.fields as string[]).push("eventEndDate");
+  }
   return output;
 }
 
@@ -433,7 +452,7 @@ async function handle(req: Request) {
     "Use only IDs included in the workspace snapshot for update/delete actions. Never invent IDs. Match by title, details, dates and context. If multiple records could match, ask one focused question. Never guess when the relevant records are absent or truncated.",
     "For an update, include only fields that should change in the patch fields array. Omitted fields stay unchanged. Use null only when the user explicitly wants to clear a clearable value. Do not reset fields just because they are unknown.",
     "For a new task, title is required. Only choose blockId from supplied blocks. Use an existing direction when suitable. When asked to break down a project, propose concrete tasks and/or checklist subtasks. A batch has at most 20 actions.",
-    "For a new event, title and date are required. If no clock time is stated, set allDay=true. If a clock time is stated, set allDay=false and preserve it; never invent dates, times, locations, estimates or priorities.",
+    "For a new event, title and date are required. If no clock time is stated, set allDay=true. If a clock time is stated, set allDay=false and preserve it; when no end time is stated, the app will preview a one-hour default. Never invent dates, start times, locations, estimates or priorities.",
     "For recurring events, update scope must be one or series. A one-occurrence edit cannot change recurrence, weekdays or repeat-until settings; those are series-wide fields and must be discussed separately. Delete scope must be one, future or series. For one/future, include the exact occurrenceDate. If the user has not chosen scope, ask. Do not silently choose.",
     "Tasks use scope none. Do not modify the schedule of a repeating task. Do not mark a repeating task done with an update; ask the user to use its normal completion control so the next occurrence is created.",
     "When the user asks to rearrange multiple tasks/events, inspect current records and propose only the necessary changes. Do not invent unavailable constraints. Ask a concise question when a choice materially changes the plan.",
