@@ -2032,6 +2032,32 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
 .ov.task-create-compact .task-form-root>.extra-panel.ai-generated-checklist{
   display:block!important;max-height:none!important;overflow:visible!important;margin-top:4px!important
 }
+
+/* Keep the AI composer inside the visible phone viewport, just like task creation. */
+@media(max-width:720px){
+  .ov.entry-sheet:has(#aiModePrompt){
+    position:fixed;
+    inset:var(--ai-viewport-top,0px) 0 auto 0;
+    height:var(--ai-viewport-height,100dvh);
+    box-sizing:border-box;
+    align-items:flex-end;
+    justify-content:center;
+    padding:0;
+    overflow:hidden;
+    background:rgba(5,6,10,.62);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px)
+  }
+  .ov.entry-sheet:has(#aiModePrompt) .md{
+    position:relative;
+    width:100%;
+    max-height:calc(var(--ai-viewport-height,100dvh) - 2px);
+    margin:0;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain
+  }
+}
 </style>
 </head>
 <body>
@@ -4021,7 +4047,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   });
 }
 </script>
-<script src="./ai-mode.js?rev=4"></script>
+<script src="./ai-mode.js?rev=5"></script>
 <script src="./ics-import.js" integrity="sha256-KrBLApE/mSjPBZrvbUKIbNX0jFZcl9rF5CbrqwGaBBQ=" crossorigin="anonymous"></script>
 <script src="./calendar-mobile-polish.js?rev=4.0.34" integrity="sha256-XdOy37897hyn4BR1IdNOYHt3shZBKdE+kfRUH5fQp9E=" crossorigin="anonymous"></script>
 <script src="./calendar-week-number.js?rev=4"></script>
