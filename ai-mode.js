@@ -396,8 +396,13 @@
     if (action.operation === "create") {
       session = null;
       closeM(true);
-      if (action.type === "task") formT(null, mapTaskForm(action.task));
-      else formE(null, mapEventForm(action.event));
+      if (action.type === "task") {
+        const pre = mapTaskForm(action.task);
+        formT(null, pre);
+        if (pre.subtasks.length) $("taskExtraChecklist")?.classList.add("ai-generated-checklist");
+      } else {
+        formE(null, mapEventForm(action.event));
+      }
       return true;
     }
     if (action.operation !== "update") return false;
@@ -406,9 +411,11 @@
     if (action.type === "task") {
       if ((action.task?.fields || []).includes("status")) return false;
       const updated = patchTask(current, action.task, stamp);
+      const generatedChecklist = (action.task?.fields || []).includes("subtasks") && updated.subtasks?.length;
       session = null;
       closeM(true);
       formT(updated);
+      if (generatedChecklist) $("taskExtraChecklist")?.classList.add("ai-generated-checklist");
       return true;
     }
 
