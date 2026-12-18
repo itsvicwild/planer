@@ -415,10 +415,13 @@
         throw new Error(tr("Выбранное повторение уже недоступно.", "The selected occurrence is no longer available."));
       }
       const updated = patchEvent(current, action.event, stamp);
+      const fields = new Set(action.event?.fields || []);
       const span = eventSpanDays(current);
+      const occurrenceStart = fields.has("eventDate") && dateOK(action.event.eventDate) ? action.event.eventDate : occurrence;
+      const occurrenceEnd = fields.has("eventEndDate") && dateOK(action.event.eventEndDate) && action.event.eventEndDate >= occurrenceStart
+        ? action.event.eventEndDate : ds(addD(pd(occurrenceStart), span));
       const adjusted = Object.assign({}, updated, {
-        date: updated.date || occurrence,
-        endDate: updated.endDate || ds(addD(pd(occurrence), span)),
+        id: current.id, date: occurrenceStart, endDate: occurrenceEnd,
         rec: "none", wd: [], until: "", ex: []
       });
       session = null;
@@ -465,10 +468,13 @@
             throw new Error(tr("Выбранное повторение уже недоступно.", "The selected occurrence is no longer available."));
           }
           const updated = patchEvent(current, action.event, stamp);
+          const fields = new Set(action.event?.fields || []);
           const span = eventSpanDays(current);
+          const occurrenceStart = fields.has("eventDate") && dateOK(action.event.eventDate) ? action.event.eventDate : occurrence;
+          const occurrenceEnd = fields.has("eventEndDate") && dateOK(action.event.eventEndDate) && action.event.eventEndDate >= occurrenceStart
+            ? action.event.eventEndDate : ds(addD(pd(occurrenceStart), span));
           const clone = Object.assign({}, updated, {
-            id: nid(), date: updated.date || occurrence,
-            endDate: updated.endDate || ds(addD(pd(occurrence), span)),
+            id: nid(), date: occurrenceStart, endDate: occurrenceEnd,
             rec: "none", wd: [], until: "", ex: []
           });
           return { action, current, value: sanitizeEvent(clone), occurrence };
