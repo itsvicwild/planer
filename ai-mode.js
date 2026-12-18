@@ -39,6 +39,8 @@
       (en ? "Parse request" : "Разобрать запрос") +
       '</button></div>'
     );
+    // Use the same bottom-up entry sheet as task and event creation.
+    document.getElementById("ov")?.classList.add("entry-sheet");
     setTimeout(() => document.getElementById("aiModePrompt")?.focus({ preventScroll: true }), 60);
   }
 
