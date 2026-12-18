@@ -11,6 +11,33 @@
     if (message && typeof toast === "function") toast(String(message));
   }
 
+  function syncAiModeViewport() {
+    const overlay = document.getElementById("ov");
+    if (!overlay) return;
+
+    const prompt = document.getElementById("aiModePrompt");
+    const isMobile = window.matchMedia("(max-width:720px)").matches;
+    if (!prompt || !overlay.classList.contains("on") || !isMobile) {
+      overlay.style.removeProperty("--ai-viewport-height");
+      overlay.style.removeProperty("--ai-viewport-top");
+      return;
+    }
+
+    // Match the task composer: size the sheet to the visible viewport above the keyboard.
+    const viewport = window.visualViewport;
+    const height = viewport ? viewport.height : window.innerHeight;
+    const top = viewport ? viewport.offsetTop : 0;
+    overlay.style.setProperty("--ai-viewport-height", Math.max(180, Math.round(height)) + "px");
+    overlay.style.setProperty("--ai-viewport-top", Math.max(0, Math.round(top)) + "px");
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncAiModeViewport, { passive: true });
+    window.visualViewport.addEventListener("scroll", syncAiModeViewport, { passive: true });
+  }
+  window.addEventListener("resize", syncAiModeViewport, { passive: true });
+  document.addEventListener("focusout", () => setTimeout(syncAiModeViewport, 0), true);
+
   function showAiMode() {
     const en = SET.locale === "en";
     if (!AUTH?.user || CLOUD.authRequired) {
@@ -41,7 +68,11 @@
     );
     // Use the same bottom-up entry sheet as task and event creation.
     document.getElementById("ov")?.classList.add("entry-sheet");
-    setTimeout(() => document.getElementById("aiModePrompt")?.focus({ preventScroll: true }), 60);
+    syncAiModeViewport();
+    setTimeout(() => {
+      document.getElementById("aiModePrompt")?.focus({ preventScroll: true });
+      syncAiModeViewport();
+    }, 60);
   }
 
   async function parseAiEntry(button) {
