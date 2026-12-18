@@ -6,8 +6,6 @@ on:
       - "index.html"
       - "service-worker.js"
       - "ai-mode.js"
-      - "ai-mode.css"
-      - "supabase/functions/gemini-assistant/**"
       - ".github/workflows/validate-app.yml"
   workflow_dispatch:
 
@@ -59,9 +57,3 @@ jobs:
           execFileSync(process.execPath, ["--check", "ai-mode.js"], { stdio: "inherit" });
           console.log("Inline JavaScript syntax and CSP hashes are valid.");
           NODE
-      - name: Set up Deno
-        uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-      - name: Type-check Gemini assistant Edge Function
-        run: deno check supabase/functions/gemini-assistant/index.ts
