@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  const GEMINI_MARK = "<svg class=\"gemini-mark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81\"/></svg>";
+
   function showAiModeError(message) {
     const node = document.getElementById("aiModeError");
     if (node) {
@@ -47,14 +49,8 @@
     }
 
     openM(
-      '<div class="modal-eyebrow"><span class="i">auto_awesome</span> ' +
-      (en ? "AI MODE" : "ИИ-РЕЖИМ") +
-      '</div><h3>' + (en ? "What should we add?" : "Что нужно добавить?") +
-      '</h3><p class="modal-hint">' +
-      (en
-        ? "Describe a task or an event in your own words. AI will prepare the form, and nothing is saved until you confirm it."
-        : "Опиши задачу или мероприятие обычными словами. ИИ подготовит форму, но ничего не сохранит без твоего подтверждения.") +
-      '</p><label class="fl">' + (en ? "Your request" : "Твой запрос") +
+      '<div class="modal-eyebrow">' + GEMINI_MARK + ' Gemini Assist</div><h3>' + (en ? "What should we add?" : "Что нужно добавить?") +
+      '</h3><label class="fl">' + (en ? "Your request" : "Твой запрос") +
       '<textarea id="aiModePrompt" class="ai-mode-prompt" maxlength="1200" placeholder="' +
       (en
         ? "E.g. Finish the second chapter by Sunday, about 4 hours, high priority."
@@ -62,7 +58,7 @@
       '"></textarea></label><p id="aiModeError" class="ai-mode-error" role="alert" aria-live="polite" hidden></p>' +
       '<div class="act"><button type="button" class="btn n o" data-close>' +
       (en ? "Cancel" : "Отмена") +
-      '</button><button type="button" class="btn n" data-ai-parse><span class="i">auto_awesome</span>' +
+      '</button><button type="button" class="btn n" data-ai-parse>' + GEMINI_MARK +
       (en ? "Parse request" : "Разобрать запрос") +
       '</button></div>'
     );
@@ -206,7 +202,7 @@
       if (button?.isConnected) {
         button.disabled = false;
         button.removeAttribute("aria-busy");
-        button.innerHTML = original || '<span class="i">auto_awesome</span>' +
+        button.innerHTML = original || GEMINI_MARK +
           (en ? "Parse request" : "Разобрать запрос");
       }
     }
