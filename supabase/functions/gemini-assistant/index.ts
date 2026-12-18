@@ -274,14 +274,14 @@ function normalizeEventPatch(raw: unknown, create: boolean) {
     const total = hour * 60 + minute + 60;
     output.endTime = String(Math.floor((total % 1440) / 60)).padStart(2,"0") + ":" + String(total % 60).padStart(2,"0");
     if (!(output.fields as string[]).includes("endTime")) (output.fields as string[]).push("endTime");
-    if (total >= 1440 && !validDate(output.eventEndDate)) {
+    if (total >= 1440 && (!((output.fields as string[]).includes("eventEndDate")) || output.eventEndDate === output.eventDate)) {
       const nextDate = new Date(String(output.eventDate) + "T00:00:00.000Z");
       nextDate.setUTCDate(nextDate.getUTCDate() + 1);
       output.eventEndDate = nextDate.toISOString().slice(0,10);
       if (!(output.fields as string[]).includes("eventEndDate")) (output.fields as string[]).push("eventEndDate");
     }
   } else if (create && output.allDay === false && validTime(output.startTime) && validTime(output.endTime) &&
-      output.endTime <= output.startTime && !validDate(output.eventEndDate)) {
+      output.endTime <= output.startTime && (!((output.fields as string[]).includes("eventEndDate")) || output.eventEndDate === output.eventDate)) {
     const nextDate = new Date(String(output.eventDate) + "T00:00:00.000Z");
     nextDate.setUTCDate(nextDate.getUTCDate() + 1);
     output.eventEndDate = nextDate.toISOString().slice(0,10);
