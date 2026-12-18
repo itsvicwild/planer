@@ -402,6 +402,7 @@
 
     const current = validateTarget(action);
     if (action.type === "task") {
+      if ((action.task?.fields || []).includes("status")) return false;
       const updated = patchTask(current, action.task, stamp);
       session = null;
       closeM(true);
@@ -459,6 +460,9 @@
           const fields = new Set(action.task?.fields || []);
           if (current.repeatRule && (fields.has("planDate") || fields.has("dueDate"))) {
             throw new Error(tr("Расписание повторяющейся задачи меняй через обычную форму.", "Change a repeating task schedule in its regular form."));
+          }
+          if (current.repeatRule && fields.has("status") && action.task.status === "done") {
+            throw new Error(tr("Повторяющуюся задачу заверши обычной кнопкой выполнения, чтобы создать следующее повторение.", "Complete a repeating task with its regular completion control so the next occurrence is created."));
           }
           return { action, current, value: patchTask(current, action.task, stamp) };
         }
