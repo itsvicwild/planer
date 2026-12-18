@@ -588,7 +588,7 @@
       showCloudAuth();
       return;
     }
-    const previousProposal = current.proposal.map(item => deepCloneData(item));
+    const previousProposal = current.proposal.filter(item => item.selected !== false).map(item => deepCloneData(item));
     current.proposal = [];
     current.messages.push({ role: "user", text: prompt });
     if (current.messages.length > MAX_MESSAGES) current.messages = current.messages.slice(-MAX_MESSAGES);
