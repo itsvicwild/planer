@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const html = fs.readFileSync("index.html", "utf8");
 const start = html.indexOf("const TIME_ZONE_FORMATTERS=");
-const marker = "let LAST_DETECTED_TIME_ZONE=getLocalTimeZone();";
+const marker = "let LAST_DETECTED_TIME_ZONE=getLocalTimeZone(),LEGACY_EVENT_ZONE_MIGRATION_PENDING=false;";
 const end = html.indexOf(marker, start) + marker.length;
 assert.ok(start >= 0 && end > start, "Timezone helpers were not found in index.html");
 const context = {
