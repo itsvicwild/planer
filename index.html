@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1hJm5Xd4fLg897Dx908OwuFpZF63aYsT5/jVzCcN8oY=' 'sha256-bxpeT0QJhf+3QfVBVk6cx75NO/JTnTSRTJYW/uP8unk=' 'sha256-FLk7rN/4vvEcGy+FQxOqWDWTDi2keJpm8qeC3KCW3SE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PMxhvrYhfMKNuOxbXsv5muOQkwJbH1Cb9pKJ0pyud8o=' 'sha256-t2x4BRFubX6GV4+atO+zvVrVK2Sbz9jsUZ2ZKOlUzA4=' 'sha256-jt19dGdh9vnaL+UGgw8ACPdcKtB6oDVZNnh9gODXeuk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -2761,7 +2761,7 @@ function showE(id,od){
    ?dlong(pd(displayStart))+(span?" — "+dlong(pd(displayEnd)):"")+", "+(en?"all day":"весь день")
    :dlong(pd(displayStart))+(displayEnd!==displayStart?" — "+dlong(pd(displayEnd)):"")+", "+displayStartTime+"–"+displayEndTime;
   openM(`<span class="chip" style="background:${eventColor(e)};color:${eventTextColor(e)}">${ET[e.k].n}</span><h3 style="margin-top:10px">${esc(e.t)}</h3>`
-   +kv(en?"When":"Когда",when)+(!e.allDay?kv(en?"Event time zone":"Часовой пояс события",esc(eventTimeZoneLabel(eventZone,e.date))+(eventZone!==getLocalTimeZone()?" · "+(en?"shown in device time":"показано по времени устройства"):"")):"")
+   +kv(en?"When":"Когда",when)+(!e.allDay?kv(en?"Event time zone":"Часовой пояс события",esc(eventTimeZoneLabel(eventZone,occurrenceDate))+(eventZone!==getLocalTimeZone()?" · "+(en?"shown in device time":"показано по времени устройства"):"")):"")
    +kv(en?"Repeat":"Повтор",recTxt(e))+kv(en?"Location":"Место",esc(e.p))+kv(en?"Duration":"Длительность",e.allDay?(en?"All day":"Весь день"):duration.toFixed(1).replace(".0","")+" ч")
    +kv(en?"Related tasks":"Связанные задачи",lt.map(x=>`<a href="#" data-ot="${x.id}" style="color:var(--p)">${esc(x.t)}</a>`).join("<br>"))+kv(en?"Description":"Описание",descriptionMarkup(e.desc))
    +`<div class="task-view-actions">${actions}</div>`);
