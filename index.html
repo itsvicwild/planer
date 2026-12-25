@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9Lz5tKqO73DEHfIhAhfduVZsw7xejikrAyx215B17tQ=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1hJm5Xd4fLg897Dx908OwuFpZF63aYsT5/jVzCcN8oY=' 'sha256-bxpeT0QJhf+3QfVBVk6cx75NO/JTnTSRTJYW/uP8unk=' 'sha256-FLk7rN/4vvEcGy+FQxOqWDWTDi2keJpm8qeC3KCW3SE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -2059,7 +2059,7 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
     overscroll-behavior:contain
   }
 }
-</style>
+.event-timezone-field{margin-top:8px}.event-timezone-field select{display:block;width:100%;box-sizing:border-box;min-height:40px;padding:8px 11px;border:1px solid var(--ol);border-radius:12px;background:var(--s1);color:var(--tx);font:500 13px "Roboto Flex",sans-serif}</style>
 </head>
 <body>
 <div class="christmas-atmosphere-overlay" aria-hidden="true">
@@ -2222,6 +2222,16 @@ function eventTimingInLocalZone(event,occurrenceDate){
  const startMs=zonedDateTimeToTimestamp(occurrenceDate,event.a,zone),endMs=zonedDateTimeToTimestamp(endDate,event.z,zone),safeEndMs=endMs>startMs?endMs:startMs+60000;
  return {startMs,endMs:safeEndMs,start:zonedDateTimeParts(startMs,getLocalTimeZone()),end:zonedDateTimeParts(safeEndMs,getLocalTimeZone()),timeZone:zone};
 }
+function timeZoneOffsetAtDate(zone,date){
+ const timestamp=zonedDateTimeToTimestamp(date,"12:00",zone),part=zonedDateTimeParts(timestamp,zone);
+ return Math.round((Date.UTC(part.year,part.month-1,part.day,part.hour,part.minute,part.second)-timestamp)/60000);
+}
+function formatUtcOffset(minutes){
+ if(minutes===0)return "UTC";
+ const absolute=Math.abs(minutes),sign=minutes<0?"−":"+";
+ return "UTC"+sign+String(Math.floor(absolute/60)).padStart(2,"0")+":"+String(absolute%60).padStart(2,"0");
+}
+function eventTimeZoneLabel(zone,date){return formatUtcOffset(timeZoneOffsetAtDate(zone,date))}
 let LAST_DETECTED_TIME_ZONE=getLocalTimeZone(),LEGACY_EVENT_ZONE_MIGRATION_PENDING=false;
 
 function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)}
@@ -2751,7 +2761,7 @@ function showE(id,od){
    ?dlong(pd(displayStart))+(span?" — "+dlong(pd(displayEnd)):"")+", "+(en?"all day":"весь день")
    :dlong(pd(displayStart))+(displayEnd!==displayStart?" — "+dlong(pd(displayEnd)):"")+", "+displayStartTime+"–"+displayEndTime;
   openM(`<span class="chip" style="background:${eventColor(e)};color:${eventTextColor(e)}">${ET[e.k].n}</span><h3 style="margin-top:10px">${esc(e.t)}</h3>`
-   +kv(en?"When":"Когда",when)+(!e.allDay?kv(en?"Event time zone":"Часовой пояс события",esc(eventZone)+(eventZone!==getLocalTimeZone()?" · "+(en?"shown in device time":"показано по времени устройства"):"")):"")
+   +kv(en?"When":"Когда",when)+(!e.allDay?kv(en?"Event time zone":"Часовой пояс события",esc(eventTimeZoneLabel(eventZone,e.date))+(eventZone!==getLocalTimeZone()?" · "+(en?"shown in device time":"показано по времени устройства"):"")):"")
    +kv(en?"Repeat":"Повтор",recTxt(e))+kv(en?"Location":"Место",esc(e.p))+kv(en?"Duration":"Длительность",e.allDay?(en?"All day":"Весь день"):duration.toFixed(1).replace(".0","")+" ч")
    +kv(en?"Related tasks":"Связанные задачи",lt.map(x=>`<a href="#" data-ot="${x.id}" style="color:var(--p)">${esc(x.t)}</a>`).join("<br>"))+kv(en?"Description":"Описание",descriptionMarkup(e.desc))
    +`<div class="task-view-actions">${actions}</div>`);
@@ -2811,36 +2821,27 @@ ${compactTaskCreate?`<div class="mobile-task-toolbar" id="mobileTaskToolbar" rol
 if(compactTaskCreate){const md=$("md"),toolbar=$("mobileTaskToolbar"),planDateInput=$("f_planDate"),deadlineDateInput=$("f_d"),saveButton=md?.querySelector("[data-savet]"),titleInput=$("f_t"),optionPopup=md?.querySelector("#taskOptionPopup");const dateTools=[["plan",planDateInput],["deadline",deadlineDateInput]];dateTools.forEach(([kind,input])=>{const tool=toolbar?.querySelector('[data-task-date-tool="'+kind+'"]');if(tool&&input){input.classList.add("mobile-native-date-input");tool.append(input)}});if(optionPopup)$("ov").append(optionPopup);if(toolbar&&saveButton){toolbar.append(saveButton);saveButton.className="mobile-task-save";saveButton.innerHTML='<span class="i" aria-hidden="true">save</span>';saveButton.setAttribute("aria-label",SET.locale==="en"?"Save task":"Сохранить задачу");saveButton.title=SET.locale==="en"?"Save task":"Сохранить задачу"}if(titleInput){titleInput.placeholder=SET.locale==="en"?"New task":"Новая задача";try{titleInput.focus({preventScroll:true});if(titleInput.setSelectionRange)titleInput.setSelectionRange(titleInput.value.length,titleInput.value.length)}catch(e){}}syncMobileTaskSave()}
 setTimeout(()=>{const input=$("f_t");if(input&&window.matchMedia("(min-width:721px)").matches)input.focus({preventScroll:true})},410)}
 
-const COMMON_EVENT_TIME_ZONES=["UTC","Europe/Helsinki","Europe/Moscow","Europe/London","Europe/Paris","Europe/Berlin","Europe/Istanbul","Europe/Kyiv","Europe/Warsaw","Asia/Yekaterinburg","Asia/Almaty","Asia/Tbilisi","Asia/Dubai","Asia/Kolkata","Asia/Bangkok","Asia/Singapore","Asia/Shanghai","Asia/Tokyo","Asia/Seoul","Asia/Novosibirsk","Asia/Vladivostok","Australia/Perth","Australia/Sydney","Pacific/Auckland","America/St_Johns","America/Halifax","America/New_York","America/Chicago","America/Denver","America/Los_Angeles","America/Vancouver","America/Sao_Paulo","Africa/Cairo","Africa/Johannesburg"];
-function eventTimeZoneOptionsMarkup(selected){return [...new Set([...COMMON_EVENT_TIME_ZONES,selected])].map(zone=>'<option value="'+esc(zone)+'"></option>').join("")}
-function updateEventTimeZonePreview(){
- const preview=$("eventTimeZonePreview"),zoneInput=$("f_timeZone");if(!preview||!zoneInput)return;
- const zone=zoneInput.value.trim(),startDate=$("f_date")?.value||"",startTime=$("f_a")?.value||"",endDate=$("f_endDate")?.value||startDate,endTime=$("f_z")?.value||"";
- if(!isValidEventTimeZone(zone)){preview.textContent=SET.locale==="en"?"Enter a valid IANA time zone, for example Europe/Helsinki.":"Укажи корректный часовой пояс IANA, например Europe/Helsinki.";preview.classList.add("is-error");return}
- preview.classList.remove("is-error");
- if(!validISODate(startDate)||!validTime(startTime)||!validISODate(endDate)||!validTime(endTime)){preview.textContent=(SET.locale==="en"?"Event time zone: ":"Часовой пояс события: ")+zone;return}
- try{
-  const localZone=getLocalTimeZone(),start=zonedDateTimeToTimestamp(startDate,startTime,zone),end=zonedDateTimeToTimestamp(endDate,endTime,zone);
-  const formatter=new Intl.DateTimeFormat(SET.locale==="en"?"en-GB":"ru-RU",{timeZone:localZone,dateStyle:"medium",timeStyle:"short"});
-  preview.textContent=(SET.locale==="en"?"Device time ("+localZone+"): ":"По времени устройства ("+localZone+"): ")+formatter.format(new Date(start))+" – "+formatter.format(new Date(end));
- }catch(error){preview.textContent=SET.locale==="en"?"Could not calculate the local time preview.":"Не удалось рассчитать местное время.";preview.classList.add("is-error")}
+const EVENT_UTC_OFFSET_ZONES=["Etc/GMT+12","Etc/GMT+11","Etc/GMT+10","Pacific/Marquesas","Etc/GMT+9","Etc/GMT+8","Etc/GMT+7","Etc/GMT+6","Etc/GMT+5","Etc/GMT+4","Etc/GMT+3","Etc/GMT+2","Etc/GMT+1","UTC","Etc/GMT-1","Etc/GMT-2","Etc/GMT-3","Asia/Tehran","Etc/GMT-4","Asia/Kabul","Etc/GMT-5","Asia/Kolkata","Asia/Kathmandu","Etc/GMT-6","Asia/Yangon","Etc/GMT-7","Etc/GMT-8","Australia/Eucla","Etc/GMT-9","Australia/Darwin","Etc/GMT-10","Etc/GMT-11","Etc/GMT-12","Pacific/Apia","Pacific/Kiritimati"];
+function eventTimeZoneOptionsMarkup(selected,date){
+ const selectedZone=normalizeEventTimeZone(selected),zones=new Map();
+ EVENT_UTC_OFFSET_ZONES.forEach(zone=>zones.set(timeZoneOffsetAtDate(zone,date),zone));
+ zones.set(timeZoneOffsetAtDate(selectedZone,date),selectedZone);
+ return [...zones.entries()].sort((a,b)=>a[0]-b[0]).map(([offset,zone])=>'<option value="'+esc(zone)+'"'+(zone===selectedZone?" selected":"")+">'+formatUtcOffset(offset)+"</option>").join("");
 }
-document.addEventListener("input",event=>{if(["f_timeZone","f_date","f_a","f_endDate","f_z"].includes(event.target?.id))updateEventTimeZonePreview()});
-document.addEventListener("change",event=>{if(["f_timeZone","f_date","f_a","f_endDate","f_z"].includes(event.target?.id))updateEventTimeZonePreview()});
 
 function formE(x,pre,editContext){const singleOccurrence=editContext?.scope==="single";const o=Object.assign({k:"work",date:ds(today),endDate:"",a:"10:00",z:"11:00",timeZone:getLocalTimeZone(),rec:"none",wd:[],p:"",until:"",desc:"",links:[],allDay:false,c:""},pre||{},x||{});normalizeEventType(o);const startDate=validISODate(o.date)?o.date:ds(today),endDate=validISODate(o.endDate)&&o.endDate>=startDate?o.endDate:startDate,selectedEventColor=cssColor(o.c,ET[o.k].c),w0=pd(startDate).getDay()||7,wd=o.wd.length?o.wd:[w0];
 openM(`<input id="f_k" type="hidden" value="${o.k}">
 <div class="event-title-field"><input id="f_t" class="event-title-input" value="${esc(o.t||"")}" aria-label="Название мероприятия" autocomplete="off" maxlength="240" placeholder="Например, встреча с командой"></div>
 <div class="event-all-day-row"><span class="i f">schedule</span><span class="event-time-caption">Время</span><label class="event-switch"><input type="checkbox" id="f_allDay" ${o.allDay?"checked":""} ${o.k==="holiday"?"disabled":""}><span class="event-switch-track" aria-hidden="true"></span><span>Весь день</span></label></div>
 <div class="event-datetime-list ${o.allDay?"is-all-day":""}" id="eventTimeFields"><div class="event-datetime-row"><span class="i">play_arrow</span><span class="event-datetime-label">Начало</span><label class="event-date-control"><input type="date" id="f_date" value="${startDate}" aria-label="Дата начала"></label><label class="event-time-control"><input type="time" id="f_a" value="${o.a}" aria-label="Время начала"></label></div><div class="event-datetime-row"><span class="i">stop</span><span class="event-datetime-label">Конец</span><label class="event-date-control"><input type="date" id="f_endDate" value="${endDate}" aria-label="Дата окончания"></label><label class="event-time-control"><input type="time" id="f_z" value="${o.z}" aria-label="Время окончания"></label></div></div>
-<div class="event-timezone-field" id="eventTimeZoneField"><label class="fl">${SET.locale==="en"?"Event time zone":"Часовой пояс события"}<input id="f_timeZone" list="eventTimeZoneOptions" value="${esc(o.timeZone||getLocalTimeZone())}" autocomplete="off" spellcheck="false" placeholder="Europe/Helsinki"></label><datalist id="eventTimeZoneOptions">${eventTimeZoneOptionsMarkup(o.timeZone||getLocalTimeZone())}</datalist><p class="settings-copy" id="eventTimeZonePreview" aria-live="polite"></p></div>
+<div class="event-timezone-field" id="eventTimeZoneField"><select id="f_timeZone" aria-label="${SET.locale==="en"?"UTC offset":"Часовой пояс UTC"}">${eventTimeZoneOptionsMarkup(o.timeZone||getLocalTimeZone(),startDate)}</select></div>
 <div class="event-repeat-grid ${singleOccurrence?"single-occurrence ":""}${o.rec!=="none"?"has-until":""}" id="eventRepeatGrid"><label class="fl ${singleOccurrence?"hide":""}">Повтор<select id="f_rec" ${singleOccurrence?"disabled":""}>${opt([["none","Не повторяется"],["day","Каждый день"],["week","Каждую неделю"],["biweek","Раз в 2 недели"],["month","Каждый месяц"],["year","Каждый год"]],o.rec)}</select></label><button type="button" class="event-type-pill event-holiday-toggle ${o.k==="holiday"?"on":""}" data-event-holiday style="--event-color:${ET.holiday.c}" aria-pressed="${o.k==="holiday"}"><span class="i" aria-hidden="true">celebration</span>Праздник</button><label class="fl ${singleOccurrence||o.rec==="none"?"hide":""}" id="eventRepeatUntil">Повторять до<input type="date" id="f_until" value="${o.until}"></label></div>
 <div class="wds ${o.rec==="week"||o.rec==="biweek"?"":"hide"}" id="wdbox">${DN.map((n,i)=>`<label><input type="checkbox" class="wdc" value="${i+1}" ${wd.includes(i+1)?"checked":""}>${n}</label>`).join("")}</div>
 ${singleOccurrence?`<div class="sub2">Изменится только выбранное вхождение. Остальные повторения сохранятся.</div>`:x&&o.rec!=="none"?`<div class="sub2">Изменения применятся ко всей серии.</div>`:""}
 <label class="fl event-location-field">Место<input id="f_p" value="${esc(o.p)}" placeholder="Добавить место"></label>
 <div class="event-color-description-row"><div class="event-color-field"><div class="event-color-title">Цвет мероприятия</div><div class="event-color-options" role="radiogroup" aria-label="Цвет мероприятия">${EVENT_PALETTE.map(color=>`<button type="button" class="event-color-option ${selectedEventColor===color?"on":""}" data-event-color="${color}" style="--event-color:${color}" role="radio" aria-checked="${selectedEventColor===color}" aria-label="Цвет ${color}" title="${color}"><span class="i" aria-hidden="true">check</span></button>`).join("")}</div></div><input type="hidden" id="f_eventColor" value="${selectedEventColor}">
 <label class="fl event-description-field">Описание<textarea id="f_desc" placeholder="Заметки по желанию">${esc(o.desc)}</textarea></label></div>
-<div class="act"><button class="btn n o" data-close>Отмена</button><button class="btn n" data-savee="${x?x.id:""}" data-event-edit-scope="${editContext?.scope||""}" data-event-occurrence="${editContext?.occurrence||""}">Сохранить</button></div>`);updateEventTimeZonePreview()}
+<div class="act"><button class="btn n o" data-close>Отмена</button><button class="btn n" data-savee="${x?x.id:""}" data-event-edit-scope="${editContext?.scope||""}" data-event-occurrence="${editContext?.occurrence||""}">Сохранить</button></div>`)}
 // Чек-листы: одинаково работают в карточке, списке и окне задачи.
 function normalizeSubtasks(items){if(!Array.isArray(items))return [];const used=new Set();return items.filter(st=>st&&typeof st==="object").map((st,i)=>{const title=String(st.t??st.text??"").trim();const base=String(st.id??"").trim()||("st-"+Date.now().toString(36)+"-"+i+"-"+Math.random().toString(36).slice(2,7));let id=base,n=1;while(used.has(id))id=base+"-"+n++;used.add(id);st.id=id;st.t=title;st.done=!!st.done;return {id,t:title,done:st.done}}).filter(st=>st.t)}
 function subtaskMarkup(x,limit=3){const subs=normalizeSubtasks(x.subtasks);if(!subs.length)return "";const done=subs.filter(st=>st.done).length;return `<div class="sub-list" aria-label="Чек-лист задачи"><div class="sub-progress"><span>Шаги · ${done} из ${subs.length}</span><span class="sub-mini-bar"><i style="width:${done/subs.length*100}%"></i></span></div>${subs.slice(0,limit).map(st=>`<button type="button" class="sub-check ${st.done?"checked":""}" data-subtoggle="${x.id}|${esc(st.id)}" aria-pressed="${!!st.done}" aria-label="${st.done?"Отметить незавершённым":"Отметить выполненным"}: ${esc(st.t)}"><span class="i" aria-hidden="true">${st.done?"check_box":"check_box_outline_blank"}</span><span>${esc(st.t)}</span></button>`).join("")}${subs.length>limit?`<button type="button" class="sub-more" data-ot="${x.id}" aria-label="Открыть задачу и все шаги">Ещё ${subs.length-limit} шагов</button>`:""}</div>`}
@@ -3621,7 +3622,7 @@ function deleteLibraryBook(id){const previousBooks=deepCloneData(LIB_BOOKS),prev
 function renderPage(){({tasks:renderTasks,archive:renderArchive,cal:renderCal,library:renderLibrary,profile:renderProfile}[PG]||(()=>{}))()}
 function setMobileQuickMenu(open){const menu=$("mobileQuickMenu"),backdrop=$("mobileQuickBackdrop"),fab=$("mobileFab");if(!menu||!backdrop||!fab)return;const active=!!open&&PG==="home"&&window.matchMedia("(max-width:720px)").matches;menu.hidden=!active;backdrop.hidden=!active;menu.setAttribute("aria-hidden",String(!active));backdrop.setAttribute("aria-hidden",String(!active));fab.classList.toggle("is-open",active);fab.setAttribute("aria-expanded",String(active));fab.setAttribute("aria-label",active?"Закрыть меню добавления":"Добавить задачу или мероприятие");fab.title=active?"Закрыть":"Добавить"}
 function closeMobileQuickMenu(){setMobileQuickMenu(false)}
-function syncEventAllDayUI(){const allDay=!!$("f_allDay")?.checked||$("f_k")?.value==="holiday";$("eventTimeFields")?.classList.toggle("is-all-day",allDay);$("eventTimeZoneField")?.classList.toggle("hide",allDay);$("eventTimeZonePreview")?.classList.toggle("hide",allDay);document.querySelectorAll("#eventTimeFields .event-time-control input").forEach(input=>{input.disabled=allDay})}
+function syncEventAllDayUI(){const allDay=!!$("f_allDay")?.checked||$("f_k")?.value==="holiday";$("eventTimeFields")?.classList.toggle("is-all-day",allDay);$("eventTimeZoneField")?.classList.toggle("hide",allDay);document.querySelectorAll("#eventTimeFields .event-time-control input").forEach(input=>{input.disabled=allDay})}
 function syncEventRepeatUI(){const repeat=$("f_rec")?.value||"none",show=repeat!=="none";$("eventRepeatUntil")?.classList.toggle("hide",!show);$("eventRepeatGrid")?.classList.toggle("has-until",show);$("wdbox")?.classList.toggle("hide",repeat!=="week"&&repeat!=="biweek")}
 function initAppBackNavigation(){
   if(APP_NAV_READY)return;
@@ -3662,7 +3663,7 @@ function saveE(id,editScope,occurrenceDate){
  const target=id?E.find(y=>sameId(y.id,id)):null;if(id&&!target)return toast("Мероприятие уже удалено");
  if(singleOccurrence&&(!target||!validISODate(occurrenceDate)))return toast("Не удалось определить выбранное повторение. Открой мероприятие заново.");
  const rec=singleOccurrence?"none":$("f_rec").value,date=$("f_date").value,endDate=$("f_endDate")?.value||date,k=$("f_k").value,allDay=k==="holiday"||!!$("f_allDay")?.checked,a=allDay?"00:00":$("f_a").value,z=allDay?"23:59":$("f_z").value,timeZone=$("f_timeZone")?.value.trim()||getLocalTimeZone();
- if(!isValidEventTimeZone(timeZone))return toast("Укажите корректный часовой пояс, например Europe/Helsinki");
+ if(!isValidEventTimeZone(timeZone))return toast(SET.locale==="en"?"Choose a valid UTC offset.":"Выберите часовой пояс из списка UTC.");
  if(!validISODate(date))return toast("Укажите корректную дату начала");
  if(!validISODate(endDate)||endDate<date)return toast("Дата окончания не может быть раньше даты начала");
  if(!allDay&&(!validTime(a)||!validTime(z)))return toast("Укажите корректное время начала и окончания");
