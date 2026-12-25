@@ -220,10 +220,12 @@ async function handleParse(req: Request) {
   if (!text) return json({ error: "Напиши, что нужно добавить." }, 400);
   const explicitTimeRange = parseExplicitTimeRange(text);
 
-  const timeZone = typeof body.timezone === "string" && body.timezone.length <= 80
-    ? body.timezone : "Europe/Helsinki";
+  const requestedTimeZone = typeof body.timezone === "string" && body.timezone.length <= 80
+    ? body.timezone : "UTC";
+  const timeZone = requestedTimeZone.trim() || "UTC";
   let localNow: string;
   try {
+    new Intl.DateTimeFormat("en", { timeZone }).format(new Date());
     const now = typeof body.now === "string" && Number.isFinite(Date.parse(body.now))
       ? new Date(body.now) : new Date();
     localNow = new Intl.DateTimeFormat("ru-RU", {
