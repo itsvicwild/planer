@@ -30,12 +30,19 @@ jobs:
         run: node tests/validate-app.cjs
 
       - name: Check test JavaScript syntax
-        run: node --check tests/timezone.test.cjs
+        run: |
+          node --check tests/timezone.test.cjs
+          node --check tests/ics-timezone.test.cjs
 
       - name: Test event timezone conversions
         env:
           TZ: Asia/Yekaterinburg
         run: node tests/timezone.test.cjs
+
+      - name: Test iCalendar timezone import and export
+        env:
+          TZ: Asia/Yekaterinburg
+        run: node tests/ics-timezone.test.cjs
 
       - name: Set up Deno
         uses: denoland/setup-deno@v2
