@@ -35,6 +35,9 @@ function checkJavaScript(filePath, label) {
 
 const html = readText("index.html");
 const serviceWorker = readText("service-worker.js");
+const icsImporter = readText("ics-import.js");
+const calendarMobilePolish = readText("calendar-mobile-polish.js");
+const calendarWeekNumber = readText("calendar-week-number.js");
 const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
 
 assert.ok(scriptTags.length > 0, "No script tags were found in index.html");
@@ -98,6 +101,26 @@ for (const match of scriptTags) {
 }
 
 assert.ok(localScripts.length > 0, "No local JavaScript assets were validated");
+
+// Guard the scoped observers and event-driven page lifecycle integration.
+assert.match(html, /LOCALE_OBSERVER\\.observe\\(root/);
+assert.doesNotMatch(html, /LOCALE_OBSERVER\\.observe\\(document\\.body/);
+assert.match(icsImporter, /observer\\.observe\\(settingsRoot/);
+assert.doesNotMatch(icsImporter, /observer\\.observe\\(document\\.body/);
+for (const eventName of [
+  "ww:calendar-before-render",
+  "ww:calendar-rendered",
+  "ww:tasks-before-render",
+  "ww:tasks-rendered",
+  "ww:page-changed",
+]) {
+  assert.ok(html.includes(eventName), "Missing lifecycle event: " + eventName);
+}
+assert.doesNotMatch(html, /window\\.renderTasks\\s*=\\s*function/);
+assert.doesNotMatch(html, /window\\.go\\s*=\\s*function/);
+assert.doesNotMatch(calendarMobilePolish, /window\\.renderCal\\s*=/);
+assert.doesNotMatch(calendarMobilePolish, /window\\.go\\s*=/);
+assert.doesNotMatch(calendarWeekNumber, /window\\.renderCal\\s*=/);
 
 // The hashes in script-src must cover every inline script exactly once.
 const cspTag = html.match(
