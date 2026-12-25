@@ -2826,7 +2826,10 @@ function eventTimeZoneOptionsMarkup(selected,date){
  const selectedZone=normalizeEventTimeZone(selected),zones=new Map();
  EVENT_UTC_OFFSET_ZONES.forEach(zone=>zones.set(timeZoneOffsetAtDate(zone,date),zone));
  zones.set(timeZoneOffsetAtDate(selectedZone,date),selectedZone);
- return [...zones.entries()].sort((a,b)=>a[0]-b[0]).map(([offset,zone])=>'<option value="'+esc(zone)+'"'+(zone===selectedZone?" selected":"")+">'+formatUtcOffset(offset)+"</option>").join("");
+ return [...zones.entries()].sort((a,b)=>a[0]-b[0]).map(([offset,zone])=>{
+  const selectedAttr=zone===selectedZone?" selected":"";
+  return '<option value="'+esc(zone)+'"'+selectedAttr+' >'+formatUtcOffset(offset)+"</option>";
+ }).join("");
 }
 
 function formE(x,pre,editContext){const singleOccurrence=editContext?.scope==="single";const o=Object.assign({k:"work",date:ds(today),endDate:"",a:"10:00",z:"11:00",timeZone:getLocalTimeZone(),rec:"none",wd:[],p:"",until:"",desc:"",links:[],allDay:false,c:""},pre||{},x||{});normalizeEventType(o);const startDate=validISODate(o.date)?o.date:ds(today),endDate=validISODate(o.endDate)&&o.endDate>=startDate?o.endDate:startDate,selectedEventColor=cssColor(o.c,ET[o.k].c),w0=pd(startDate).getDay()||7,wd=o.wd.length?o.wd:[w0];
