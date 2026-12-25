@@ -48,7 +48,11 @@ const recurringWinter=context.zonedDateTimeToTimestamp("2027-01-15","15:00","Eur
 const recurringSummer=context.zonedDateTimeToTimestamp("2027-07-15","15:00","Europe/Helsinki");
 assert.equal(context.zonedDateTimeParts(recurringWinter,"Europe/Helsinki").time,"15:00","Recurring event keeps wall-clock time in winter");
 assert.equal(context.zonedDateTimeParts(recurringSummer,"Europe/Helsinki").time,"15:00","Recurring event keeps wall-clock time in summer");
-assert.equal(recurringWinter-recurringSummer,3600000,"Helsinki recurring time follows the DST offset change");
+const winterOffset=context.timeZoneOffsetAtDate("Europe/Helsinki","2027-01-15");
+const summerOffset=context.timeZoneOffsetAtDate("Europe/Helsinki","2027-07-15");
+assert.equal(winterOffset,120,"Helsinki winter UTC offset");
+assert.equal(summerOffset,180,"Helsinki summer UTC offset");
+assert.equal(summerOffset-winterOffset,60,"Helsinki recurring time follows the DST offset change");
 const skipped=context.zonedDateTimeToTimestamp("2027-03-28","03:30","Europe/Helsinki");
 assert.equal(context.zonedDateTimeParts(skipped,"Europe/Helsinki").time,"04:30","Spring DST gap moves forward");
 const repeated=context.zonedDateTimeToTimestamp("2027-10-31","03:30","Europe/Helsinki");
