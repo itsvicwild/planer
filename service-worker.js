@@ -6,7 +6,7 @@ const CORE_ASSETS = [
   asset("./"),
   asset("./index.html"),
   asset("./ai-mode.js?rev=6"),
-  asset("./ics-import.js"),
+  asset("./ics-import.js?rev=5"),
   asset("./additive-json-import.js?rev=2"),
   asset("./calendar-mobile-polish.js?rev=4.0.34"),
   asset("./calendar-week-number.js?rev=4"),
