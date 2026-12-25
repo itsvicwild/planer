@@ -38,6 +38,8 @@ const serviceWorker = readText("service-worker.js");
 const icsImporter = readText("ics-import.js");
 const calendarMobilePolish = readText("calendar-mobile-polish.js");
 const calendarWeekNumber = readText("calendar-week-number.js");
+const googleCalendarSync = readText("supabase/functions/google-calendar-sync/index.ts");
+const geminiParse = readText("supabase/functions/gemini-parse/index.ts");
 const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
 
 assert.ok(scriptTags.length > 0, "No script tags were found in index.html");
@@ -121,6 +123,16 @@ assert.doesNotMatch(html, /window\.go\s*=\s*function/);
 assert.doesNotMatch(calendarMobilePolish, /window\.renderCal\s*=\s*function\b/);
 assert.doesNotMatch(calendarMobilePolish, /window\.go\s*=\s*function\b/);
 assert.doesNotMatch(calendarWeekNumber, /window\.renderCal\s*=\s*function\b/);
+
+// Guard timezone fallbacks and preserve each event's own IANA timezone during Google sync.
+assert.match(html, /const timeZone=refreshLocalTimeZone\(\);/);
+assert.doesNotMatch(html, /Europe\/Amsterdam/);
+assert.match(googleCalendarSync, /requestedZone \|\| \(validTimeZone\(connection\.time_zone\) \? connection\.time_zone : "UTC"\)/);
+assert.doesNotMatch(googleCalendarSync, /Europe\/Amsterdam/);
+assert.match(googleCalendarSync, /timeZone: validTimeZone\(value\.timeZone\) \? String\(value\.timeZone\) : fallbackTimeZone/);
+assert.doesNotMatch(googleCalendarSync, /function weekdayCode\(/);
+assert.match(geminiParse, /const requestedTimeZone =/);
+assert.match(geminiParse, /: "UTC";/);
 
 // The hashes in script-src must cover every inline script exactly once.
 const cspTag = html.match(
