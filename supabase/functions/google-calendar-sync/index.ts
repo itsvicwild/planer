@@ -71,11 +71,6 @@ function dateParts(date: string) {
   return date.replace(/-/g, "");
 }
 
-function weekdayCode(date: string) {
-  const day = new Date(date + "T00:00:00Z").getUTCDay();
-  return ["SU", "MO", "TU", "WE", "TH", "FR", "SA"][day];
-}
-
 function zonedDateTimeToUtc(date: string, time: string, timeZone: string) {
   const [year, month, day] = date.split("-").map(Number);
   const [hour, minute] = time.split(":").map(Number);
@@ -363,7 +358,7 @@ async function syncCalendar(req: Request) {
       throw new Error("Google Calendar is not connected or its token is unavailable");
     }
 
-    const timeZone = requestedZone || (validTimeZone(connection.time_zone) ? connection.time_zone : "Europe/Amsterdam");
+    const timeZone = requestedZone || (validTimeZone(connection.time_zone) ? connection.time_zone : "UTC");
 
     const { data: workspace, error: workspaceError } = await admin
       .from("workspace_data")
