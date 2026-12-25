@@ -1,5 +1,4 @@
 (() => {
-  const page = document.getElementById("pg-cal");
   const weekLabel = () => (typeof SET !== "undefined" && SET.locale === "en" ? "Week" : "Неделя");
 
   function syncCalendarWeekNumber() {
@@ -36,14 +35,6 @@
 
   }
 
-  const originalRenderCal = window.renderCal;
-  if (typeof originalRenderCal === "function") {
-    window.renderCal = function (...args) {
-      const result = originalRenderCal.apply(this, args);
-      syncCalendarWeekNumber();
-      return result;
-    };
-  }
-
+  document.addEventListener("ww:calendar-rendered", syncCalendarWeekNumber);
   syncCalendarWeekNumber();
 })();
