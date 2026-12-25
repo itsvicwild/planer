@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/49EYS0AyNGr6/ANRXSU27ohPuenpQoKEOmLGBcSNPQ=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YEdGfoBVZuF8yJKdqUvP273CDohOnUWkxg24g6iFhbk=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -2186,11 +2186,26 @@ const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const days=s=>Math.round((pd(s)-today)/864e5);
 const hm=s=>{const[a,b]=s.split(":").map(Number);return a+b/60};
 
-const TIME_ZONE_FORMATTERS=new Map(),TIME_ZONE_OFFSETS=new Map();
-function getLocalTimeZone(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"}catch(e){return "UTC"}}
-function isValidEventTimeZone(value){if(typeof value!=="string"||!value.trim()||value.length>80)return false;try{new Intl.DateTimeFormat("en",{timeZone:value}).format(new Date());return true}catch(e){return false}}
+const TIME_ZONE_FORMATTERS=new Map(),TIME_ZONE_OFFSETS=new Map(),TIME_ZONE_VALIDITY=new Map(),EVENT_TIMING_CACHE=new WeakMap();
+let CACHED_LOCAL_TIME_ZONE="";
+function detectLocalTimeZone(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"}catch(e){return "UTC"}}
+function getLocalTimeZone(){if(!CACHED_LOCAL_TIME_ZONE)CACHED_LOCAL_TIME_ZONE=detectLocalTimeZone();return CACHED_LOCAL_TIME_ZONE}
+function refreshLocalTimeZone(){const next=detectLocalTimeZone();if(next!==CACHED_LOCAL_TIME_ZONE)CACHED_LOCAL_TIME_ZONE=next;return CACHED_LOCAL_TIME_ZONE}
+function isValidEventTimeZone(value){
+ if(typeof value!=="string"||!value.trim()||value.length>80)return false;
+ if(TIME_ZONE_VALIDITY.has(value))return TIME_ZONE_VALIDITY.get(value);
+ let valid=false;try{new Intl.DateTimeFormat("en",{timeZone:value}).format(new Date());valid=true}catch(e){}
+ if(TIME_ZONE_VALIDITY.size>=256)TIME_ZONE_VALIDITY.delete(TIME_ZONE_VALIDITY.keys().next().value);
+ TIME_ZONE_VALIDITY.set(value,valid);return valid;
+}
 function normalizeEventTimeZone(value,fallback=getLocalTimeZone()){return isValidEventTimeZone(value)?value:isValidEventTimeZone(fallback)?fallback:"UTC"}
-function timeZoneFormatter(zone){if(!TIME_ZONE_FORMATTERS.has(zone))TIME_ZONE_FORMATTERS.set(zone,new Intl.DateTimeFormat("en-GB",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}));return TIME_ZONE_FORMATTERS.get(zone)}
+function timeZoneFormatter(zone){
+ if(!TIME_ZONE_FORMATTERS.has(zone)){
+  if(TIME_ZONE_FORMATTERS.size>=128)TIME_ZONE_FORMATTERS.delete(TIME_ZONE_FORMATTERS.keys().next().value);
+  TIME_ZONE_FORMATTERS.set(zone,new Intl.DateTimeFormat("en-GB",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}));
+ }
+ return TIME_ZONE_FORMATTERS.get(zone);
+}
 function zonedDateTimeParts(timestamp,zone=getLocalTimeZone()){
  const parts=Object.fromEntries(timeZoneFormatter(normalizeEventTimeZone(zone)).formatToParts(new Date(timestamp)).map(part=>[part.type,part.value]));
  const year=Number(parts.year),month=Number(parts.month),day=Number(parts.day),hour=Number(parts.hour)%24,minute=Number(parts.minute),second=Number(parts.second);
@@ -2218,9 +2233,16 @@ function zonedDateTimeToTimestamp(date,time,zone){
 }
 function clockFromMinutes(value){const minute=Math.max(0,Math.min(1439,Math.floor(value)));return String(Math.floor(minute/60)).padStart(2,"0")+":"+String(minute%60).padStart(2,"0")}
 function eventTimingInLocalZone(event,occurrenceDate){
- const span=eventSpanDays(event),endDate=ds(addD(pd(occurrenceDate),span)),zone=normalizeEventTimeZone(event.timeZone);
+ const zone=normalizeEventTimeZone(event.timeZone),localZone=getLocalTimeZone();
+ const signature=JSON.stringify([event.date,event.endDate,event.a,event.z,zone,localZone]);
+ let cached=EVENT_TIMING_CACHE.get(event);
+ if(!cached||cached.signature!==signature){cached={signature,values:new Map()};EVENT_TIMING_CACHE.set(event,cached)}
+ if(cached.values.has(occurrenceDate))return cached.values.get(occurrenceDate);
+ const span=eventSpanDays(event),endDate=ds(addD(pd(occurrenceDate),span));
  const startMs=zonedDateTimeToTimestamp(occurrenceDate,event.a,zone),endMs=zonedDateTimeToTimestamp(endDate,event.z,zone),safeEndMs=endMs>startMs?endMs:startMs+60000;
- return {startMs,endMs:safeEndMs,start:zonedDateTimeParts(startMs,getLocalTimeZone()),end:zonedDateTimeParts(safeEndMs,getLocalTimeZone()),timeZone:zone};
+ const result={startMs,endMs:safeEndMs,start:zonedDateTimeParts(startMs,localZone),end:zonedDateTimeParts(safeEndMs,localZone),timeZone:zone};
+ if(cached.values.size>=64)cached.values.delete(cached.values.keys().next().value);
+ cached.values.set(occurrenceDate,result);return result;
 }
 function timeZoneOffsetAtDate(zone,date){
  const timestamp=zonedDateTimeToTimestamp(date,"12:00",zone),part=zonedDateTimeParts(timestamp,zone);
@@ -3968,7 +3990,7 @@ function updateLiveTimeUI(now=new Date()){
  });
 }
 function flushClockRefresh(){if(!CLOCK_REFRESH_PENDING||$("ov")?.classList.contains("on")||TASK_SAVE_BUSY)return;CLOCK_REFRESH_PENDING=false;head();all()}
-function refreshClock(){const nextNow=new Date(),nextToday=new Date(nextNow.getFullYear(),nextNow.getMonth(),nextNow.getDate()),oldDay=ds(today),oldDate=pd(oldDay),oldMon=ds(mon),oldMonth=CM?`${CM.getFullYear()}-${CM.getMonth()}`:"",dayChanged=ds(nextToday)!==oldDay,hourChanged=nextNow.getHours()!==NOW.getHours(),nextZone=getLocalTimeZone(),zoneChanged=nextZone!==LAST_DETECTED_TIME_ZONE;LAST_DETECTED_TIME_ZONE=nextZone;NOW=nextNow;if(dayChanged){today=nextToday;mon=addD(today,-((today.getDay()+6)%7));WK=isoWeek(today);if(typeof CW!=="undefined"&&ds(CW)===oldMon)CW=mon;if(typeof CM!=="undefined"&&oldMonth===`${oldDate.getFullYear()}-${oldDate.getMonth()}`)CM=new Date(today.getFullYear(),today.getMonth(),1);CLOCK_REFRESH_PENDING=true;head();flushClockRefresh();return}if(zoneChanged){CLOCK_REFRESH_PENDING=true;head();flushClockRefresh();return}if(hourChanged){head();if(PG==="home"&&!$("ov")?.classList.contains("on")){renderToday();renderDL()}}if(!CLOCK_REFRESH_PENDING)updateLiveTimeUI(nextNow)}
+function refreshClock(){const nextNow=new Date(),nextToday=new Date(nextNow.getFullYear(),nextNow.getMonth(),nextNow.getDate()),oldDay=ds(today),oldDate=pd(oldDay),oldMon=ds(mon),oldMonth=CM?`${CM.getFullYear()}-${CM.getMonth()}`:"",dayChanged=ds(nextToday)!==oldDay,hourChanged=nextNow.getHours()!==NOW.getHours(),nextZone=refreshLocalTimeZone(),zoneChanged=nextZone!==LAST_DETECTED_TIME_ZONE;LAST_DETECTED_TIME_ZONE=nextZone;NOW=nextNow;if(dayChanged){today=nextToday;mon=addD(today,-((today.getDay()+6)%7));WK=isoWeek(today);if(typeof CW!=="undefined"&&ds(CW)===oldMon)CW=mon;if(typeof CM!=="undefined"&&oldMonth===`${oldDate.getFullYear()}-${oldDate.getMonth()}`)CM=new Date(today.getFullYear(),today.getMonth(),1);CLOCK_REFRESH_PENDING=true;head();flushClockRefresh();return}if(zoneChanged){CLOCK_REFRESH_PENDING=true;head();flushClockRefresh();return}if(hourChanged){head();if(PG==="home"&&!$("ov")?.classList.contains("on")){renderToday();renderDL()}}if(!CLOCK_REFRESH_PENDING)updateLiveTimeUI(nextNow)}
 setInterval(refreshClock,60000);
 window.addEventListener("focus",refreshClock,{passive:true});
 window.addEventListener("pageshow",refreshClock,{passive:true});
