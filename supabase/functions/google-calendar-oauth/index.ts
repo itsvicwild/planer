@@ -24,6 +24,19 @@ function json(data: unknown, status = 200, extraHeaders: Record<string, string> 
   });
 }
 
+function escapeHtml(value: string) {
+  return String(value).replace(/[&<>"']/g, (character) => {
+    switch (character) {
+      case "&": return "&amp;";
+      case "<": return "&lt;";
+      case ">": return "&gt;";
+      case '"': return "&quot;";
+      case "'": return "&#39;";
+      default: return character;
+    }
+  });
+}
+
 function encodeHtmlText(value: string) {
   return Array.from(escapeHtml(value), (character) => {
     const codePoint = character.codePointAt(0) ?? 0;
@@ -363,8 +376,8 @@ async function finishOAuth(url: URL) {
           : "Проверь настройки Google Calendar API и повтори подключение.";
         return page(
           "Не удалось создать календарь Planer",
-          `Google Calendar API вернул HTTP ${calendarResponse.status} (${googleReason}). ${googleMessage}. ${hint}`,
-          200,
+          `${hint} Код ответа Google Calendar API: ${calendarResponse.status}.`,
+          502,
         );
       }
       const calendar = await calendarResponse.json();
