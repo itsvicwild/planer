@@ -4148,7 +4148,7 @@ document.querySelectorAll("[data-home-vw]").forEach(button=>button.classList.tog
 initAppBackNavigation();initSwipeNavigation();initHomeEdgeNavigation();initLocaleObserver();applyAcc();applyTheme();applyLocale(document.body);head();all();applyLocale(document.body);if(!SET.onboarded)showWelcome();if(AUTH?.user)setTimeout(restoreCloudSession,0);restartCloudPolling();if(!AUTH?.user)setTimeout(()=>collectOrphanAttachments(false).catch(()=>{}),10000);setInterval(()=>{if(AUTH?.user&&CLOUD.syncState==="synced"&&!CLOUD.choicePending)scheduleAttachmentGarbageCollection(true);else if(!AUTH?.user)collectOrphanAttachments(false).catch(()=>{})},15*60*1000)
 </script>
 <script>NAMES.library="Библиотека";(()=>{const $=s=>document.querySelector(s);let page="home";function sync(p){const top=$(".top"),title=$("#topTitleDate"),search=$("#srch"),add=$("#addT"),compact=["cal","tasks","stats"].includes(p),desktop=p==="tasks"&&window.matchMedia("(min-width:721px)").matches;if(title){if(compact)title.style.setProperty("display","none","important");else title.style.removeProperty("display")}if(top){top.classList.toggle("quiet-page-head",compact);top.classList.toggle("compact-add-controls",p==="cal"||p==="tasks");if(desktop)top.style.setProperty("display","none","important");else top.style.removeProperty("display")}if(!desktop&&search&&top&&!top.contains(search))top.insertBefore(search,add||null);if(desktop&&search){const bar=$("#pg-tasks .bts"),plus=bar&&bar.querySelector(".tasks-add-plus");if(bar&&plus){search.classList.add("tasks-inline-search");search.classList.remove("hide");bar.insertBefore(search,plus)}}else if(search)search.classList.remove("tasks-inline-search")}const oldRender=window.renderTasks;if(typeof oldRender==="function"){window.renderTasks=function(...args){const desktop=page==="tasks"&&window.matchMedia("(min-width:721px)").matches;if(!desktop)return oldRender.apply(this,args);const wrap=$("#srch"),input=wrap&&wrap.querySelector("input"),top=$(".top"),focused=input&&document.activeElement===input,start=focused?input.selectionStart:null,end=focused?input.selectionEnd:null;if(wrap&&top&&!top.contains(wrap))top.insertBefore(wrap,$("#addT")||null);const result=oldRender.apply(this,args);sync(page);if(focused&&input){input.focus({preventScroll:true});if(Number.isInteger(start)&&Number.isInteger(end))input.setSelectionRange(start,end)}return result}}const oldGo=window.go;if(typeof oldGo==="function"){window.go=function(p,...args){page=p;const result=oldGo.apply(this,[p,...args]);sync(p);return result}}window.addEventListener("resize",()=>sync(page),{passive:true});sync(page)})();</script>
-<script src="./additive-json-import.js?rev=2"></script>
+<script src="./additive-json-import.js?rev=2" integrity="sha256-NuGRcy1lRtYz/EFzm6U0/W6pOnaibBIYhBNRmjrYzfY=" crossorigin="anonymous"></script>
 <script>
 // PWA support. The regular web app continues to work if Service Workers are unavailable.
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
@@ -4159,9 +4159,9 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   });
 }
 </script>
-<script src="./ai-mode.js?rev=6"></script>
+<script src="./ai-mode.js?rev=6" integrity="sha256-fpuI4XQ73t23kCpSRpcANMLNHw8kFScDkv5H60vuLb8=" crossorigin="anonymous"></script>
 <script src="./ics-import.js?rev=5" integrity="sha256-0wQTJx6kvpxexZCO4cxwenDNQ+fo2N4sXIJ3Exw/4Yg=" crossorigin="anonymous"></script>
 <script src="./calendar-mobile-polish.js?rev=4.0.34" integrity="sha256-XdOy37897hyn4BR1IdNOYHt3shZBKdE+kfRUH5fQp9E=" crossorigin="anonymous"></script>
-<script src="./calendar-week-number.js?rev=4"></script>
+<script src="./calendar-week-number.js?rev=4" integrity="sha256-DvumYYZJUSVY3fR8b2nnnhq1aZAyUsPlNrrRbJC3Ovo=" crossorigin="anonymous"></script>
 </body>
 </html>
