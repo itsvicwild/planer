@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nizFGQk0hSBqTBmwHyVU9H2l5tYnZbKQ0F3zInFEL3k=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iJ7R4ZD92SMBkEyOTJ7jJoSlLj9dAWx1br0wFFGJQBQ=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -3881,7 +3881,7 @@ if(a=g("[data-dele]")){const [id,rawDate]=a.dataset.dele.split("|"),x=E.find(y=>
 if(a=g("[data-del1]")){const [id,od]=a.dataset.del1.split("|"),ev=E.find(y=>sameId(y.id,id));if(!ev)return closeM();const before=deepCloneData(ev);armUndoDelete("Мероприятие удалено");ev.ex=[...new Set([...(ev.ex||[]),od])];ev.updatedAt=new Date().toISOString();if(!save()){Object.assign(ev,before);cancelUndoDeleteAttempt();toast("Не удалось сохранить удаление мероприятия");return}sealUndoDelete();closeM();all();return}
 if(a=g("[data-delfuture]")){const [id,od]=a.dataset.delfuture.split("|"),ev=E.find(y=>sameId(y.id,id));if(!ev)return closeM();const before=deepCloneData(ev),eventIndex=E.findIndex(y=>sameId(y.id,id)),linkedBefore=T.filter(y=>sameId(y.ev,id)).map(y=>({id:y.id,ev:y.ev}));armUndoDelete("Это и следующие мероприятия удалены");if(od<=ev.date){E=E.filter(y=>!sameId(y.id,id));T.forEach(x=>{if(sameId(x.ev,id))x.ev=null})}else{const cutoff=ds(addD(pd(od),-1));ev.until=ev.until&&ev.until<cutoff?ev.until:cutoff;ev.ex=(ev.ex||[]).filter(d=>d<od);ev.updatedAt=new Date().toISOString()}if(!save()){const current=E.find(y=>sameId(y.id,id));if(current)Object.assign(current,before);else E.splice(Math.min(eventIndex,E.length),0,before);linkedBefore.forEach(old=>{const task=T.find(y=>sameId(y.id,old.id));if(task)task.ev=old.ev});cancelUndoDeleteAttempt();toast("Не удалось сохранить удаление мероприятий");return}sealUndoDelete();closeM();all();toast(od<=before.date?"Мероприятие и его повторения удалены":"Это и следующие повторения удалены");return}
 if(a=g("[data-delall]")){const id=a.dataset.delall,ev=E.find(y=>sameId(y.id,id));if(!ev){closeM();return}const before=deepCloneData(ev),eventIndex=E.findIndex(y=>sameId(y.id,id)),linkedBefore=T.filter(y=>sameId(y.ev,id)).map(y=>({id:y.id,ev:y.ev}));armUndoDelete("Мероприятие удалено");E=E.filter(y=>!sameId(y.id,id));T.forEach(x=>{if(sameId(x.ev,id))x.ev=null});if(!save()){E.splice(Math.min(eventIndex,E.length),0,before);linkedBefore.forEach(old=>{const task=T.find(y=>sameId(y.id,old.id));if(task)task.ev=old.ev});cancelUndoDeleteAttempt();toast("Не удалось сохранить удаление мероприятия");return}sealUndoDelete();closeM();all();return}
-if(a=g("[data-mv1]")){const[id,od,nd,endOffset,na,nz]=a.dataset.mv1.split("|"),e=E.find(y=>sameId(y.id,id));if(!e){closeM();return}e.ex=e.ex||[];e.ex.push(od);e.updatedAt=new Date().toISOString();E.push({...e,id:nid(),date:nd,endDate:ds(addD(pd(nd),Math.max(0,Number(endOffset)||0))),a:na,z:nz,rec:"none",wd:[],until:"",ex:[],links:(e.links||[]).slice(),updatedAt:new Date().toISOString()});save();closeM();all();toast("Перенесено только это событие");return}
+if(a=g("[data-mv1]")){const[id,od,nd,ed,na,nz]=a.dataset.mv1.split("|"),e=E.find(y=>sameId(y.id,id));if(!e){closeM();return}e.ex=e.ex||[];e.ex.push(od);e.updatedAt=new Date().toISOString();E.push({...e,id:nid(),date:nd,endDate:ed,a:na,z:nz,rec:"none",wd:[],until:"",ex:[],links:(e.links||[]).slice(),updatedAt:new Date().toISOString()});save();closeM();all();toast("Перенесено только это событие");return}
 if(a=g("[data-mva]")){const[id,df,endOffset,na,nz]=a.dataset.mva.split("|"),e=E.find(y=>sameId(y.id,id)),n=+df;if(!e){closeM();return}e.a=na;e.z=nz;if(n){e.date=ds(addD(pd(e.date),n));if(e.until)e.until=ds(addD(pd(e.until),n));e.ex=(e.ex||[]).map(x=>ds(addD(pd(x),n)));if(e.rec==="week"||e.rec==="biweek")e.wd=(e.wd||[]).map(w=>(((w-1+n)%7)+7)%7+1)}e.endDate=ds(addD(pd(e.date),Math.max(0,Number(endOffset)||0)));e.updatedAt=new Date().toISOString();save();closeM();all();toast("Серия перенесена");return}
 if(a=g("[data-cv]")){CV=a.dataset.cv;renderCal();return}
 if(a=g("[data-edth]")){formH(HD.find(y=>sameId(y.id,a.dataset.edth)));return}
@@ -3910,23 +3910,27 @@ document.addEventListener("dragover",e=>{const c=e.target.closest&&e.target.clos
 document.addEventListener("drop",e=>{const c=e.target.closest&&e.target.closest(".col");if(c&&dragId){e.preventDefault();const x=T.find(y=>sameId(y.id,dragId));
 if(c.dataset.s==="move"){const start=x.planDate||x.s0||x.d,deadline=x.d;openM(`<h3>Перенести задачу</h3><p style="color:var(--tx2)">${esc(x.t)}</p><label class="fl">Что переносим?<select id="f_mv_mode"><option value="both" selected>План и срок (рекомендуется)</option><option value="deadline">Только срок</option><option value="plan">Только план</option></select></label><label class="fl">Новая дата для выбранного варианта<input type="date" id="f_mv" value="${ds(addD(pd(deadline),7))}" data-default-both="${ds(addD(pd(deadline),7))}" data-default-plan="${ds(addD(pd(start),7))}"></label><p class="field-hint">При переносе плана и срока оба сдвигаются на одинаковое число дней. План не может быть позже дедлайна.</p><div class="act"><button class="btn n o" data-close>Отмена</button><button class="btn n" data-mvok="${x.id}">Перенести</button></div>`)}else if(c.dataset.s==="done"){const card=document.querySelector(`.tk[data-id="${x.id}"]`);completeTaskWithCat(x,card||c)}else{const before=completionSnapshot();x.s=c.dataset.s;x.updatedAt=new Date().toISOString();save();all();if(x.s==="done")maybeCelebrate(before)}}});
 const tm=m=>pad2(Math.floor(m/60))+":"+pad2(m%60);
-function slot(e,m,dayOffset=0){
- const span=eventSpanDays(e),duration=Math.max(0,Math.round((span*24+hm(e.z)-hm(e.a))*60));
- if(span===0){const start=Math.max(0,Math.min(Math.round(m),Math.max(0,1440-duration))),end=start+duration;return{startOffset:0,endOffset:0,na:tm(start),nz:end>=1440?"23:59":tm(end)}}
- const raw=dayOffset===0?Math.round(m):Math.round(m+hm(e.a)*60-dayOffset*1440),startOffset=Math.floor(raw/1440),start=((raw%1440)+1440)%1440,end=start+duration;
- return{startOffset,endOffset:Math.floor(end/1440),na:tm(start),nz:tm(end%1440)}
+function dateKeyDistance(start,end){return Math.round((Date.parse(end+"T00:00:00Z")-Date.parse(start+"T00:00:00Z"))/86400000)}
+function slot(e,m,dayOffset=0,occurrenceDate=e.date,targetDate){
+ const timing=eventTimingInLocalZone(e,occurrenceDate),durationMs=Math.max(60000,timing.endMs-timing.startMs);
+ const raw=dayOffset===0?Math.round(m):Math.round(m+timing.start.minuteOfDay-dayOffset*1440);
+ const startOffset=Math.floor(raw/1440),startMinute=((raw%1440)+1440)%1440;
+ const localStartDate=ds(addD(pd(targetDate),startOffset)),localStartTime=clockFromMinutes(startMinute);
+ const startMs=zonedDateTimeToTimestamp(localStartDate,localStartTime,getLocalTimeZone()),endMs=startMs+durationMs;
+ const eventStart=zonedDateTimeParts(startMs,e.timeZone),eventEnd=zonedDateTimeParts(endMs,e.timeZone),localEnd=zonedDateTimeParts(endMs,getLocalTimeZone());
+ return {startOffset,endOffset:dateKeyDistance(eventStart.date,eventEnd.date),na:localStartTime,nz:localEnd.time,localStartDate,localEndDate:localEnd.date,eventStartDate:eventStart.date,eventEndDate:eventEnd.date,eventNa:eventStart.time,eventNz:eventEnd.time};
 }
 function moveEv(id,od,nd,m,dayOffset=0){
  const e=E.find(y=>sameId(y.id,id));if(!e)return renderCal();
- const placement=slot(e,m,dayOffset),startDate=ds(addD(pd(nd),placement.startOffset)),endDate=ds(addD(pd(startDate),placement.endOffset));
+ const placement=slot(e,m,dayOffset,od,nd),startDate=placement.eventStartDate,endDate=placement.eventEndDate;
  if(e.rec==="none"){
-  if(startDate===e.date&&endDate===e.endDate&&placement.na===e.a&&placement.nz===e.z)return renderCal();
-  e.date=startDate;e.endDate=endDate;e.a=placement.na;e.z=placement.nz;e.updatedAt=new Date().toISOString();save();all();toast("Мероприятие перенесено");return
+  if(startDate===e.date&&endDate===e.endDate&&placement.eventNa===e.a&&placement.eventNz===e.z)return renderCal();
+  e.date=startDate;e.endDate=endDate;e.a=placement.eventNa;e.z=placement.eventNz;e.updatedAt=new Date().toISOString();save();all();toast("Мероприятие перенесено");return
  }
- const df=Math.round((pd(startDate)-pd(od))/864e5),originalEndDate=ds(addD(pd(od),eventSpanDays(e)));
- if(startDate===od&&endDate===originalEndDate&&placement.na===e.a&&placement.nz===e.z)return renderCal();
+ const df=dateKeyDistance(od,startDate),originalEndDate=ds(addD(pd(od),eventSpanDays(e)));
+ if(startDate===od&&endDate===originalEndDate&&placement.eventNa===e.a&&placement.eventNz===e.z)return renderCal();
  renderCal();
- openM(`<h3>Переместить мероприятие</h3><p style="color:var(--tx2)">${esc(e.t)}<br>${dlong(pd(startDate))}, ${placement.na}–${placement.nz}</p><div class="act"><button class="btn n o" data-close>Отмена</button><button class="btn n o" data-mv1="${id}|${od}|${startDate}|${placement.endOffset}|${placement.na}|${placement.nz}">Только это</button><button class="btn n" data-mva="${id}|${df}|${placement.endOffset}|${placement.na}|${placement.nz}">Всю серию</button></div>`)
+ openM(`<h3>Переместить мероприятие</h3><p style="color:var(--tx2)">${esc(e.t)}<br>${dlong(pd(placement.localStartDate))}, ${placement.na}–${placement.nz} · ${esc(getLocalTimeZone())}</p><div class="act"><button class="btn n o" data-close>Отмена</button><button class="btn n o" data-mv1="${id}|${od}|${startDate}|${endDate}|${placement.eventNa}|${placement.eventNz}">Только это</button><button class="btn n" data-mva="${id}|${df}|${placement.endOffset}|${placement.eventNa}|${placement.eventNz}">Всю серию</button></div>`)
 }
 let DG=null,SUP=0;
 const dtip=document.createElement("div");dtip.style.cssText="position:fixed;z-index:40;background:var(--tx);color:var(--bg);padding:6px 10px;border-radius:10px;font-size:12.5px;pointer-events:none;display:none";document.body.appendChild(dtip);
@@ -3936,7 +3940,7 @@ document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.
 document.addEventListener("pointermove",e=>{if(!DG)return;const dx=e.clientX-DG.sx,dy=e.clientY-DG.sy;
 if(!DG.moved){if(Math.hypot(dx,dy)<6)return;DG.moved=true;Object.assign(DG.el.style,{pointerEvents:"none",zIndex:10,opacity:".8"});dtip.style.display="block"}
 DG.el.style.transform=`translate(${dx}px,${dy}px)`;const t=dropTarget(e.clientX),ev=E.find(y=>sameId(y.id,DG.id));
-if(t&&ev){const s=slot(ev,snapMin(e.clientY,t.r,DG.off),DG.dayOffset),previewDate=addD(pd(t.c.dataset.col),s.startOffset);dtip.textContent=fmt(previewDate,{weekday:"short",day:"numeric",month:"short"})+", "+s.na+"–"+s.nz}
+if(t&&ev){const s=slot(ev,snapMin(e.clientY,t.r,DG.off),DG.dayOffset,DG.od,t.c.dataset.col),previewDate=addD(pd(t.c.dataset.col),s.startOffset);dtip.textContent=fmt(previewDate,{weekday:"short",day:"numeric",month:"short"})+", "+s.na+"–"+s.nz}
 dtip.style.left=e.clientX+14+"px";dtip.style.top=e.clientY+14+"px"});
 document.addEventListener("pointerup",e=>{if(!DG)return;const d=DG;DG=null;dtip.style.display="none";if(!d.moved)return;SUP=performance.now();const t=dropTarget(e.clientX);if(!t){renderCal();return}moveEv(d.id,d.od,t.c.dataset.col,snapMin(e.clientY,t.r,d.off),d.dayOffset)});
 document.addEventListener("pointercancel",()=>{const m=DG&&DG.moved;DG=null;dtip.style.display="none";if(m)renderCal()});
