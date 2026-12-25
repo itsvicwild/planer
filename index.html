@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AuY0wkC0BeFr8k1ETxsy2EtaOxY17b+876g66QxyogA=' 'sha256-H+76nYkfW4YPJgl2ictrDCDSLTAJWt9WuR+kxZxaA/w=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s0H7MXq2eOC807t8KAJ/ORHw+ikhF4b2DNoRiZtKUoY=' 'sha256-H+76nYkfW4YPJgl2ictrDCDSLTAJWt9WuR+kxZxaA/w=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -3170,7 +3170,7 @@ function ics(){
  const foldLine=line=>{const out=[];let part="",bytes=0,limit=75;for(const ch of String(line)){const n=new TextEncoder().encode(ch).length;if(bytes+n>limit&&part){out.push(part);part=" "+ch;bytes=1+n;limit=75}else{part+=ch;bytes+=n}}out.push(part);return out.join("\r\n")};
  const v=(k,val)=>`${k}:${escIcs(val)}`;
  const mkEvent=(uid,fields)=>"BEGIN:VEVENT\r\n"+fields.map(f=>f).join("\r\n")+"\r\nEND:VEVENT\r\n";
- const ev=E.map(e=>{const allDay=!!e.allDay||e.k==="holiday",eventZone=normalizeEventTimeZone(e.timeZone),fields=[`UID:planer-e${escIcs(e.id)}@local`,`DTSTAMP:${stamp}`];if(allDay){fields.push(`DTSTART;VALUE=DATE:${dt(e.date)}`,`DTEND;VALUE=DATE:${dt(ds(addD(pd(validISODate(e.endDate)&&e.endDate>=e.date?e.endDate:e.date),1)))}`)}else{const eventEndDate=validISODate(e.endDate)&&e.endDate>=e.date?e.endDate:e.date;fields.push(`DTSTART;TZID=${escIcs(eventZone)}:${dt(e.date)}T${String(e.a||"10:00").replace(":","")}00`,`DTEND;TZID=${escIcs(eventZone)}:${dt(e.z||"11:00").replace(":","")}00`)}
+ const ev=E.map(e=>{const allDay=!!e.allDay||e.k==="holiday",eventZone=normalizeEventTimeZone(e.timeZone),fields=[`UID:planer-e${escIcs(e.id)}@local`,`DTSTAMP:${stamp}`];if(allDay){fields.push(`DTSTART;VALUE=DATE:${dt(e.date)}`,`DTEND;VALUE=DATE:${dt(ds(addD(pd(validISODate(e.endDate)&&e.endDate>=e.date?e.endDate:e.date),1)))}`)}else{const eventEndDate=validISODate(e.endDate)&&e.endDate>=e.date?e.endDate:e.date;fields.push(`DTSTART;TZID=${escIcs(eventZone)}:${dt(e.date)}T${String(e.a||"10:00").replace(":","")}00`,`DTEND;TZID=${escIcs(eventZone)}:${dt(eventEndDate)}T${String(e.z||"11:00").replace(":","")}00`)}
   if(e.rec&&e.rec!=="none"){let rule="";if(e.rec==="day")rule="FREQ=DAILY";else if(e.rec==="week"||e.rec==="biweek"){const startDay=(pd(e.date).getDay()||7),days=[...new Set([...(e.wd||[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=7),startDay])].sort((a,b)=>a-b);rule=`FREQ=WEEKLY;INTERVAL=${e.rec==="biweek"?2:1};BYDAY=${days.map(n=>D[n-1]).join(",")}`}else if(e.rec==="month")rule="FREQ=MONTHLY";else if(e.rec==="year")rule="FREQ=YEARLY";if(rule&&e.until)rule+=`;UNTIL=${allDay?dt(e.until):new Date(zonedDateTimeToTimestamp(e.until,"23:59",eventZone)+59000).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z")}`;if(rule)fields.push(`RRULE:${rule}`)}
   const ex=[...new Set((Array.isArray(e.ex)?e.ex:[]).filter(validISODate))];if(ex.length)fields.push(`${allDay?"EXDATE;VALUE=DATE":"EXDATE;TZID="+escIcs(eventZone)}:${ex.map(d=>allDay?dt(d):dt(d)+"T"+String(e.a||"10:00").replace(":","")+"00").join(",")}`);
   fields.push(v("SUMMARY",e.t||"Мероприятие"));if(e.desc)fields.push(v("DESCRIPTION",e.desc));if(e.p)fields.push(v("LOCATION",e.p));return mkEvent(e.id,fields)}).join("");
@@ -3227,7 +3227,7 @@ async function requestGoogleCalendarSync(options={}){
  const job=(async()=>{
   GOOGLE_CALENDAR_UI.syncing=true;GOOGLE_CALENDAR_UI.syncError="";GOOGLE_CALENDAR_UI.syncProgress="";renderGoogleCalendarBody();
   try{
-   const timeZone=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Amsterdam"}catch{return "Europe/Amsterdam"}})();
+   const timeZone=refreshLocalTimeZone();
    const totals={created:0,updated:0,deleted:0};
    let result=null,page=0,processed=0,total=0;
    do{
@@ -4200,7 +4200,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   });
 }
 </script>
-<script src="./ai-mode.js?rev=6" integrity="sha256-fpuI4XQ73t23kCpSRpcANMLNHw8kFScDkv5H60vuLb8=" crossorigin="anonymous"></script>
+<script src="./ai-mode.js?rev=7" integrity="sha256-2i9sc/C7fE3uO7rq2wNTGu+0JBhJUTakwDpQxuQHw6c=" crossorigin="anonymous"></script>
 <script src="./ics-import.js?rev=6" integrity="sha256-vKG84kzC8c6eRTVEwhvK2lfGotwfo7dGs/BpF5hfjmI=" crossorigin="anonymous"></script>
 <script src="./calendar-mobile-polish.js?rev=4.0.35" integrity="sha256-oFobB+XHxWh5R0dujc7gVDDVwLejoFIixL41KJglbdQ=" crossorigin="anonymous"></script>
 <script src="./calendar-week-number.js?rev=5" integrity="sha256-2NYLbDqwNIDmmcHbjzJlazZjDeT7R0askqF8lrPS+HA=" crossorigin="anonymous"></script>
