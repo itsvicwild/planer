@@ -32,4 +32,10 @@ const skipped=context.zonedDateTimeToTimestamp("2027-03-28","03:30","Europe/Hels
 assert.equal(context.zonedDateTimeParts(skipped,"Europe/Helsinki").time,"04:30","Spring DST gap moves forward");
 const repeated=context.zonedDateTimeToTimestamp("2027-10-31","03:30","Europe/Helsinki");
 assert.equal(repeated,Date.UTC(2027,9,31,0,30),"Ambiguous fall-back time selects earlier occurrence");
+const helsinkiWinter=context.timeZoneOffsetAtDate("Europe/Helsinki","2027-01-15");
+assert.equal(helsinkiWinter,120,"Helsinki winter UTC offset");
+assert.equal(context.formatUtcOffset(helsinkiWinter),"UTC+02:00","UTC offset label");
+assert.equal(context.eventTimeZoneLabel("Europe/Helsinki","2027-07-15"),"UTC+03:00","Helsinki summer UTC offset label");
+assert.equal(context.eventTimeZoneLabel("Asia/Kolkata","2027-01-15"),"UTC+05:30","Half-hour UTC offset label");
+assert.equal(context.eventTimeZoneLabel("Asia/Kathmandu","2027-01-15"),"UTC+05:45","Quarter-hour UTC offset label");
 console.log("Timezone conversion tests passed.");
