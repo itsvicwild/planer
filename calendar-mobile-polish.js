@@ -343,38 +343,32 @@
     const root=document.getElementById("pg-cal");
     if(root&&root.classList.contains("on")&&root.querySelector('[data-cv="week"].on'))centerWeekAfterTodayClick=true;
   },true);
-  const originalRenderCal=window.renderCal;
-  if(typeof originalRenderCal==="function"){
-    window.renderCal=function(...args){
-      const centerToday=centerWeekAfterTodayClick;
-      centerWeekAfterTodayClick=false;
-      const root=document.getElementById("pg-cal");
-      const oldCard=root&&root.querySelector(".wcard"),oldScroll=oldCard?oldCard.scrollTop:null;
-      const result=originalRenderCal.apply(this,args);
-      const active=document.getElementById("pg-cal");
-      const week=!!(active&&active.querySelector('[data-cv="week"].on'));
-      if(week)requestAnimationFrame(()=>{
-        const card=active.querySelector(".wcard");
-        if(!card)return;
-        if(centerToday)centerWeeklyTimeline(active);
-        else if(oldScroll!==null)card.scrollTop=oldScroll;
-        else centerWeeklyTimeline(active);
-      });
-      return result;
-    };
-  }
-  // Centre the timeline when entering Calendar, but keep its exact
-  // vertical position while moving between weeks.
-  const originalGo=window.go;
-  if(typeof originalGo==="function"){
-    window.go=function(p,...args){
-      const root=document.getElementById("pg-cal");
-      const enteringCalendar=p==="cal"&&!!root&&!root.classList.contains("on");
-      const result=originalGo.apply(this,[p,...args]);
-      if(enteringCalendar)requestAnimationFrame(()=>requestAnimationFrame(()=>centerWeeklyTimeline(document.getElementById("pg-cal"))));
-      return result;
-    };
-  }
+  let calendarScrollSnapshot=null;
+  document.addEventListener("ww:calendar-before-render",()=>{
+    const root=document.getElementById("pg-cal");
+    const oldCard=root&&root.querySelector(".wcard");
+    calendarScrollSnapshot={centerToday:centerWeekAfterTodayClick,oldScroll:oldCard?oldCard.scrollTop:null};
+    centerWeekAfterTodayClick=false;
+  });
+  document.addEventListener("ww:calendar-rendered",()=>{
+    const snapshot=calendarScrollSnapshot;
+    calendarScrollSnapshot=null;
+    const active=document.getElementById("pg-cal");
+    const week=!!(active&&active.querySelector('[data-cv="week"].on'));
+    if(week)requestAnimationFrame(()=>{
+      const card=active.querySelector(".wcard");
+      if(!card)return;
+      if(snapshot?.centerToday||snapshot?.oldScroll===null||snapshot?.oldScroll===undefined)centerWeeklyTimeline(active);
+      else card.scrollTop=snapshot.oldScroll;
+    });
+  });
+  // Entering Calendar centres the timeline; same-page rerenders preserve scroll.
+  document.addEventListener("ww:page-changed",event=>{
+    const detail=event.detail||{};
+    if(detail.page==="cal"&&detail.previousPage!=="cal"){
+      requestAnimationFrame(()=>requestAnimationFrame(()=>centerWeeklyTimeline(document.getElementById("pg-cal"))));
+    }
+  });
 
   // Desktop keyboard shortcuts. Capture first so page-level handlers cannot swallow them.
   document.addEventListener("keydown",event=>{
