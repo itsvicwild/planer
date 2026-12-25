@@ -159,9 +159,10 @@ interface PlannerEvent {
   ex: string[];
   p: string;
   desc: string;
+  timeZone: string;
 }
 
-function sanitizePlannerEvent(raw: unknown): PlannerEvent | null {
+function sanitizePlannerEvent(raw: unknown, fallbackTimeZone: string): PlannerEvent | null {
   if (!raw || typeof raw !== "object") return null;
   const value = raw as Record<string, unknown>;
   if (value.demo === true) return null;
@@ -195,10 +196,12 @@ function sanitizePlannerEvent(raw: unknown): PlannerEvent | null {
     ex,
     p: String(value.p ?? "").slice(0, 240),
     desc: String(value.desc ?? "").slice(0, 20000),
+    timeZone: validTimeZone(value.timeZone) ? String(value.timeZone) : fallbackTimeZone,
   };
 }
 
-function googleEventBody(event: PlannerEvent, timeZone: string) {
+function googleEventBody(event: PlannerEvent) {
+  const timeZone = event.timeZone;
   const endDateExclusive = addDays(event.endDate, 1);
   const body: Record<string, unknown> = {
     summary: event.t,
@@ -373,7 +376,7 @@ async function syncCalendar(req: Request) {
 
     const payload = workspace.payload as Record<string, unknown>;
     const rawEvents = Array.isArray(payload.E) ? payload.E : [];
-    const events = rawEvents.map(sanitizePlannerEvent).filter((event): event is PlannerEvent => !!event);
+    const events = rawEvents.map((raw) => sanitizePlannerEvent(raw, timeZone)).filter((event): event is PlannerEvent => !!event);
     const desiredIds = new Set(events.map((event) => event.id));
 
     const { data: mappedRows, error: mapError } = await admin
@@ -389,7 +392,7 @@ async function syncCalendar(req: Request) {
 
     const pendingEvents = [];
     for (const event of events) {
-      const resource = googleEventBody(event, timeZone);
+      const resource = googleEventBody(event);
       const fingerprint = await sha256Hex(JSON.stringify(resource));
       const existing = mapping.get(event.id);
       if (existing?.fingerprint === fingerprint) continue;
