@@ -4,11 +4,10 @@ on:
   push:
     paths:
       - "index.html"
-      - "service-worker.js"
-      - "ai-mode.js"
-      - "ics-import.js"
-      - "supabase/functions/google-calendar-sync/index.ts"
-      - "tests/timezone.test.cjs"
+      - "*.js"
+      - "**/*.js"
+      - "supabase/functions/**"
+      - "tests/**"
       - ".github/workflows/validate-app.yml"
   workflow_dispatch:
 
@@ -27,47 +26,24 @@ jobs:
         with:
           node-version: 20
 
-      - name: Validate inline JavaScript, Service Worker and CSP hashes
-        shell: bash
-        run: |
-          node <<'NODE'
-          const fs = require("node:fs");
-          const crypto = require("node:crypto");
-          const { execFileSync } = require("node:child_process");
+      - name: Validate local scripts, SRI, Service Worker precache and CSP
+        run: node tests/validate-app.cjs
 
-          const html = fs.readFileSync("index.html", "utf8");
-          const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
-          if (scripts.length !== 3) {
-            throw new Error("Expected 3 inline scripts, found " + scripts.length);
-          }
+      - name: Check test JavaScript syntax
+        run: node --check tests/timezone.test.cjs
 
-          const csp = html.match(/<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src (?:'self' )?'sha256-([^']+)' 'sha256-([^']+)' 'sha256-([^']+)'/);
-          if (!csp) throw new Error("CSP inline-script hashes were not found");
-
-          const actualHashes = scripts.map(script =>
-            crypto.createHash("sha256").update(script, "utf8").digest("base64")
-          );
-          if (actualHashes.some((hash, index) => hash !== csp[index + 1])) {
-            throw new Error("CSP hashes do not match the inline scripts");
-          }
-
-          scripts.forEach((script, index) => {
-            const path = "/tmp/wild-workspace-inline-" + index + ".js";
-            fs.writeFileSync(path, script, "utf8");
-            execFileSync(process.execPath, ["--check", path], { stdio: "inherit" });
-          });
-          execFileSync(process.execPath, ["--check", "service-worker.js"], { stdio: "inherit" });
-          execFileSync(process.execPath, ["--check", "ai-mode.js"], { stdio: "inherit" });
-          execFileSync(process.execPath, ["--check", "ics-import.js"], { stdio: "inherit" });
-          console.log("Inline JavaScript syntax and CSP hashes are valid.");
-          NODE
       - name: Test event timezone conversions
         env:
           TZ: Asia/Yekaterinburg
         run: node tests/timezone.test.cjs
+
       - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Type-check Google Calendar Edge Function
-        run: deno check supabase/functions/google-calendar-sync/index.ts
+
+      - name: Type-check all Supabase Edge Functions
+        run: |
+          deno check supabase/functions/gemini-parse/index.ts
+          deno check supabase/functions/google-calendar-oauth/index.ts
+          deno check supabase/functions/google-calendar-sync/index.ts
