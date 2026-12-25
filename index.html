@@ -2059,7 +2059,7 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
     overscroll-behavior:contain
   }
 }
-.event-timezone-field{flex:none;margin:0;opacity:.78}.event-timezone-field select{display:block;width:84px;max-width:84px;box-sizing:border-box;min-height:28px;padding:4px 5px;border:1px solid var(--ol);border-radius:8px;background:var(--s2);color:var(--tx2);font:500 10.5px "Roboto Flex",sans-serif}</style>
+.event-timezone-field{flex:none;margin:0;opacity:.78}.event-timezone-field select{display:block;width:84px;max-width:84px;box-sizing:border-box;min-height:28px;padding:4px 5px;border:1px solid var(--ol);border-radius:8px;background:var(--s2);color:var(--tx2);font:500 10.5px "Roboto Flex",sans-serif}.event-view-badges{display:flex;align-items:center;gap:7px;min-height:28px}.event-zone-badge{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:3px 7px;box-sizing:border-box;border:1px solid var(--ol);border-radius:8px;background:var(--s2);color:var(--tx2);font:500 10.5px/1 "Roboto Flex",sans-serif;white-space:nowrap}</style>
 </head>
 <body>
 <div class="christmas-atmosphere-overlay" aria-hidden="true">
@@ -2760,8 +2760,8 @@ function showE(id,od){
   const when=e.allDay
    ?dlong(pd(displayStart))+(span?" — "+dlong(pd(displayEnd)):"")+", "+(en?"all day":"весь день")
    :dlong(pd(displayStart))+(displayEnd!==displayStart?" — "+dlong(pd(displayEnd)):"")+", "+displayStartTime+"–"+displayEndTime;
-  openM(`<span class="chip" style="background:${eventColor(e)};color:${eventTextColor(e)}">${ET[e.k].n}</span><h3 style="margin-top:10px">${esc(e.t)}</h3>`
-   +kv(en?"When":"Когда",when)+(!e.allDay?kv(en?"Event time zone":"Часовой пояс события",esc(eventTimeZoneLabel(eventZone,occurrenceDate))+(eventZone!==getLocalTimeZone()?" · "+(en?"shown in device time":"показано по времени устройства"):"")):"")
+  openM(`<div class="event-view-badges"><span class="chip" style="background:${eventColor(e)};color:${eventTextColor(e)}">${ET[e.k].n}</span>${!e.allDay?`<span class="event-zone-badge">${esc(eventTimeZoneLabel(eventZone,occurrenceDate))}</span>`:""}</div><h3 style="margin-top:10px">${esc(e.t)}</h3>`
+   +kv(en?"When":"Когда",when)
    +kv(en?"Repeat":"Повтор",recTxt(e))+kv(en?"Location":"Место",esc(e.p))+kv(en?"Duration":"Длительность",e.allDay?(en?"All day":"Весь день"):duration.toFixed(1).replace(".0","")+" ч")
    +kv(en?"Related tasks":"Связанные задачи",lt.map(x=>`<a href="#" data-ot="${x.id}" style="color:var(--p)">${esc(x.t)}</a>`).join("<br>"))+kv(en?"Description":"Описание",descriptionMarkup(e.desc))
    +`<div class="task-view-actions">${actions}</div>`);
