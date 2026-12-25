@@ -6,6 +6,7 @@ on:
       - "index.html"
       - "service-worker.js"
       - "ai-mode.js"
+      - "ics-import.js"
       - "supabase/functions/google-calendar-sync/index.ts"
       - "tests/timezone.test.cjs"
       - ".github/workflows/validate-app.yml"
@@ -57,6 +58,7 @@ jobs:
           });
           execFileSync(process.execPath, ["--check", "service-worker.js"], { stdio: "inherit" });
           execFileSync(process.execPath, ["--check", "ai-mode.js"], { stdio: "inherit" });
+          execFileSync(process.execPath, ["--check", "ics-import.js"], { stdio: "inherit" });
           console.log("Inline JavaScript syntax and CSP hashes are valid.");
           NODE
       - name: Test event timezone conversions
