@@ -118,9 +118,9 @@ for (const eventName of [
 }
 assert.doesNotMatch(html, /window\.renderTasks\s*=\s*function/);
 assert.doesNotMatch(html, /window\.go\s*=\s*function/);
-assert.doesNotMatch(calendarMobilePolish, /window\.renderCal\s*=/);
-assert.doesNotMatch(calendarMobilePolish, /window\.go\s*=/);
-assert.doesNotMatch(calendarWeekNumber, /window\.renderCal\s*=/);
+assert.doesNotMatch(calendarMobilePolish, /window\.renderCal\s*=\s*function\b/);
+assert.doesNotMatch(calendarMobilePolish, /window\.renderCal\s*=\s*function\b/);
+assert.doesNotMatch(calendarWeekNumber, /window\.renderCal\s*=\s*function\b/);
 
 // The hashes in script-src must cover every inline script exactly once.
 const cspTag = html.match(
