@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4wKv2fyOGGLJSUG9Hf4itUO8uP+VGqAtV1KWYlEPS+A=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nizFGQk0hSBqTBmwHyVU9H2l5tYnZbKQ0F3zInFEL3k=' 'sha256-SOSjFwtYowcK+ovb2H2fC7V0nFwjmLvEoMuGzSSmy90=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -2185,6 +2185,45 @@ const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Strin
 const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const days=s=>Math.round((pd(s)-today)/864e5);
 const hm=s=>{const[a,b]=s.split(":").map(Number);return a+b/60};
+
+const TIME_ZONE_FORMATTERS=new Map(),TIME_ZONE_OFFSETS=new Map();
+function getLocalTimeZone(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"}catch(e){return "UTC"}}
+function isValidEventTimeZone(value){if(typeof value!=="string"||!value.trim()||value.length>80)return false;try{new Intl.DateTimeFormat("en",{timeZone:value}).format(new Date());return true}catch(e){return false}}
+function normalizeEventTimeZone(value,fallback=getLocalTimeZone()){return isValidEventTimeZone(value)?value:isValidEventTimeZone(fallback)?fallback:"UTC"}
+function timeZoneFormatter(zone){if(!TIME_ZONE_FORMATTERS.has(zone))TIME_ZONE_FORMATTERS.set(zone,new Intl.DateTimeFormat("en-GB",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}));return TIME_ZONE_FORMATTERS.get(zone)}
+function zonedDateTimeParts(timestamp,zone=getLocalTimeZone()){
+ const parts=Object.fromEntries(timeZoneFormatter(normalizeEventTimeZone(zone)).formatToParts(new Date(timestamp)).map(part=>[part.type,part.value]));
+ const year=Number(parts.year),month=Number(parts.month),day=Number(parts.day),hour=Number(parts.hour)%24,minute=Number(parts.minute),second=Number(parts.second);
+ return {year,month,day,hour,minute,second,date:year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0"),time:String(hour).padStart(2,"0")+":"+String(minute).padStart(2,"0"),minuteOfDay:hour*60+minute};
+}
+function timeZoneOffsetCandidates(date,zone){
+ const key=zone+"|"+date;if(TIME_ZONE_OFFSETS.has(key))return TIME_ZONE_OFFSETS.get(key);
+ const [year,month,day]=date.split("-").map(Number),target=Date.UTC(year,month-1,day),offsets=new Set();
+ for(const hours of [-36,-12,0,12,36]){
+  const sample=target+hours*3600000,part=zonedDateTimeParts(sample,zone),wall=Date.UTC(part.year,part.month-1,part.day,part.hour,part.minute,part.second);
+  offsets.add(Math.round((wall-sample)/60000)*60000);
+ }
+ const result=[...offsets];if(TIME_ZONE_OFFSETS.size>2000)TIME_ZONE_OFFSETS.clear();TIME_ZONE_OFFSETS.set(key,result);return result;
+}
+function zonedDateTimeToTimestamp(date,time,zone){
+ if(!validISODate(date)||!validTime(time))throw new Error("Некорректная дата или время мероприятия.");
+ const safeZone=normalizeEventTimeZone(zone),[year,month,day]=date.split("-").map(Number),[hour,minute]=time.split(":").map(Number),target=Date.UTC(year,month-1,day,hour,minute,0);
+ const scored=timeZoneOffsetCandidates(date,safeZone).map(offset=>{
+  const timestamp=target-offset,part=zonedDateTimeParts(timestamp,safeZone),actual=Date.UTC(part.year,part.month-1,part.day,part.hour,part.minute,part.second);
+  return {timestamp,delta:actual-target};
+ });
+ const exact=scored.filter(item=>item.delta===0).sort((a,b)=>a.timestamp-b.timestamp);if(exact.length)return exact[0].timestamp;
+ const forward=scored.filter(item=>item.delta>0).sort((a,b)=>a.delta-b.delta||a.timestamp-b.timestamp);if(forward.length)return forward[0].timestamp;
+ return scored.sort((a,b)=>Math.abs(a.delta)-Math.abs(b.delta)||a.timestamp-b.timestamp)[0]?.timestamp??target;
+}
+function clockFromMinutes(value){const minute=Math.max(0,Math.min(1439,Math.floor(value)));return String(Math.floor(minute/60)).padStart(2,"0")+":"+String(minute%60).padStart(2,"0")}
+function eventTimingInLocalZone(event,occurrenceDate){
+ const span=eventSpanDays(event),endDate=ds(addD(pd(occurrenceDate),span)),zone=normalizeEventTimeZone(event.timeZone);
+ const startMs=zonedDateTimeToTimestamp(occurrenceDate,event.a,zone),endMs=zonedDateTimeToTimestamp(endDate,event.z,zone),safeEndMs=endMs>startMs?endMs:startMs+60000;
+ return {startMs,endMs:safeEndMs,start:zonedDateTimeParts(startMs,getLocalTimeZone()),end:zonedDateTimeParts(safeEndMs,getLocalTimeZone()),timeZone:zone};
+}
+let LAST_DETECTED_TIME_ZONE=getLocalTimeZone();
+
 function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)}
 function isoWeekKey(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const year=t.getUTCFullYear(),jan=new Date(Date.UTC(year,0,1)),week=Math.ceil(((t-jan)/864e5+1)/7);return `${year}-W${String(week).padStart(2,"0")}`}
 function validHabitDateKey(value){if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=pd(value);return !Number.isNaN(d.getTime())&&ds(d)===value}
@@ -2381,7 +2420,7 @@ function sanitizeTask(source){
  x.updatedAt=safeStamp(x.updatedAt||x.completedAt);
  return x;
 }
-function sanitizeEvent(source){if(!source||typeof source!=="object"||!safeRecordId(source.id))return null;let x={...source,id:safeRecordId(source.id)};normalizeEventType(x);x.t=String(x.t??"").trim().slice(0,240)||"Без названия";x.date=validISODate(x.date)?x.date:ds(today);x.endDate=validISODate(x.endDate)&&x.endDate>=x.date&&(pd(x.endDate)-pd(x.date))/864e5<=366?x.endDate:x.date;x.k=["work","holiday"].includes(x.k)?x.k:"work";x.c=cssColor(x.c,ET[x.k]?.c||ET.work.c);x.allDay=!!x.allDay||x.k==="holiday";x.a=validTime(x.a)?x.a:"10:00";x.z=validTime(x.z)?x.z:"11:00";if(x.allDay){x.a="00:00";x.z="23:59"}else if(x.endDate===x.date&&hm(x.z)<=hm(x.a)){const start=Math.min(1438,Math.round(hm(x.a)*60)),end=Math.min(1439,start+60);if(start>=1439){x.a="22:59";x.z="23:59"}else{x.a=String(Math.floor(start/60)).padStart(2,"0")+":"+String(start%60).padStart(2,"0");x.z=String(Math.floor(end/60)).padStart(2,"0")+":"+String(end%60).padStart(2,"0")}}x.rec=["none","day","week","biweek","month","year"].includes(x.rec)?x.rec:"none";x.wd=Array.isArray(x.wd)?[...new Set(x.wd.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=7))]:[];x.until=validISODate(x.until)&&x.until>=x.date?x.until:"";x.ex=Array.isArray(x.ex)?x.ex.filter(validISODate):[];x.p=String(x.p??"").slice(0,240);x.desc=String(x.desc??"").slice(0,20000);x.links=Array.isArray(x.links)?x.links.map(v=>{const raw=typeof v==="string"?v:v?.url,url=safeWebUrl(raw);return url?(typeof v==="string"?url:{...v,url}):null}).filter(Boolean).slice(0,100):[];x.updatedAt=safeStamp(x.updatedAt);return normalizeEventType(x)}
+function sanitizeEvent(source){if(!source||typeof source!=="object"||!safeRecordId(source.id))return null;let x={...source,id:safeRecordId(source.id)};normalizeEventType(x);x.t=String(x.t??"").trim().slice(0,240)||"Без названия";const legacyTimeZone=!isValidEventTimeZone(x.timeZone);x.timeZone=normalizeEventTimeZone(x.timeZone);if(legacyTimeZone)x.updatedAt=new Date().toISOString();x.date=validISODate(x.date)?x.date:ds(today);x.endDate=validISODate(x.endDate)&&x.endDate>=x.date&&(pd(x.endDate)-pd(x.date))/864e5<=366?x.endDate:x.date;x.k=["work","holiday"].includes(x.k)?x.k:"work";x.c=cssColor(x.c,ET[x.k]?.c||ET.work.c);x.allDay=!!x.allDay||x.k==="holiday";x.a=validTime(x.a)?x.a:"10:00";x.z=validTime(x.z)?x.z:"11:00";if(x.allDay){x.a="00:00";x.z="23:59"}else if(x.endDate===x.date&&hm(x.z)<=hm(x.a)){const start=Math.min(1438,Math.round(hm(x.a)*60)),end=Math.min(1439,start+60);if(start>=1439){x.a="22:59";x.z="23:59"}else{x.a=String(Math.floor(start/60)).padStart(2,"0")+":"+String(start%60).padStart(2,"0");x.z=String(Math.floor(end/60)).padStart(2,"0")+":"+String(end%60).padStart(2,"0")}}x.rec=["none","day","week","biweek","month","year"].includes(x.rec)?x.rec:"none";x.wd=Array.isArray(x.wd)?[...new Set(x.wd.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=7))]:[];x.until=validISODate(x.until)&&x.until>=x.date?x.until:"";x.ex=Array.isArray(x.ex)?x.ex.filter(validISODate):[];x.p=String(x.p??"").slice(0,240);x.desc=String(x.desc??"").slice(0,20000);x.links=Array.isArray(x.links)?x.links.map(v=>{const raw=typeof v==="string"?v:v?.url,url=safeWebUrl(raw);return url?(typeof v==="string"?url:{...v,url}):null}).filter(Boolean).slice(0,100):[];x.updatedAt=safeStamp(x.updatedAt);return normalizeEventType(x)}
 function sanitizeHabit(source){if(!source||typeof source!=="object"||!safeRecordId(source.id))return null;const h=normalizeHabitRecord({...source,id:safeRecordId(source.id)});h.t=String(h.t??"").trim().slice(0,120)||"Без названия";h.goal=Math.round(clampNumber(h.goal,1,7,1));h.updatedAt=safeStamp(h.updatedAt);return h}
 function sanitizeBlock(id,source){const raw=source&&typeof source==="object"?source:{},base=normalizedBlockForSync(String(id),raw),fallback=DEFAULT_BLOCKS[id]?.c||BLOCK_PALETTE[0];base.n=String(base.n??"").trim().slice(0,36)||DEFAULT_BLOCKS[id]?.n||"Блок";base.c=typeof base.c==="string"&&/^#[0-9a-f]{6}$/i.test(base.c)?base.c:fallback;const order=Number(base.sortOrder);base.sortOrder=base.sortOrder!=null&&Number.isFinite(order)?Math.max(0,Math.min(1000000,Math.trunc(order))):null;base.orderUpdatedAt=base.sortOrder==null?"":(base.orderUpdatedAt?safeStamp(base.orderUpdatedAt):"");base.updatedAt=base.systemDefault?DEFAULT_BLOCK_STAMP:safeStamp(base.updatedAt);return base}
 function sanitizeLibraryShelf(source){
@@ -2574,7 +2613,23 @@ const eventSpanDays=e=>{const end=validISODate(e?.endDate)&&e.endDate>=e.date?e.
 function occ(e,d){const k=ds(d);if(k<e.date||(e.until&&k>e.until)||(e.ex||[]).includes(k))return false;const s=pd(e.date),n=Math.round((d-s)/864e5),wd=d.getDay()||7;
 switch(e.rec){case"none":return k===e.date;case"day":return true;case"week":return(e.wd||[]).includes(wd);
 case"biweek":return(e.wd||[]).includes(wd)&&Math.floor((n+((s.getDay()+6)%7))/7)%2===0;case"month":return d.getDate()===s.getDate();case"year":return d.getDate()===s.getDate()&&d.getMonth()===s.getMonth()}return false}
-const evOn=d=>E.flatMap(e=>{const span=eventSpanDays(e),out=[];for(let offset=0;offset<=span;offset++){const start=addD(d,-offset);if(!occ(e,start))continue;const end=addD(start,span),first=offset===0,last=offset===span,row={...e,_occDate:ds(start),date:ds(start),endDate:ds(end)};if(e.allDay){row.a="00:00";row.z="23:59";row._segmentDuration=0}else{row.a=first?e.a:"00:00";row.z=last?e.z:"23:59";row._segmentDuration=first&&last?Math.max(0,hm(e.z)-hm(e.a)):first?24-hm(e.a):last?hm(e.z):24}out.push(row)}return out}).sort((a,b)=>hm(a.a)-hm(b.a)),evHrs=d=>evOn(d).filter(e=>e.k!=="holiday").reduce((sum,e)=>sum+dur(e),0);
+const evOn=d=>E.flatMap(e=>{
+ const span=eventSpanDays(e),out=[],viewDay=ds(d);
+ if(e.allDay){
+  for(let offset=0;offset<=span;offset++){const start=addD(d,-offset);if(!occ(e,start))continue;const end=addD(start,span);out.push({...e,_occDate:ds(start),date:ds(start),endDate:ds(end),a:"00:00",z:"23:59",_segmentDuration:0})}
+  return out;
+ }
+ for(let offset=-span-2;offset<=2;offset++){
+  const sourceStart=addD(d,offset),occurrenceDate=ds(sourceStart);if(!occ(e,sourceStart))continue;
+  const timing=eventTimingInLocalZone(e,occurrenceDate),startDate=timing.start.date,endDate=timing.end.date,endMinute=timing.end.minuteOfDay;
+  const lastOccupiedDate=endMinute===0&&endDate>startDate?ds(addD(pd(endDate),-1)):endDate;
+  if(viewDay<startDate||viewDay>lastOccupiedDate)continue;
+  const segmentStart=viewDay===startDate?timing.start.minuteOfDay:0,segmentEnd=viewDay===endDate?endMinute:1440;
+  if(segmentEnd<=segmentStart)continue;
+  out.push({...e,_occDate:occurrenceDate,_viewStartDate:startDate,_viewEndDate:endDate,date:viewDay,endDate:viewDay,a:clockFromMinutes(segmentStart),z:clockFromMinutes(segmentEnd),_segmentDuration:(segmentEnd-segmentStart)/60});
+ }
+ return out;
+}).sort((a,b)=>hm(a.a)-hm(b.a)),evHrs=d=>evOn(d).filter(e=>e.k!=="holiday").reduce((sum,e)=>sum+dur(e),0);
 function loadOf(w){const offset=w-WK,ws=addD(mon,offset*7);let b=0;for(let i=0;i<7;i++)b+=evHrs(addD(ws,i));let t=0;T.forEach(x=>{const p=taskPlanDate(x),d=taskDeadlineDate(x),from=p||d,to=d||p;if(!from||!to)return;const start=pd(from),end=pd(to),first=Math.floor((Date.UTC(start.getFullYear(),start.getMonth(),start.getDate())-Date.UTC(mon.getFullYear(),mon.getMonth(),mon.getDate()))/604800000),last=Math.floor((Date.UTC(end.getFullYear(),end.getMonth(),end.getDate())-Date.UTC(mon.getFullYear(),mon.getMonth(),mon.getDate()))/604800000);if(offset>=first&&offset<=last)t+=Math.max(0,Number(x.h)||0)/Math.max(1,last-first+1)});return{b,v:b+t}} function dayLoad(d){let v=evHrs(d);T.forEach(x=>{const p=taskPlanDate(x),deadline=taskDeadlineDate(x),from=p||deadline,to=deadline||p;if(!from||!to)return;const a=pd(from),z=pd(to);if(d>=a&&d<=z)v+=Math.max(0,Number(x.h)||0)/(Math.round((+z-+a)/864e5)+1)});return v} function chip(d){const n=days(d),en=SET.locale==="en";const l=en?(n<0?(-n)+" days overdue":n===0?"today":n===1?"tomorrow":"in "+n+" days"):(n<0?"просрочено "+(-n)+" дн.":n===0?"сегодня":n===1?"завтра":"через "+n+" дн.");return `<span class="chip ${n<=1?"hot":n<=4?"soon":""}">${l}</span>`}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove("on"),2200)}
 const ACTIVITY_KEY="wild-workspace-activity-v1",LAST_SUCCESSFUL_SYNC_KEY="wild-workspace-last-successful-sync-v1";
@@ -2682,18 +2737,25 @@ function showT(id){const x=T.find(y=>String(y.id)===String(id));if(!x)return;
  +kv("Описание",descriptionMarkup(x.desc))+subtaskMarkup(x,999)+kv("Вложения",attachmentRows(x.attachments||[],false))
  +`<div class="task-view-actions">${actions}</div>`)}
 function showE(id,od){
- const e=E.find(y=>sameId(y.id,id));if(!e)return;
- const d=pd(od||e.date),lt=T.filter(x=>sameId(x.ev,id)),en=SET.locale==="en";
- const span=eventSpanDays(e),eventEnd=addD(d,span);
- const action=(icon,attribute,label,variant="")=>`<button type="button" class="btn n ${variant} task-view-action" ${attribute} title="${label}" aria-label="${label}"><span class="i" aria-hidden="true">${icon}</span></button>`;
- const actions=action("delete",`data-dele="${esc(e.id)}|${esc(od||e.date)}"`,en?"Delete event":"Удалить мероприятие","d")
-  +action("edit",`data-edte="${esc(e.id)}|${esc(od||e.date)}"`,en?"Edit event":"Редактировать мероприятие","o")
-  +action("close",'data-close',en?"Close":"Закрыть");
- openM(`<span class="chip" style="background:${eventColor(e)};color:${eventTextColor(e)}">${ET[e.k].n}</span><h3 style="margin-top:10px">${esc(e.t)}</h3>`
- +kv("Когда",dlong(d)+(span?" — "+dlong(eventEnd):"")+", "+(e.allDay?"весь день":e.a+"–"+e.z))+kv("Повтор",recTxt(e))+kv("Место",esc(e.p))+kv("Длительность",e.allDay?"Весь день":eventTotalDuration(e).toFixed(1).replace(".0","")+" ч")
- +kv("Связанные задачи",lt.map(x=>`<a href="#" data-ot="${x.id}" style="color:var(--p)">${esc(x.t)}</a>`).join("<br>"))+kv("Описание",descriptionMarkup(e.desc))
- +`<div class="task-view-actions">${actions}</div>`);
-}
+  const e=E.find(y=>sameId(y.id,id));if(!e)return;
+  const occurrenceDate=validISODate(od)?od:e.date,lt=T.filter(x=>sameId(x.ev,id)),en=SET.locale==="en";
+  const span=eventSpanDays(e),eventZone=normalizeEventTimeZone(e.timeZone),timing=e.allDay?null:eventTimingInLocalZone(e,occurrenceDate);
+  const displayStart=timing?timing.start.date:occurrenceDate,displayEnd=timing?timing.end.date:ds(addD(pd(occurrenceDate),span));
+  const displayStartTime=timing?timing.start.time:e.a,displayEndTime=timing?timing.end.time:e.z;
+  const duration=timing?Math.max(0,(timing.endMs-timing.startMs)/3600000):eventTotalDuration(e);
+  const action=(icon,attribute,label,variant="")=>'<button type="button" class="btn n '+variant+' task-view-action" '+attribute+' title="'+label+'" aria-label="'+label+'"><span class="i" aria-hidden="true">'+icon+'</span></button>';
+  const actions=action("delete",`data-dele="${esc(e.id)}|${esc(occurrenceDate)}"`,en?"Delete event":"Удалить мероприятие","d")
+   +action("edit",`data-edte="${esc(e.id)}|${esc(occurrenceDate)}"`,en?"Edit event":"Редактировать мероприятие","o")
+   +action("close",'data-close',en?"Close":"Закрыть");
+  const when=e.allDay
+   ?dlong(pd(displayStart))+(span?" — "+dlong(pd(displayEnd)):"")+", "+(en?"all day":"весь день")
+   :dlong(pd(displayStart))+(displayEnd!==displayStart?" — "+dlong(pd(displayEnd)):"")+", "+displayStartTime+"–"+displayEndTime;
+  openM(`<span class="chip" style="background:${eventColor(e)};color:${eventTextColor(e)}">${ET[e.k].n}</span><h3 style="margin-top:10px">${esc(e.t)}</h3>`
+   +kv(en?"When":"Когда",when)+(!e.allDay?kv(en?"Event time zone":"Часовой пояс события",esc(eventZone)+(eventZone!==getLocalTimeZone()?" · "+(en?"shown in device time":"показано по времени устройства"):"")):"")
+   +kv(en?"Repeat":"Повтор",recTxt(e))+kv(en?"Location":"Место",esc(e.p))+kv(en?"Duration":"Длительность",e.allDay?(en?"All day":"Весь день"):duration.toFixed(1).replace(".0","")+" ч")
+   +kv(en?"Related tasks":"Связанные задачи",lt.map(x=>`<a href="#" data-ot="${x.id}" style="color:var(--p)">${esc(x.t)}</a>`).join("<br>"))+kv(en?"Description":"Описание",descriptionMarkup(e.desc))
+   +`<div class="task-view-actions">${actions}</div>`);
+ }
 function showDay(k){const d=pd(k),ev=evOn(d),ts=T.filter(x=>(x.planDate||x.d)===k||x.d===k);
 openM(`<h3 style="text-transform:capitalize">${dlong(d)}</h3><div class="sub">${ev.length} мероприятий, ${ts.length} дедлайнов</div>${holOn(d).map(h=>`<div class="row" data-oh="${h.id}"><span>🎉</span><span class="nm">${esc(h.t)}<small>Праздник</small></span></div>`).join("")}<div class="sub2">Мероприятия</div>`+(ev.map(e=>evRow(e,d,"")).join("")||`<div class="sub2">Нет</div>`)
 +`<div class="sub2">Задачи на этот день и дедлайны</div>`+(ts.map(x=>`<div class="row ${x.s==="done"?"done":""}" data-ot="${x.id}"><span class="dot" style="background:${BL[x.b].c}"></span><span class="nm">${esc(x.t)}<small>${(x.planDate||x.d)===k?"Запланировано": "Дедлайн"} · ${SC(x.s)[1]} · ${x.h} ч</small></span><span class="chip pr${priority(x)}">${PN[x.p]}</span></div>`).join("")||`<div class="sub2">Нет</div>`)
@@ -2748,18 +2810,37 @@ ${compactTaskCreate?`<div class="mobile-task-toolbar" id="mobileTaskToolbar" rol
 <div class="act"><button type="button" class="btn n o" data-close>Отмена</button><button type="button" class="btn n" data-savet="${x?x.id:""}"><span class="i">${x?"check":"add"}</span>${x?"Сохранить изменения":"Сохранить задачу"}</button></div>${compactTaskCreate?"</div>":""}`);
 if(compactTaskCreate){const md=$("md"),toolbar=$("mobileTaskToolbar"),planDateInput=$("f_planDate"),deadlineDateInput=$("f_d"),saveButton=md?.querySelector("[data-savet]"),titleInput=$("f_t"),optionPopup=md?.querySelector("#taskOptionPopup");const dateTools=[["plan",planDateInput],["deadline",deadlineDateInput]];dateTools.forEach(([kind,input])=>{const tool=toolbar?.querySelector('[data-task-date-tool="'+kind+'"]');if(tool&&input){input.classList.add("mobile-native-date-input");tool.append(input)}});if(optionPopup)$("ov").append(optionPopup);if(toolbar&&saveButton){toolbar.append(saveButton);saveButton.className="mobile-task-save";saveButton.innerHTML='<span class="i" aria-hidden="true">save</span>';saveButton.setAttribute("aria-label",SET.locale==="en"?"Save task":"Сохранить задачу");saveButton.title=SET.locale==="en"?"Save task":"Сохранить задачу"}if(titleInput){titleInput.placeholder=SET.locale==="en"?"New task":"Новая задача";try{titleInput.focus({preventScroll:true});if(titleInput.setSelectionRange)titleInput.setSelectionRange(titleInput.value.length,titleInput.value.length)}catch(e){}}syncMobileTaskSave()}
 setTimeout(()=>{const input=$("f_t");if(input&&window.matchMedia("(min-width:721px)").matches)input.focus({preventScroll:true})},410)}
-function formE(x,pre,editContext){const singleOccurrence=editContext?.scope==="single";const o=Object.assign({k:"work",date:ds(today),endDate:"",a:"10:00",z:"11:00",rec:"none",wd:[],p:"",until:"",desc:"",links:[],allDay:false,c:""},pre||{},x||{});normalizeEventType(o);const startDate=validISODate(o.date)?o.date:ds(today),endDate=validISODate(o.endDate)&&o.endDate>=startDate?o.endDate:startDate,selectedEventColor=cssColor(o.c,ET[o.k].c),w0=pd(startDate).getDay()||7,wd=o.wd.length?o.wd:[w0];
+
+const COMMON_EVENT_TIME_ZONES=["UTC","Europe/Helsinki","Europe/Moscow","Europe/London","Europe/Paris","Europe/Berlin","Europe/Istanbul","Europe/Kyiv","Europe/Warsaw","Asia/Yekaterinburg","Asia/Almaty","Asia/Tbilisi","Asia/Dubai","Asia/Kolkata","Asia/Bangkok","Asia/Singapore","Asia/Shanghai","Asia/Tokyo","Asia/Seoul","Asia/Novosibirsk","Asia/Vladivostok","Australia/Perth","Australia/Sydney","Pacific/Auckland","America/St_Johns","America/Halifax","America/New_York","America/Chicago","America/Denver","America/Los_Angeles","America/Vancouver","America/Sao_Paulo","Africa/Cairo","Africa/Johannesburg"];
+function eventTimeZoneOptionsMarkup(selected){return [...new Set([...COMMON_EVENT_TIME_ZONES,selected])].map(zone=>'<option value="'+esc(zone)+'"></option>').join("")}
+function updateEventTimeZonePreview(){
+ const preview=$("eventTimeZonePreview"),zoneInput=$("f_timeZone");if(!preview||!zoneInput)return;
+ const zone=zoneInput.value.trim(),startDate=$("f_date")?.value||"",startTime=$("f_a")?.value||"",endDate=$("f_endDate")?.value||startDate,endTime=$("f_z")?.value||"";
+ if(!isValidEventTimeZone(zone)){preview.textContent=SET.locale==="en"?"Enter a valid IANA time zone, for example Europe/Helsinki.":"Укажи корректный часовой пояс IANA, например Europe/Helsinki.";preview.classList.add("is-error");return}
+ preview.classList.remove("is-error");
+ if(!validISODate(startDate)||!validTime(startTime)||!validISODate(endDate)||!validTime(endTime)){preview.textContent=(SET.locale==="en"?"Event time zone: ":"Часовой пояс события: ")+zone;return}
+ try{
+  const localZone=getLocalTimeZone(),start=zonedDateTimeToTimestamp(startDate,startTime,zone),end=zonedDateTimeToTimestamp(endDate,endTime,zone);
+  const formatter=new Intl.DateTimeFormat(SET.locale==="en"?"en-GB":"ru-RU",{timeZone:localZone,dateStyle:"medium",timeStyle:"short"});
+  preview.textContent=(SET.locale==="en"?"Device time ("+localZone+"): ":"По времени устройства ("+localZone+"): ")+formatter.format(new Date(start))+" – "+formatter.format(new Date(end));
+ }catch(error){preview.textContent=SET.locale==="en"?"Could not calculate the local time preview.":"Не удалось рассчитать местное время.";preview.classList.add("is-error")}
+}
+document.addEventListener("input",event=>{if(["f_timeZone","f_date","f_a","f_endDate","f_z"].includes(event.target?.id))updateEventTimeZonePreview()});
+document.addEventListener("change",event=>{if(["f_timeZone","f_date","f_a","f_endDate","f_z"].includes(event.target?.id))updateEventTimeZonePreview()});
+
+function formE(x,pre,editContext){const singleOccurrence=editContext?.scope==="single";const o=Object.assign({k:"work",date:ds(today),endDate:"",a:"10:00",z:"11:00",timeZone:getLocalTimeZone(),rec:"none",wd:[],p:"",until:"",desc:"",links:[],allDay:false,c:""},pre||{},x||{});normalizeEventType(o);const startDate=validISODate(o.date)?o.date:ds(today),endDate=validISODate(o.endDate)&&o.endDate>=startDate?o.endDate:startDate,selectedEventColor=cssColor(o.c,ET[o.k].c),w0=pd(startDate).getDay()||7,wd=o.wd.length?o.wd:[w0];
 openM(`<input id="f_k" type="hidden" value="${o.k}">
 <div class="event-title-field"><input id="f_t" class="event-title-input" value="${esc(o.t||"")}" aria-label="Название мероприятия" autocomplete="off" maxlength="240" placeholder="Например, встреча с командой"></div>
 <div class="event-all-day-row"><span class="i f">schedule</span><span class="event-time-caption">Время</span><label class="event-switch"><input type="checkbox" id="f_allDay" ${o.allDay?"checked":""} ${o.k==="holiday"?"disabled":""}><span class="event-switch-track" aria-hidden="true"></span><span>Весь день</span></label></div>
 <div class="event-datetime-list ${o.allDay?"is-all-day":""}" id="eventTimeFields"><div class="event-datetime-row"><span class="i">play_arrow</span><span class="event-datetime-label">Начало</span><label class="event-date-control"><input type="date" id="f_date" value="${startDate}" aria-label="Дата начала"></label><label class="event-time-control"><input type="time" id="f_a" value="${o.a}" aria-label="Время начала"></label></div><div class="event-datetime-row"><span class="i">stop</span><span class="event-datetime-label">Конец</span><label class="event-date-control"><input type="date" id="f_endDate" value="${endDate}" aria-label="Дата окончания"></label><label class="event-time-control"><input type="time" id="f_z" value="${o.z}" aria-label="Время окончания"></label></div></div>
+<div class="event-timezone-field" id="eventTimeZoneField"><label class="fl">${SET.locale==="en"?"Event time zone":"Часовой пояс события"}<input id="f_timeZone" list="eventTimeZoneOptions" value="${esc(o.timeZone||getLocalTimeZone())}" autocomplete="off" spellcheck="false" placeholder="Europe/Helsinki"></label><datalist id="eventTimeZoneOptions">${eventTimeZoneOptionsMarkup(o.timeZone||getLocalTimeZone())}</datalist><p class="settings-copy" id="eventTimeZonePreview" aria-live="polite"></p></div>
 <div class="event-repeat-grid ${singleOccurrence?"single-occurrence ":""}${o.rec!=="none"?"has-until":""}" id="eventRepeatGrid"><label class="fl ${singleOccurrence?"hide":""}">Повтор<select id="f_rec" ${singleOccurrence?"disabled":""}>${opt([["none","Не повторяется"],["day","Каждый день"],["week","Каждую неделю"],["biweek","Раз в 2 недели"],["month","Каждый месяц"],["year","Каждый год"]],o.rec)}</select></label><button type="button" class="event-type-pill event-holiday-toggle ${o.k==="holiday"?"on":""}" data-event-holiday style="--event-color:${ET.holiday.c}" aria-pressed="${o.k==="holiday"}"><span class="i" aria-hidden="true">celebration</span>Праздник</button><label class="fl ${singleOccurrence||o.rec==="none"?"hide":""}" id="eventRepeatUntil">Повторять до<input type="date" id="f_until" value="${o.until}"></label></div>
 <div class="wds ${o.rec==="week"||o.rec==="biweek"?"":"hide"}" id="wdbox">${DN.map((n,i)=>`<label><input type="checkbox" class="wdc" value="${i+1}" ${wd.includes(i+1)?"checked":""}>${n}</label>`).join("")}</div>
 ${singleOccurrence?`<div class="sub2">Изменится только выбранное вхождение. Остальные повторения сохранятся.</div>`:x&&o.rec!=="none"?`<div class="sub2">Изменения применятся ко всей серии.</div>`:""}
 <label class="fl event-location-field">Место<input id="f_p" value="${esc(o.p)}" placeholder="Добавить место"></label>
 <div class="event-color-description-row"><div class="event-color-field"><div class="event-color-title">Цвет мероприятия</div><div class="event-color-options" role="radiogroup" aria-label="Цвет мероприятия">${EVENT_PALETTE.map(color=>`<button type="button" class="event-color-option ${selectedEventColor===color?"on":""}" data-event-color="${color}" style="--event-color:${color}" role="radio" aria-checked="${selectedEventColor===color}" aria-label="Цвет ${color}" title="${color}"><span class="i" aria-hidden="true">check</span></button>`).join("")}</div></div><input type="hidden" id="f_eventColor" value="${selectedEventColor}">
 <label class="fl event-description-field">Описание<textarea id="f_desc" placeholder="Заметки по желанию">${esc(o.desc)}</textarea></label></div>
-<div class="act"><button class="btn n o" data-close>Отмена</button><button class="btn n" data-savee="${x?x.id:""}" data-event-edit-scope="${editContext?.scope||""}" data-event-occurrence="${editContext?.occurrence||""}">Сохранить</button></div>`)}
+<div class="act"><button class="btn n o" data-close>Отмена</button><button class="btn n" data-savee="${x?x.id:""}" data-event-edit-scope="${editContext?.scope||""}" data-event-occurrence="${editContext?.occurrence||""}">Сохранить</button></div>`);updateEventTimeZonePreview()}
 // Чек-листы: одинаково работают в карточке, списке и окне задачи.
 function normalizeSubtasks(items){if(!Array.isArray(items))return [];const used=new Set();return items.filter(st=>st&&typeof st==="object").map((st,i)=>{const title=String(st.t??st.text??"").trim();const base=String(st.id??"").trim()||("st-"+Date.now().toString(36)+"-"+i+"-"+Math.random().toString(36).slice(2,7));let id=base,n=1;while(used.has(id))id=base+"-"+n++;used.add(id);st.id=id;st.t=title;st.done=!!st.done;return {id,t:title,done:st.done}}).filter(st=>st.t)}
 function subtaskMarkup(x,limit=3){const subs=normalizeSubtasks(x.subtasks);if(!subs.length)return "";const done=subs.filter(st=>st.done).length;return `<div class="sub-list" aria-label="Чек-лист задачи"><div class="sub-progress"><span>Шаги · ${done} из ${subs.length}</span><span class="sub-mini-bar"><i style="width:${done/subs.length*100}%"></i></span></div>${subs.slice(0,limit).map(st=>`<button type="button" class="sub-check ${st.done?"checked":""}" data-subtoggle="${x.id}|${esc(st.id)}" aria-pressed="${!!st.done}" aria-label="${st.done?"Отметить незавершённым":"Отметить выполненным"}: ${esc(st.t)}"><span class="i" aria-hidden="true">${st.done?"check_box":"check_box_outline_blank"}</span><span>${esc(st.t)}</span></button>`).join("")}${subs.length>limit?`<button type="button" class="sub-more" data-ot="${x.id}" aria-label="Открыть задачу и все шаги">Ещё ${subs.length-limit} шагов</button>`:""}</div>`}
@@ -3056,7 +3137,7 @@ const nw=new Date(),nh=nw.getHours()+nw.getMinutes()/60,tt=d=>d.getTime()===toda
 let h=calTop(season(addD(CW,3)),fmt(CW,{day:"numeric",month:"short"})+" – "+fmt(addD(CW,6),{day:"numeric",month:"short",year:"numeric"}))+`<div class="wcard" id="wcard"><div class="sth"><div class="wk-h"><div></div>${dd.map((d,i)=>`<div class="wh ${tt(d)?"t":""}" data-day="${ds(d)}">${DN[i]}<b>${d.getDate()}</b></div>`).join("")}</div>`;
 const spans=allDaySpanSegments(ds(CW),ds(addD(CW,6))),spanLanes=spans.reduce((max,x)=>Math.max(max,x.lane+1),0);
 h+=`<div class="ad" style="--span-lanes:${spanLanes}"><div class="al">весь день</div>${dd.map(d=>`<div>${allDayColumn(d)}</div>`).join("")}${spanLanes?`<div class="ad-span-layer" style="--span-lanes:${spanLanes}">${allDaySpanMarkup(spans,"week")}</div>`:""}</div>`;h+=`</div><div class="wg"><div class="tcol">${Array.from({length:z-a},(_,i)=>`<div class="hr">${pad2(a+i)}:00</div>`).join("")}</div>${dd.map((d,i)=>{const timed=ev[i].filter(e=>!e.allDay).map((e,order)=>({e,order,start:hm(e.a),end:hm(e.z)})).sort((x,y)=>x.start-y.start||y.end-x.end),groups=[];let group=[],groupEnd=-Infinity;for(const item of timed){if(group.length&&item.start>=groupEnd){groups.push(group);group=[];groupEnd=-Infinity}group.push(item);groupEnd=Math.max(groupEnd,item.end)}if(group.length)groups.push(group);const pl=[];for(const cluster of groups){const lanes=[];const placed=cluster.map(item=>{let q=lanes.findIndex(end=>end<=item.start);if(q<0){q=lanes.length;lanes.push(item.end)}else lanes[q]=item.end;return{...item,q}}),L=Math.max(1,lanes.length);placed.forEach(item=>pl.push({...item,L}))}pl.sort((x,y)=>x.order-y.order);
-return `<div class="wc" data-col="${ds(d)}" style="height:${(z-a)*HH}px">${pl.map(({e,q,L,start})=>`<div class="we" data-oe="${e.id}" data-od="${e._occDate||ds(d)}" data-event-day-offset="${Math.max(0,Math.round((pd(ds(d))-pd(e._occDate||e.date))/864e5))}" style="--c:${eventColor(e)};color:${eventTextColor(e)};top:${(start-a)*HH}px;height:${Math.max(22,dur(e)*HH-2)}px;left:calc(${q*100/L}% + 1px);width:calc(${100/L}% - 3px)">${e.k==="holiday"?"🎉 ":""}${esc(e.t)}<small>${e.allDay?"Весь день":e.a+"–"+e.z}</small></div>`).join("")}${tt(d)&&nh>=a&&nh<z?`<i class="nl" style="top:${(nh-a)*HH}px"></i>`:""}</div>`}).join("")}</div></div>`;
+return `<div class="wc" data-col="${ds(d)}" style="height:${(z-a)*HH}px">${pl.map(({e,q,L,start})=>`<div class="we" data-oe="${e.id}" data-od="${e._occDate||ds(d)}" data-event-day-offset="${Math.max(0,Math.round((pd(ds(d))-pd(e._viewStartDate||e._occDate||e.date))/864e5))}" style="--c:${eventColor(e)};color:${eventTextColor(e)};top:${(start-a)*HH}px;height:${Math.max(22,dur(e)*HH-2)}px;left:calc(${q*100/L}% + 1px);width:calc(${100/L}% - 3px)">${e.k==="holiday"?"🎉 ":""}${esc(e.t)}<small>${e.allDay?"Весь день":e.a+"–"+e.z}</small></div>`).join("")}${tt(d)&&nh>=a&&nh<z?`<i class="nl" style="top:${(nh-a)*HH}px"></i>`:""}</div>`}).join("")}</div></div>`;
 const oc=$("wcard"),st=oc?oc.scrollTop:null;$("pg-cal").innerHTML=h+calNote;const fresh=$("wcard");requestAnimationFrame(()=>{if(fresh)fresh.scrollTop=st!=null?st:Math.max(0,(window.innerHeight<520?5:7)*HH)})}
 function ics(){
  const z=n=>String(n).padStart(2,"0"),dt=s=>String(s||"").replace(/-/g,""),stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z"),D=["MO","TU","WE","TH","FR","SA","SU"];
@@ -3064,9 +3145,9 @@ function ics(){
  const foldLine=line=>{const out=[];let part="",bytes=0,limit=75;for(const ch of String(line)){const n=new TextEncoder().encode(ch).length;if(bytes+n>limit&&part){out.push(part);part=" "+ch;bytes=1+n;limit=75}else{part+=ch;bytes+=n}}out.push(part);return out.join("\r\n")};
  const v=(k,val)=>`${k}:${escIcs(val)}`;
  const mkEvent=(uid,fields)=>"BEGIN:VEVENT\r\n"+fields.map(f=>f).join("\r\n")+"\r\nEND:VEVENT\r\n";
- const ev=E.map(e=>{const allDay=!!e.allDay||e.k==="holiday",fields=[`UID:planer-e${escIcs(e.id)}@local`,`DTSTAMP:${stamp}`];if(allDay){fields.push(`DTSTART;VALUE=DATE:${dt(e.date)}`,`DTEND;VALUE=DATE:${dt(ds(addD(pd(validISODate(e.endDate)&&e.endDate>=e.date?e.endDate:e.date),1)))}`)}else{const eventEndDate=validISODate(e.endDate)&&e.endDate>=e.date?e.endDate:e.date;fields.push(`DTSTART:${dt(e.date)}T${String(e.a||"10:00").replace(":","")}00`,`DTEND:${dt(eventEndDate)}T${String(e.z||"11:00").replace(":","")}00`)}
-  if(e.rec&&e.rec!=="none"){let rule="";if(e.rec==="day")rule="FREQ=DAILY";else if(e.rec==="week"||e.rec==="biweek"){const startDay=(pd(e.date).getDay()||7),days=[...new Set([...(e.wd||[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=7),startDay])].sort((a,b)=>a-b);rule=`FREQ=WEEKLY;INTERVAL=${e.rec==="biweek"?2:1};BYDAY=${days.map(n=>D[n-1]).join(",")}`}else if(e.rec==="month")rule="FREQ=MONTHLY";else if(e.rec==="year")rule="FREQ=YEARLY";if(rule&&e.until)rule+=`;UNTIL=${allDay?dt(e.until):dt(e.until)+"T235959"}`;if(rule)fields.push(`RRULE:${rule}`)}
-  const ex=[...new Set((Array.isArray(e.ex)?e.ex:[]).filter(validISODate))];if(ex.length)fields.push(`${allDay?"EXDATE;VALUE=DATE":"EXDATE"}:${ex.map(d=>allDay?dt(d):dt(d)+"T"+String(e.a||"10:00").replace(":","")+"00").join(",")}`);
+ const ev=E.map(e=>{const allDay=!!e.allDay||e.k==="holiday",eventZone=normalizeEventTimeZone(e.timeZone),fields=[`UID:planer-e${escIcs(e.id)}@local`,`DTSTAMP:${stamp}`];if(allDay){fields.push(`DTSTART;VALUE=DATE:${dt(e.date)}`,`DTEND;VALUE=DATE:${dt(ds(addD(pd(validISODate(e.endDate)&&e.endDate>=e.date?e.endDate:e.date),1)))}`)}else{const eventEndDate=validISODate(e.endDate)&&e.endDate>=e.date?e.endDate:e.date;fields.push(`DTSTART;TZID=${escIcs(eventZone)}:${dt(e.date)}T${String(e.a||"10:00").replace(":","")}00`,`DTEND;TZID=${escIcs(eventZone)}:${dt(e.z||"11:00").replace(":","")}00`)}
+  if(e.rec&&e.rec!=="none"){let rule="";if(e.rec==="day")rule="FREQ=DAILY";else if(e.rec==="week"||e.rec==="biweek"){const startDay=(pd(e.date).getDay()||7),days=[...new Set([...(e.wd||[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=7),startDay])].sort((a,b)=>a-b);rule=`FREQ=WEEKLY;INTERVAL=${e.rec==="biweek"?2:1};BYDAY=${days.map(n=>D[n-1]).join(",")}`}else if(e.rec==="month")rule="FREQ=MONTHLY";else if(e.rec==="year")rule="FREQ=YEARLY";if(rule&&e.until)rule+=`;UNTIL=${allDay?dt(e.until):new Date(zonedDateTimeToTimestamp(e.until,"23:59",eventZone)+59000).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z")}`;if(rule)fields.push(`RRULE:${rule}`)}
+  const ex=[...new Set((Array.isArray(e.ex)?e.ex:[]).filter(validISODate))];if(ex.length)fields.push(`${allDay?"EXDATE;VALUE=DATE":"EXDATE;TZID="+escIcs(eventZone)}:${ex.map(d=>allDay?dt(d):dt(d)+"T"+String(e.a||"10:00").replace(":","")+"00").join(",")}`);
   fields.push(v("SUMMARY",e.t||"Мероприятие"));if(e.desc)fields.push(v("DESCRIPTION",e.desc));if(e.p)fields.push(v("LOCATION",e.p));return mkEvent(e.id,fields)}).join("");
  const holidays=HD.map(h=>mkEvent(`h${escIcs(h.id)}`,[`UID:planer-h${escIcs(h.id)}@local`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${dt(h.date)}`,`DTEND;VALUE=DATE:${dt(ds(addD(pd(h.date),1)))}`,...(h.rec==="year"?["RRULE:FREQ=YEARLY"]:[]),v("SUMMARY","🎉 "+(h.t||"Праздник"))])).join("");
  const tk=T.filter(x=>x.s!=="done"&&(validISODate(x.planDate)||validISODate(x.d))).map(x=>{const plan=validISODate(x.planDate)?x.planDate:x.d,fields=[`UID:planer-t${escIcs(x.id)}@local`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${dt(plan)}`,`DTEND;VALUE=DATE:${dt(ds(addD(pd(plan),1)))}`,v("SUMMARY","Задача: "+x.t)];if(x.desc)fields.push(v("DESCRIPTION",x.desc));const planned=mkEvent(x.id,fields);if(!validISODate(x.d)||plan===x.d)return planned;return planned+mkEvent(`d${escIcs(x.id)}`,[`UID:planer-d${escIcs(x.id)}@local`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${dt(x.d)}`,`DTEND;VALUE=DATE:${dt(ds(addD(pd(x.d),1)))}`,v("SUMMARY","Дедлайн: "+x.t)])}).join("");
@@ -3540,7 +3621,7 @@ function deleteLibraryBook(id){const previousBooks=deepCloneData(LIB_BOOKS),prev
 function renderPage(){({tasks:renderTasks,archive:renderArchive,cal:renderCal,library:renderLibrary,profile:renderProfile}[PG]||(()=>{}))()}
 function setMobileQuickMenu(open){const menu=$("mobileQuickMenu"),backdrop=$("mobileQuickBackdrop"),fab=$("mobileFab");if(!menu||!backdrop||!fab)return;const active=!!open&&PG==="home"&&window.matchMedia("(max-width:720px)").matches;menu.hidden=!active;backdrop.hidden=!active;menu.setAttribute("aria-hidden",String(!active));backdrop.setAttribute("aria-hidden",String(!active));fab.classList.toggle("is-open",active);fab.setAttribute("aria-expanded",String(active));fab.setAttribute("aria-label",active?"Закрыть меню добавления":"Добавить задачу или мероприятие");fab.title=active?"Закрыть":"Добавить"}
 function closeMobileQuickMenu(){setMobileQuickMenu(false)}
-function syncEventAllDayUI(){const allDay=!!$("f_allDay")?.checked||$("f_k")?.value==="holiday";$("eventTimeFields")?.classList.toggle("is-all-day",allDay);document.querySelectorAll("#eventTimeFields .event-time-control input").forEach(input=>{input.disabled=allDay})}
+function syncEventAllDayUI(){const allDay=!!$("f_allDay")?.checked||$("f_k")?.value==="holiday";$("eventTimeFields")?.classList.toggle("is-all-day",allDay);$("eventTimeZoneField")?.classList.toggle("hide",allDay);$("eventTimeZonePreview")?.classList.toggle("hide",allDay);document.querySelectorAll("#eventTimeFields .event-time-control input").forEach(input=>{input.disabled=allDay})}
 function syncEventRepeatUI(){const repeat=$("f_rec")?.value||"none",show=repeat!=="none";$("eventRepeatUntil")?.classList.toggle("hide",!show);$("eventRepeatGrid")?.classList.toggle("has-until",show);$("wdbox")?.classList.toggle("hide",repeat!=="week"&&repeat!=="biweek")}
 function initAppBackNavigation(){
   if(APP_NAV_READY)return;
@@ -3580,7 +3661,8 @@ function saveE(id,editScope,occurrenceDate){
  const singleOccurrence=editScope==="single",t=$("f_t").value.trim();if(!t)return toast("Введите название");
  const target=id?E.find(y=>sameId(y.id,id)):null;if(id&&!target)return toast("Мероприятие уже удалено");
  if(singleOccurrence&&(!target||!validISODate(occurrenceDate)))return toast("Не удалось определить выбранное повторение. Открой мероприятие заново.");
- const rec=singleOccurrence?"none":$("f_rec").value,date=$("f_date").value,endDate=$("f_endDate")?.value||date,k=$("f_k").value,allDay=k==="holiday"||!!$("f_allDay")?.checked,a=allDay?"00:00":$("f_a").value,z=allDay?"23:59":$("f_z").value;
+ const rec=singleOccurrence?"none":$("f_rec").value,date=$("f_date").value,endDate=$("f_endDate")?.value||date,k=$("f_k").value,allDay=k==="holiday"||!!$("f_allDay")?.checked,a=allDay?"00:00":$("f_a").value,z=allDay?"23:59":$("f_z").value,timeZone=$("f_timeZone")?.value.trim()||getLocalTimeZone();
+ if(!isValidEventTimeZone(timeZone))return toast("Укажите корректный часовой пояс, например Europe/Helsinki");
  if(!validISODate(date))return toast("Укажите корректную дату начала");
  if(!validISODate(endDate)||endDate<date)return toast("Дата окончания не может быть раньше даты начала");
  if(!allDay&&(!validTime(a)||!validTime(z)))return toast("Укажите корректное время начала и окончания");
@@ -3590,7 +3672,7 @@ function saveE(id,editScope,occurrenceDate){
  let wd=singleOccurrence?[]:rec==="week"||rec==="biweek"?[...document.querySelectorAll(".wdc:checked")].map(c=>+c.value):[];
  if(!singleOccurrence&&(rec==="week"||rec==="biweek")&&!wd.length)wd=[pd(date).getDay()||7];
  const now=new Date().toISOString(),eventId=singleOccurrence?nid():(id||nid());
- const o=sanitizeEvent({id:eventId,t,k,date,endDate,a,z,allDay,c:$("f_eventColor")?.value||ET[k]?.c,rec,wd,p:$("f_p").value.trim(),until,ex:singleOccurrence?[]:(target?.ex||[]).slice(),desc:$("f_desc").value,links:target?.links||[],updatedAt:now});
+ const o=sanitizeEvent({id:eventId,t,k,date,endDate,a,z,allDay,timeZone,c:$("f_eventColor")?.value||ET[k]?.c,rec,wd,p:$("f_p").value.trim(),until,ex:singleOccurrence?[]:(target?.ex||[]).slice(),desc:$("f_desc").value,links:target?.links||[],updatedAt:now});
  if(!o)return toast("Не удалось подготовить мероприятие к сохранению");
  let rollback=()=>{};
  if(singleOccurrence){
@@ -3879,7 +3961,7 @@ function updateLiveTimeUI(now=new Date()){
  });
 }
 function flushClockRefresh(){if(!CLOCK_REFRESH_PENDING||$("ov")?.classList.contains("on")||TASK_SAVE_BUSY)return;CLOCK_REFRESH_PENDING=false;head();all()}
-function refreshClock(){const nextNow=new Date(),nextToday=new Date(nextNow.getFullYear(),nextNow.getMonth(),nextNow.getDate()),oldDay=ds(today),oldDate=pd(oldDay),oldMon=ds(mon),oldMonth=CM?`${CM.getFullYear()}-${CM.getMonth()}`:"",dayChanged=ds(nextToday)!==oldDay,hourChanged=nextNow.getHours()!==NOW.getHours();NOW=nextNow;if(dayChanged){today=nextToday;mon=addD(today,-((today.getDay()+6)%7));WK=isoWeek(today);if(typeof CW!=="undefined"&&ds(CW)===oldMon)CW=mon;if(typeof CM!=="undefined"&&oldMonth===`${oldDate.getFullYear()}-${oldDate.getMonth()}`)CM=new Date(today.getFullYear(),today.getMonth(),1);CLOCK_REFRESH_PENDING=true;head();flushClockRefresh();return}if(hourChanged){head();if(PG==="home"&&!$("ov")?.classList.contains("on")){renderToday();renderDL()}}if(!CLOCK_REFRESH_PENDING)updateLiveTimeUI(nextNow)}
+function refreshClock(){const nextNow=new Date(),nextToday=new Date(nextNow.getFullYear(),nextNow.getMonth(),nextNow.getDate()),oldDay=ds(today),oldDate=pd(oldDay),oldMon=ds(mon),oldMonth=CM?`${CM.getFullYear()}-${CM.getMonth()}`:"",dayChanged=ds(nextToday)!==oldDay,hourChanged=nextNow.getHours()!==NOW.getHours(),nextZone=getLocalTimeZone(),zoneChanged=nextZone!==LAST_DETECTED_TIME_ZONE;LAST_DETECTED_TIME_ZONE=nextZone;NOW=nextNow;if(dayChanged){today=nextToday;mon=addD(today,-((today.getDay()+6)%7));WK=isoWeek(today);if(typeof CW!=="undefined"&&ds(CW)===oldMon)CW=mon;if(typeof CM!=="undefined"&&oldMonth===`${oldDate.getFullYear()}-${oldDate.getMonth()}`)CM=new Date(today.getFullYear(),today.getMonth(),1);CLOCK_REFRESH_PENDING=true;head();flushClockRefresh();return}if(zoneChanged){CLOCK_REFRESH_PENDING=true;head();flushClockRefresh();return}if(hourChanged){head();if(PG==="home"&&!$("ov")?.classList.contains("on")){renderToday();renderDL()}}if(!CLOCK_REFRESH_PENDING)updateLiveTimeUI(nextNow)}
 setInterval(refreshClock,60000);
 window.addEventListener("focus",refreshClock,{passive:true});
 window.addEventListener("pageshow",refreshClock,{passive:true});
