@@ -10,7 +10,7 @@ const formatterStats = { created: 0, formatCalls: 0, partsCalls: 0 };
 let simulatedDeviceZone = "Asia/Yekaterinburg";
 const NativeDateTimeFormat = Intl.DateTimeFormat;
 const trackedIntl = {
- DateTimeFormat(locale, options) {
+ DateTimeFormat: function(locale, options) {
   formatterStats.created++;
   const formatter = locale === undefined && options === undefined
    ? new NativeDateTimeFormat("en-US", { timeZone: simulatedDeviceZone })
