@@ -95,9 +95,9 @@
     try {
       const timeZone = (() => {
         try {
-          return Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Helsinki";
+          return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
         } catch {
-          return "Europe/Helsinki";
+          return "UTC";
         }
       })();
       const blocks = orderedBlockEntries()
