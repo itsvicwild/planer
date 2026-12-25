@@ -23,7 +23,7 @@ const importerContext = {
 const importerClose = importerSource.lastIndexOf("})();");
 assert.ok(importerClose >= 0, "The importer IIFE is found");
 const instrumentedImporter = importerSource.slice(0, importerClose) +
-  "globalThis.__parseICalendar = parseICalendar;\\n})();" + importerSource.slice(importerClose + 5);
+  "globalThis.__parseICalendar = parseICalendar;\n})();" + importerSource.slice(importerClose + 5);
 vm.runInNewContext(instrumentedImporter, importerContext);
 
 const imported = importerContext.__parseICalendar([
