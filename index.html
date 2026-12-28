@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.45 "Roboto Fl
 .app{display:grid;grid-template-columns:96px 1fr;min-height:100vh}
 .rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0;background:var(--bg)}
 .fab{width:56px;height:56px;border:0;border-radius:18px;background:var(--pc);color:var(--onpc);cursor:pointer;margin-bottom:18px;display:grid;place-items:center}
-.fab:hover{filter:brightness(1.15)}
+/* .fab:hover replaced by M3E v3 flat state layer */
 .logo{width:56px;height:56px;border-radius:18px;background:var(--pc);color:var(--onpc);margin-bottom:18px;display:grid;place-items:center}
 .ni{width:80px;border:0;background:none;color:var(--tx2);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;margin-bottom:10px;font:500 12px "Roboto Flex",sans-serif}
 .ni .pill{width:68px;height:36px;border-radius:18px;display:grid;place-items:center;transition:background .2s}
@@ -2059,7 +2059,591 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
     overscroll-behavior:contain
   }
 }
-.event-timezone-field{flex:none;margin:0;opacity:.78}.event-timezone-field select{display:block;width:84px;max-width:84px;box-sizing:border-box;min-height:28px;padding:4px 5px;border:1px solid var(--ol);border-radius:8px;background:var(--s2);color:var(--tx2);font:500 10.5px "Roboto Flex",sans-serif}.event-view-badges{display:flex;align-items:center;gap:7px;min-height:28px}.event-zone-badge{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:3px 7px;box-sizing:border-box;border:1px solid var(--ol);border-radius:8px;background:var(--s2);color:var(--tx2);font:500 10.5px/1 "Roboto Flex",sans-serif;white-space:nowrap}</style>
+.event-timezone-field{flex:none;margin:0;opacity:.78}.event-timezone-field select{display:block;width:84px;max-width:84px;box-sizing:border-box;min-height:28px;padding:4px 5px;border:1px solid var(--ol);border-radius:8px;background:var(--s2);color:var(--tx2);font:500 10.5px "Roboto Flex",sans-serif}.event-view-badges{display:flex;align-items:center;gap:7px;min-height:28px}.event-zone-badge{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:3px 7px;box-sizing:border-box;border:1px solid var(--ol);border-radius:8px;background:var(--s2);color:var(--tx2);font:500 10.5px/1 "Roboto Flex",sans-serif;white-space:nowrap}
+/* === Material 3 Expressive v3 — Pure Flat Tonal System, Official Curves & Glitch Fixes (Calendar Untouched) === */
+:root{
+  /* Flat tonal surface hierarchy (zero gradients!) */
+  --bg:#0e1411;
+  --s1:#151d19;
+  --s2:#1b2420;
+  --s3:#232e29;
+  --s4:#2c3933;
+  --ol:#36463f;
+  --tx:#e3ece7;
+  --tx2:#a7b8b0;
+
+  /* Official M3 Color Roles (flat fills + paired on-colors) */
+  --p:#86ecc9;
+  --onp:#00382a;
+  --pc:#0f4f3d;
+  --onpc:#b1f8de;
+
+  --sec:#b2ccc0;
+  --onsec:#1e352c;
+  --secc:#2d453b;
+  --onsecc:#cfe9de;
+
+  --tert:#a5cde4;
+  --ontert:#0b3446;
+  --tertc:#1c3d4c;
+  --ontertc:#c9eaff;
+
+  --errc:#3d191b;
+  --onerrc:#ffdad6;
+
+  /* Extended M3 Expressive Shape Scale */
+  --m3-r-none:0px;
+  --m3-r-xs:4px;
+  --m3-r-s:8px;
+  --m3-r-m:12px;
+  --m3-r-l:16px;
+  --m3-r-l-inc:20px;
+  --m3-r-xl:28px;
+  --m3-r-xl-inc:32px;
+  --m3-r-2xl:48px;
+  --m3-r-full:9999px;
+
+  /* Official M3 Expressive Motion Curves (m3.material.io/styles/motion/overview/specs) */
+  --m3-spatial-fast:cubic-bezier(0.42, 1.67, 0.21, 0.90);
+  --m3-spatial-default:cubic-bezier(0.38, 1.21, 0.22, 1.00);
+  --m3-spatial-slow:cubic-bezier(0.39, 1.29, 0.35, 0.98);
+  --m3-effect-fast:cubic-bezier(0.31, 0.94, 0.34, 1.00);
+  --m3-effect-default:cubic-bezier(0.34, 0.80, 0.34, 1.00);
+  --m3-effect-slow:cubic-bezier(0.34, 0.88, 0.34, 1.00);
+
+  --m3-dur-spatial-fast:350ms;
+  --m3-dur-spatial-default:500ms;
+  --m3-dur-spatial-slow:650ms;
+  --m3-dur-effect-fast:150ms;
+  --m3-dur-effect-default:200ms;
+  --m3-dur-effect-slow:300ms;
+
+  /* State-layer opacities */
+  --m3-state-hover:.08;
+  --m3-state-focus:.12;
+  --m3-state-press:.12;
+  --m3-scrim:rgba(0,0,0,.38);
+}
+
+/* 1. Emphasized Typography (Roboto Flex) */
+.top h1,#hello{
+  font-weight:640!important;
+  font-size:clamp(28px,3vw,34px)!important;
+  line-height:1.15!important;
+  letter-spacing:-.022em!important;
+}
+.card h2{font-weight:600!important;letter-spacing:-.012em}
+#wkc .pct,.pct{font-weight:660;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+
+/* 2. PURE FLAT Tonal Surface Cards (ZERO gradients, ZERO shadows, ZERO harsh outlines) */
+.card{
+  border-radius:var(--m3-r-xl)!important;
+  background:var(--s1)!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#pg-home > .card.acc{
+  background:#11362b!important;
+  background-image:none!important;
+  border:0!important;
+}
+#wkc{
+  background:#162d38!important;
+  background-image:none!important;
+  border:0!important;
+}
+#dlCard.is-overdue{
+  background:var(--errc)!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  animation:none!important;
+}
+#dlCard.is-overdue .overdue-card{
+  background:#4d2023!important;
+  background-image:none!important;
+  border:0!important;
+  border-left:4px solid #ff897d!important;
+  border-radius:var(--m3-r-l-inc)!important;
+  box-shadow:none!important;
+  animation:none!important;
+}
+#dlCard.is-overdue .oc-title{color:var(--onerrc)!important}
+/* Flat 16px inner rows inside 28px outer cards */
+.ev,.row,.tk,.hab,.habit-item,.ics-preview-row{
+  border-radius:var(--m3-r-l)!important;
+  box-shadow:none!important;
+}
+#pg-home .ev{
+  background:rgba(255,255,255,.06)!important;
+  border:0!important;
+}
+
+/* 3. Navigation (.rail / .ni) — flat surface + official curves */
+.rail{
+  background:var(--bg)!important;
+  background-image:none!important;
+  border:0!important;
+}
+.ni .pill{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--m3-r-full)!important;
+  transition:
+    background-color var(--m3-dur-effect-default) var(--m3-effect-default),
+    color var(--m3-dur-effect-fast) var(--m3-effect-fast),
+    transform var(--m3-dur-spatial-fast) var(--m3-spatial-fast)!important;
+}
+.ni .pill::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:currentColor;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity var(--m3-dur-effect-fast) var(--m3-effect-fast);
+}
+.ni:hover .pill::after{opacity:var(--m3-state-hover)}
+.ni:focus-visible .pill::after{opacity:var(--m3-state-focus)}
+.ni:active .pill{transform:scale(.92)}
+.ni:active .pill::after{opacity:var(--m3-state-press)}
+.ni.on .pill{background:var(--pc)!important;color:var(--onpc)!important;transform:none!important}
+.ni.on .i{font-variation-settings:"FILL" 1,"wght" 500}
+
+/* 4. Top Split Action & Tertiary Gemini Assist (desktop) */
+@media (min-width:721px){
+  #appTop .btn{
+    position:relative;
+    overflow:hidden;
+    border-radius:var(--m3-r-full)!important;
+    min-height:44px!important;
+    box-shadow:none!important;
+    transition:
+      transform var(--m3-dur-spatial-fast) var(--m3-spatial-fast),
+      background-color var(--m3-dur-effect-fast) var(--m3-effect-fast)!important;
+  }
+  #appTop .btn::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    background:currentColor;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity var(--m3-dur-effect-fast) var(--m3-effect-fast);
+  }
+  #appTop .btn:hover::after{opacity:var(--m3-state-hover)}
+  #appTop .btn:active{transform:scale(.96)}
+  #appTop .btn:active::after{opacity:var(--m3-state-press)}
+  #appTop #addT{
+    border-start-end-radius:var(--m3-r-s)!important;
+    border-end-end-radius:var(--m3-r-s)!important;
+    background:var(--p)!important;
+    color:var(--onp)!important;
+    font-weight:620!important;
+  }
+  #appTop #addE{
+    margin-inline-start:-7px!important;
+    border-start-start-radius:var(--m3-r-s)!important;
+    border-end-start-radius:var(--m3-r-s)!important;
+    background:var(--secc)!important;
+    color:var(--onsecc)!important;
+  }
+  #appTop #aiModeButton{
+    background:var(--tertc)!important;
+    color:var(--ontertc)!important;
+    border:0!important;
+  }
+  #appTop #aiModeButton .gemini-mark{color:var(--tert)!important}
+}
+
+/* 5. Connected Button Groups — EXCLUDING Calendar (.cn .seg left untouched!) */
+.home-week-actions{
+  background:transparent!important;
+  border:0!important;
+  padding:0!important;
+  gap:8px!important;
+}
+.home-week-head .seg{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:2px!important;
+  padding:3px!important;
+  border:0!important;
+  border-radius:var(--m3-r-full)!important;
+  background:var(--s2)!important;
+  overflow:hidden!important;
+}
+.home-week-head .seg button{
+  border-radius:var(--m3-r-s)!important;
+  transition:
+    background-color var(--m3-dur-effect-default) var(--m3-effect-default),
+    color var(--m3-dur-effect-fast) var(--m3-effect-fast),
+    border-radius var(--m3-dur-effect-fast) var(--m3-effect-fast),
+    transform var(--m3-dur-spatial-fast) var(--m3-spatial-fast)!important;
+}
+.home-week-head .seg button:first-child{border-start-start-radius:var(--m3-r-full)!important;border-end-start-radius:var(--m3-r-full)!important}
+.home-week-head .seg button:last-child{border-start-end-radius:var(--m3-r-full)!important;border-end-end-radius:var(--m3-r-full)!important}
+.home-week-head .seg button:active{transform:scale(.95)}
+.home-week-head .seg button.on{
+  background:var(--pc)!important;
+  color:var(--onpc)!important;
+  border-radius:var(--m3-r-full)!important;
+  font-weight:600!important;
+}
+
+/* 6. Single Source of Truth for FAB & FAB Menu (NO will-change border-radius, NO backdrop blur, ZERO jitter!) */
+.fab{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--m3-r-l-inc)!important;
+  box-shadow:none!important;
+  transition:
+    transform var(--m3-dur-spatial-fast) var(--m3-spatial-fast),
+    border-radius var(--m3-dur-effect-default) var(--m3-effect-default)!important;
+}
+.fab:active{transform:scale(.93)}
+
+.mobile-fab{
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border-radius:var(--m3-r-l-inc)!important;
+  background:var(--p)!important;
+  color:var(--onp)!important;
+  box-shadow:none!important;
+  animation:none!important;
+  will-change:transform;
+  transition:
+    transform var(--m3-dur-spatial-fast) var(--m3-spatial-fast),
+    border-radius var(--m3-dur-effect-default) var(--m3-effect-default),
+    background-color var(--m3-dur-effect-default) var(--m3-effect-default),
+    color var(--m3-dur-effect-default) var(--m3-effect-default)!important;
+}
+.mobile-fab > span{
+  display:grid!important;
+  place-items:center!important;
+  width:100%!important;
+  height:100%!important;
+  line-height:1!important;
+  font-size:34px!important;
+  font-weight:380!important;
+  transform-origin:50% 50%!important;
+  transform:rotate(0deg)!important;
+  transition:transform var(--m3-dur-spatial-default) var(--m3-spatial-default)!important;
+}
+.mobile-fab:active{transform:scale(.92)!important}
+.mobile-fab.is-open{
+  border-radius:var(--m3-r-full)!important;
+  background:var(--secc)!important;
+  color:var(--onsecc)!important;
+  transform:none!important;
+}
+.mobile-fab.is-open > span{transform:rotate(45deg)!important}
+
+/* Flat M3 Scrim — removes heavy backdrop-filter blur lag on mobile */
+.mobile-quick-backdrop:not([hidden]){
+  background:var(--m3-scrim)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  animation:m3eFadeIn var(--m3-dur-effect-default) var(--m3-effect-default) both!important;
+}
+@keyframes m3eFadeIn{from{opacity:0}to{opacity:1}}
+
+.mobile-quick-menu:not([hidden]) .mobile-quick-option{
+  border-radius:var(--m3-r-full)!important;
+  background:var(--s4)!important;
+  color:var(--tx)!important;
+  border:0!important;
+  box-shadow:none!important;
+  transform-origin:100% 100%;
+  animation:m3ePillRise var(--m3-dur-spatial-fast) var(--m3-spatial-fast) both!important;
+  transition:transform var(--m3-dur-spatial-fast) var(--m3-spatial-fast),background-color var(--m3-dur-effect-fast) var(--m3-effect-fast)!important;
+}
+.mobile-quick-menu:not([hidden]) .mobile-quick-option:nth-last-child(1){animation-delay:0ms!important}
+.mobile-quick-menu:not([hidden]) .mobile-quick-option:nth-last-child(2){animation-delay:35ms!important}
+.mobile-quick-menu:not([hidden]) .mobile-quick-option:nth-last-child(3){animation-delay:70ms!important}
+.mobile-quick-menu .mobile-quick-option:active{transform:scale(.95)!important}
+@keyframes m3ePillRise{
+  from{opacity:0;transform:translateY(8px) scale(.92)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* 7. Organic Chips, Habit Checkboxes & Flat Progress Bars */
+.chip{
+  border-radius:var(--m3-r-full)!important;
+  box-shadow:none!important;
+  transition:transform var(--m3-dur-spatial-fast) var(--m3-spatial-fast),background-color var(--m3-dur-effect-fast) var(--m3-effect-fast)!important;
+}
+.chip:active{transform:scale(.95)}
+.chk{
+  border-radius:var(--m3-r-s)!important;
+  animation:none!important;
+  transition:
+    transform var(--m3-dur-spatial-fast) var(--m3-spatial-fast),
+    border-radius var(--m3-dur-effect-fast) var(--m3-effect-fast),
+    background-color var(--m3-dur-effect-fast) var(--m3-effect-fast)!important;
+}
+.chk:active{transform:scale(.88)}
+.chk.on,.chk[aria-checked="true"]{border-radius:var(--m3-r-full)!important}
+
+.bar{
+  position:relative!important;
+  overflow:hidden!important;
+  height:10px!important;
+  border-radius:var(--m3-r-full)!important;
+  background:rgba(255,255,255,.12)!important;
+}
+.bar i{
+  display:block!important;
+  height:100%!important;
+  border-radius:var(--m3-r-full)!important;
+  transition:width var(--m3-dur-effect-slow) var(--m3-effect-slow)!important;
+}
+
+/* 8. Modals & Bottom Sheets — flat surface + flat scrim (NO blur!) */
+.ov.on{
+  background:var(--m3-scrim)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  animation:m3eFadeIn var(--m3-dur-effect-default) var(--m3-effect-default) both!important;
+}
+.ov.on .md{
+  background:var(--s2)!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:var(--m3-r-xl)!important;
+  animation:m3eSheetPop var(--m3-dur-spatial-default) var(--m3-spatial-default) both!important;
+}
+@keyframes m3eSheetPop{
+  from{opacity:0;transform:translateY(14px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media (max-width:720px){
+  .ov.entry-sheet.on .md{
+    border-radius:var(--m3-r-xl) var(--m3-r-xl) 0 0!important;
+    animation:m3eSheetUp var(--m3-dur-spatial-default) var(--m3-spatial-default) both!important;
+  }
+  @keyframes m3eSheetUp{
+    from{opacity:.92;transform:translateY(32px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+
+/* 9. Clean organic busy loader (for Gemini / Cloud / Sync buttons) */
+button[aria-busy="true"]{pointer-events:none}
+button[aria-busy="true"] .i{animation:m3eSpin 1s linear infinite!important}
+@keyframes m3eSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* 10. Strict Reduced Motion */
+@media (prefers-reduced-motion:reduce){
+  .ni .pill,.ni .pill::after,#appTop .btn,#appTop .btn::after,.home-week-head .seg button,
+  .fab,.mobile-fab,.mobile-fab > span,.mobile-quick-backdrop,.mobile-quick-option,
+  .chip,.chk,.ov.on,.ov.on .md,.bar i,button[aria-busy="true"] .i{
+    transition-duration:.01ms!important;
+    animation:none!important;
+  }
+  .ni:active .pill,#appTop .btn:active,.home-week-head .seg button:active,.fab:active,.mobile-fab:active,.mobile-quick-option:active,.chip:active,.chk:active{
+    transform:none!important;
+  }
+}
+
+/* === Material 3 Expressive v4 — Organic Shapes, Loading Morph & Structural UX (Calendar Untouched) === */
+:root{
+  /* Organic M3 Expressive Shape Masks (data-URI SVG — flat, crisp, zero external requests) */
+  --m3-mask-cookie:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3C60 3 66 14 75 18C84 22 97 22 97 35C97 44 90 50 90 50C90 50 97 56 97 65C97 78 84 78 75 82C66 86 60 97 50 97C40 97 34 86 25 82C16 78 3 78 3 65C3 56 10 50 10 50C10 50 3 44 3 35C3 22 16 22 25 18C34 14 40 3 50 3Z'/%3E%3C/svg%3E");
+  --m3-mask-clover:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 12C64 2 88 10 88 30C88 42 78 48 70 50C78 52 88 58 88 70C88 90 64 98 50 88C36 98 12 90 12 70C12 58 22 52 30 50C22 48 12 42 12 30C12 10 36 2 50 12Z'/%3E%3C/svg%3E");
+  --m3-mask-burst:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4L59 17L74 11L76 26L91 29L85 44L96 54L84 64L87 80L71 80L64 94L50 85L36 94L29 80L13 80L16 64L4 54L15 44L9 29L24 26L26 11L41 17Z'/%3E%3C/svg%3E");
+}
+
+/* 1. Brand Logo in Navigation Rail — organic cookie silhouette (flat primary-container) */
+.rail .logo{
+  border-radius:0!important;
+  -webkit-mask-image:var(--m3-mask-cookie);
+  mask-image:var(--m3-mask-cookie);
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+  background:var(--pc)!important;
+  color:var(--onpc)!important;
+  transition:transform var(--m3-dur-spatial-fast) var(--m3-spatial-fast),background-color var(--m3-dur-effect-fast) var(--m3-effect-fast)!important;
+}
+.rail .logo:active{transform:scale(.92)}
+
+/* 2. Organic M3 Icon Badges in Home & Tasks Section Headers */
+#pg-home > .card h2 > .i,
+#pg-home .home-week-head h2 > .i{
+  display:inline-grid!important;
+  place-items:center!important;
+  width:36px!important;
+  height:36px!important;
+  font-size:19px!important;
+  flex:none;
+  margin-inline-end:8px!important;
+  background:var(--secc)!important;
+  color:var(--onsecc)!important;
+  border-radius:var(--m3-r-m)!important;
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+}
+#pg-home > .card.acc h2 > .i{
+  background:var(--pc)!important;
+  color:var(--onpc)!important;
+  -webkit-mask-image:var(--m3-mask-cookie);
+  mask-image:var(--m3-mask-cookie);
+}
+#wkc h2 > .i{
+  background:var(--tertc)!important;
+  color:var(--ontertc)!important;
+  -webkit-mask-image:var(--m3-mask-burst);
+  mask-image:var(--m3-mask-burst);
+}
+#dlCard.is-overdue h2 > .i{
+  background:#692428!important;
+  color:var(--onerrc)!important;
+  -webkit-mask-image:var(--m3-mask-clover);
+  mask-image:var(--m3-mask-clover);
+}
+#pg-home .home-week-head h2 > .i{
+  background:var(--secc)!important;
+  color:var(--onsecc)!important;
+  -webkit-mask-image:var(--m3-mask-clover);
+  mask-image:var(--m3-mask-clover);
+}
+
+/* 3. Expressive Habit Completion & Streak Badges (organic flat pill rhythm) */
+.habit-item{
+  padding:6px 10px!important;
+  background:rgba(255,255,255,.04)!important;
+  margin-bottom:6px!important;
+  border-radius:var(--m3-r-l)!important;
+}
+.habit-item .chk.on,
+.habit-item .chk[aria-checked="true"]{
+  border-radius:0!important;
+  -webkit-mask-image:var(--m3-mask-clover);
+  mask-image:var(--m3-mask-clover);
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+  background:var(--p)!important;
+  color:var(--onp)!important;
+  border-color:transparent!important;
+}
+
+/* 4. Intentional Expressive Empty States (flat tonal surface + soft organic badge) */
+#pg-home .empty,
+#pg-tasks .empty,
+#pg-library .empty,
+#pg-archive .empty{
+  padding:18px 16px!important;
+  border-radius:var(--m3-r-l-inc)!important;
+  background:rgba(255,255,255,.04)!important;
+  color:var(--tx2)!important;
+  text-align:center!important;
+  line-height:1.45!important;
+}
+
+/* 5. True M3 Expressive Flat Shape-Morphing Loading Indicator (for aria-busy="true") */
+button[aria-busy="true"] .i{
+  display:none!important;
+}
+button[aria-busy="true"]::before{
+  content:"";
+  display:inline-block;
+  width:16px;
+  height:16px;
+  margin-inline-end:8px;
+  vertical-align:-3px;
+  background:currentColor;
+  -webkit-mask-image:var(--m3-mask-cookie);
+  mask-image:var(--m3-mask-cookie);
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+  animation:m3eCookieSpin 1.4s var(--m3-spatial-default) infinite;
+}
+@keyframes m3eCookieSpin{
+  0%{transform:rotate(0deg) scale(1)}
+  50%{transform:rotate(90deg) scale(.86)}
+  100%{transform:rotate(180deg) scale(1)}
+}
+
+/* 6. Structural Breathing Room, Clearer Hierarchy & Mobile Ergonomics (Calendar Excluded) */
+#pg-home > .card{padding:22px 24px!important}
+#pg-home > .card h2{display:flex!important;align-items:center!important;margin-bottom:16px!important}
+#pg-tasks .card{padding:18px 20px!important}
+#pg-set .sr{padding-block:14px!important}
+
+/* Consistent >=48px touch targets on mobile primary controls */
+@media (max-width:720px){
+  #pg-home > .card{padding:18px 16px!important}
+  .mobile-quick-option{min-height:48px!important;padding:12px 18px!important}
+  .habit-check-row{min-height:48px!important}
+  .overdue-card .oc-actions .btn{min-height:48px!important;border-radius:var(--m3-r-full)!important}
+}
+
+/* Strict Reduced Motion Guard for v4 organic animations */
+@media (prefers-reduced-motion:reduce){
+  .rail .logo,button[aria-busy="true"]::before{
+    transition-duration:.01ms!important;
+    animation:none!important;
+  }
+  .rail .logo:active{transform:none!important}
+}
+
+/* === Material 3 Expressive v5 — Pre-Publish QA Fix: All Organic Card Icons & Screen Polish === */
+/* Remove sharp square fallback on #dlCard ("Скоро") & Weekly Load ("Загруженность по неделям, часы") */
+#dlCard h2 > .i{
+  border-radius:0!important;
+  background:var(--secc)!important;
+  color:var(--onsecc)!important;
+  -webkit-mask-image:var(--m3-mask-clover);
+  mask-image:var(--m3-mask-clover);
+}
+#pg-home > .card.acc h2 > .i,
+#wkc h2 > .i,
+#dlCard.is-overdue h2 > .i,
+#pg-home .home-week-head h2 > .i{
+  border-radius:0!important;
+}
+#pg-home > .card.c12:has(#bars) h2 > .i{
+  border-radius:0!important;
+  background:var(--tertc)!important;
+  color:var(--ontertc)!important;
+  -webkit-mask-image:var(--m3-mask-cookie);
+  mask-image:var(--m3-mask-cookie);
+}
+/* Ensure #bars and #weeklyLoadDetail have crisp spacing & zero horizontal overflow */
+#pg-home > .card.c12:has(#bars) .bars{margin-top:4px}
+/* Library & Settings clean flat tonal cards */
+#pg-library .card,#pg-set .card,#pg-archive .card{
+  padding:20px 22px!important;
+}
+#pg-library .card h2,#pg-set .card h2,#pg-archive .card h2{
+  display:flex!important;align-items:center!important;gap:8px!important;
+}
+/* Consistent mobile breathing room & prevent horizontal overflow on narrow 390px screens */
+@media (max-width:720px){
+  #pg-home,#pg-tasks,#pg-library,#pg-archive,#pg-set{overflow-x:clip}
+  #pg-library .card,#pg-set .card,#pg-archive .card{padding:16px!important}
+}
+</style>
 </head>
 <body>
 <div class="christmas-atmosphere-overlay" aria-hidden="true">
