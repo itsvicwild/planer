@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s0H7MXq2eOC807t8KAJ/ORHw+ikhF4b2DNoRiZtKUoY=' 'sha256-H+76nYkfW4YPJgl2ictrDCDSLTAJWt9WuR+kxZxaA/w=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NCUXDhTxx/dye0ZIWeZaklmuwAvcK18SF6N2Q4pgL20=' 'sha256-H+76nYkfW4YPJgl2ictrDCDSLTAJWt9WuR+kxZxaA/w=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -2176,8 +2176,9 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
   box-shadow:none!important;
 }
 #pg-home .ev{
-  background:rgba(255,255,255,.06)!important;
+  background:transparent!important;
   border:0!important;
+  box-shadow:none!important;
 }
 
 /* 3. Navigation (.rail / .ni) — flat surface + official curves */
@@ -2522,9 +2523,9 @@ button[aria-busy="true"] .i{animation:m3eSpin 1s linear infinite!important}
 
 /* 3. Expressive Habit Completion & Streak Badges (organic flat pill rhythm) */
 .habit-item{
-  padding:6px 10px!important;
-  background:rgba(255,255,255,.04)!important;
-  margin-bottom:6px!important;
+  padding:4px 2px!important;
+  background:transparent!important;
+  margin-bottom:4px!important;
   border-radius:var(--m3-r-l)!important;
 }
 .habit-item .chk.on,
@@ -2642,6 +2643,133 @@ button[aria-busy="true"]::before{
 @media (max-width:720px){
   #pg-home,#pg-tasks,#pg-library,#pg-archive,#pg-set{overflow-x:clip}
   #pg-library .card,#pg-set .card,#pg-archive .card{padding:16px!important}
+}
+
+/* === Material 3 Expressive v6 — Targeted Polish (Items 1, 3–10; Item #2 held; Calendar untouched) === */
+
+/* Items 1 & 4: Compact flat M3 tonal Priority Flag & Hour Estimate Badges */
+.chip.prio-flag{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:24px!important;
+  height:22px!important;
+  padding:0!important;
+  border-radius:var(--m3-r-full)!important;
+  flex:none;
+}
+.chip.prio-flag .i{font-size:14px!important;line-height:1!important;color:currentColor!important}
+.chip.pr-f1{background:#522024!important;color:#ffb4ab!important}
+.chip.pr-f2{background:#4a3b18!important;color:#ffd97d!important}
+.chip.pr-f3{background:#183f31!important;color:#86ecc9!important}
+
+.chip.hr-badge{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  height:22px!important;
+  padding:0 8px!important;
+  font-size:11.5px!important;
+  font-weight:600!important;
+  font-variant-numeric:tabular-nums;
+  border-radius:var(--m3-r-full)!important;
+  flex:none;
+}
+.chip.hr-low{background:#183f31!important;color:#86ecc9!important}
+.chip.hr-mid{background:#4a3b18!important;color:#ffd97d!important}
+.chip.hr-high{background:#522024!important;color:#ffb4ab!important}
+
+.task-top-pills{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:5px!important;
+  margin-bottom:6px!important;
+}
+
+/* Item 3: Full-width aligned description block in Task/Event detail modal */
+.dr.dr-desc{
+  flex-direction:column!important;
+  gap:6px!important;
+  align-items:stretch!important;
+}
+.dr.dr-desc > span{
+  width:auto!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  color:var(--tx2)!important;
+}
+.dr.dr-desc > div{
+  width:100%!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere!important;
+  white-space:pre-wrap!important;
+}
+
+/* Item 6: Custom flat animated M3 Expressive "Мяу-пауза" SVG */
+.cozy-cat-piano{
+  background:var(--s2)!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.m3e-meow-wrap{display:grid!important;place-items:center!important;width:60px!important;height:50px!important;background:none!important}
+.m3e-meow-svg{display:block;overflow:visible}
+.m3e-cat-head{transform-origin:31px 32px;animation:m3eCatBreath 3.2s var(--m3-effect-default) infinite}
+.m3e-cat-tail{transform-origin:47px 41px;animation:m3eTailWag 3.6s var(--m3-spatial-default) infinite}
+.m3e-cat-note{transform-origin:52px 10px;animation:m3eNoteFloat 2.8s var(--m3-effect-default) infinite}
+@keyframes m3eCatBreath{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-2px)}
+}
+@keyframes m3eTailWag{
+  0%,100%{transform:rotate(0deg)}
+  40%{transform:rotate(8deg)}
+  70%{transform:rotate(-5deg)}
+}
+@keyframes m3eNoteFloat{
+  0%,100%{transform:translateY(0);opacity:.7}
+  50%{transform:translateY(-3px);opacity:1}
+}
+
+/* Item 7: Flat tonal backing specifically for "Задачи на неделю" BOARD view */
+#pg-home .board.w{
+  background:var(--s2)!important;
+  border-radius:var(--m3-r-l-inc)!important;
+  padding:14px!important;
+}
+
+/* Items 9 & 10: Tasks section header counter pill & mobile chip stacking */
+#pg-tasks .sg > h4{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+}
+.sg-title{min-width:0;overflow-wrap:anywhere}
+.sg-right{display:inline-flex;align-items:center;gap:6px;flex:none}
+.chip.task-count-pill{
+  background:var(--s3)!important;
+  color:var(--tx2)!important;
+  font-size:12px!important;
+  font-weight:560!important;
+  padding:3px 10px!important;
+  border-radius:var(--m3-r-full)!important;
+  font-variant-numeric:tabular-nums;
+}
+.task-list-row{align-items:flex-start!important}
+.task-row-body{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.task-row-chips{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+
+@media (max-width:720px){
+  .task-list-row .task-row-chips{margin-bottom:2px}
+  .task-list-row .nm{display:block;width:100%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .m3e-cat-head,.m3e-cat-tail,.m3e-cat-note{animation:none!important}
 }
 </style>
 </head>
@@ -2763,6 +2891,9 @@ const EVENT_PALETTE=["#8ab4f8","#c6a8ff","#ffb3c7","#ffb68a","#6750A4","#006A60"
 const eventColor=e=>cssColor(e?.c,ET[e?.k]?.c||ET.work.c),eventTextColor=e=>{const hex=eventColor(e).slice(1),ch=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255),lin=v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2),lum=.2126*lin(ch[0])+.7152*lin(ch[1])+.0722*lin(ch[2]),dark=[16,21,20].map(v=>lin(v/255)),darkLum=.2126*lin(dark[0])+.7152*lin(dark[1])+.0722*lin(dark[2]),whiteContrast=1.05/(lum+.05),darkContrast=(lum+.05)/(darkLum+.05);return whiteContrast>=darkContrast?"#ffffff":"#101514"};
 let SELECTED_BLOCK_COLOR=BLOCK_PALETTE[0];
 const PN=["","Высокий","Средний","Низкий"],SC=s=>COLS.find(c=>c[0]===s),DN=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+function taskCountLabel(n){const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return n+" задач";if(b>1&&b<5)return n+" задачи";if(b===1)return n+" задача";return n+" задач"}
+function priorityFlagChip(x){const p=priority(x),lbl=PN[p]||"Средний";return `<span class="chip prio-flag pr-f${p}" aria-label="Приоритет: ${lbl}" title="Приоритет: ${lbl}"><span class="i f" aria-hidden="true">flag</span></span>`}
+function hourBadgeChip(x){const h=Number(x?.h);if(!Number.isFinite(h)||h<=0)return"";const cls=h<=2?"hr-low":h<=5?"hr-mid":"hr-high";const txt=Number.isInteger(h)?h:String(h).replace(/\.0$/,"");return `<span class="chip hr-badge ${cls}" title="Оценка времени: ${txt} ч" aria-label="Оценка времени: ${txt} ч">${txt}h</span>`}
 let NOW=new Date(),today=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate());let CLOCK_REFRESH_PENDING=false;
 const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -3296,7 +3427,7 @@ function syncMobileTaskSave(){const ov=$("ov"),button=$("mobileTaskToolbar")?.qu
 function syncMobileTaskViewport(){const ov=$("ov");if(!ov)return;const taskSheet=ov.classList.contains("task-form-overlay")&&window.matchMedia("(max-width:720px)").matches;if(!taskSheet){ov.style.removeProperty("--task-viewport-height");ov.style.removeProperty("--task-viewport-top");return}const vv=window.visualViewport,height=vv?vv.height:window.innerHeight,top=vv?vv.offsetTop:0;ov.style.setProperty("--task-viewport-height",Math.max(180,Math.round(height))+"px");ov.style.setProperty("--task-viewport-top",Math.max(0,Math.round(top))+"px")}
 const openM=h=>{const ov=$("ov"),md=$("md");ov.classList.remove("on","auth-overlay","task-form-overlay","event-form-overlay","task-create-compact","library-book-form-overlay");ov.style.removeProperty("--auth-vh");ov.style.removeProperty("--auth-vtop");ov.style.removeProperty("--task-viewport-height");ov.style.removeProperty("--task-viewport-top");closeMobileTaskOption();$("taskOptionPopup")?.remove();md.innerHTML=h;closeMobileQuickMenu();const welcome=!!md.querySelector(".welcome"),quickAdd=!!md.querySelector(".quick-add-actions"),entrySheet=!!md.querySelector("[data-savet],[data-savee],[data-library-save]"),libraryBookForm=!!md.querySelector("[data-library-save]"),taskForm=!!md.querySelector("#f_planDate"),eventForm=!!md.querySelector("#f_endDate")&&!!md.querySelector("[data-savee]");ov.classList.toggle("task-form-overlay",taskForm);ov.classList.toggle("task-create-compact",!!md.querySelector(".task-form-create"));ov.classList.toggle("event-form-overlay",eventForm);ov.classList.toggle("library-book-form-overlay",libraryBookForm);ov.classList.toggle("welcome-overlay",welcome);ov.classList.toggle("quick-add-overlay",quickAdd);ov.classList.toggle("entry-sheet",entrySheet);ov.classList.toggle("auth-overlay",!!md.querySelector("#cloudEmail"));document.body.classList.toggle("welcome-lock",welcome);if(eventForm){syncEventAllDayUI();syncEventRepeatUI()}MODAL_INITIAL_FORM_STATE=modalFormState();void md.offsetWidth;ov.classList.add("on");if(ov.classList.contains("auth-overlay"))syncAuthVisualViewport();if(ov.classList.contains("task-form-overlay")&&window.matchMedia("(max-width:720px)").matches){syncMobileTaskViewport();setTimeout(()=>{if(ov.classList.contains("task-form-overlay")){if(ov.classList.contains("task-create-compact"))$("f_t")?.focus({preventScroll:true});syncMobileTaskViewport()}},60)}},closeM=(force=false)=>{if(CLOUD.choicePending&&!force)return;closeMobileTaskOption();const active=document.activeElement;if(active&&$("ov").contains(active)&&typeof active.blur==="function")active.blur();$("ov").classList.remove("on");$("ov").classList.remove("welcome-overlay","quick-add-overlay","entry-sheet","task-form-overlay","event-form-overlay","task-create-compact","library-book-form-overlay","auth-overlay");$("ov").style.removeProperty("--auth-vh");$("ov").style.removeProperty("--auth-vtop");$("ov").style.removeProperty("--task-viewport-height");$("ov").style.removeProperty("--task-viewport-top");document.body.classList.remove("welcome-lock");flushClockRefresh()};
 const recTxt=e=>({none:"Не повторяется",day:"Каждый день",week:"Каждую неделю: "+(e.wd||[]).map(i=>DN[i-1]).join(", "),biweek:"Раз в 2 недели: "+(e.wd||[]).map(i=>DN[i-1]).join(", "),month:"Каждый месяц",year:"Каждый год"}[e.rec])+(e.until?" до "+fmt(pd(e.until),{day:"numeric",month:"short",year:"numeric"}):"");
-const kv=(l,v)=>v?`<div class="dr"><span>${l}</span><div>${v}</div></div>`:"";
+const kv=(l,v)=>v?`<div class="dr${l==="Описание"||l==="Description"?" dr-desc":""}"><span>${l}</span><div>${v}</div></div>`:"";
 const linkH=a=>(a||[]).map(l=>/^https?:\/\//i.test(l)?`<a href="${esc(l)}" target="_blank" rel="noopener" style="color:var(--p)">${esc(l)}</a>`:`<code>${esc(l)}</code>`).join("<br>");
 const lines=s=>s.split("\n").map(x=>x.trim()).filter(Boolean);
 const opt=(arr,v)=>arr.map(([k,n])=>`<option value="${k}" ${k==v?"selected":""}>${esc(n)}</option>`).join("");
@@ -3443,10 +3574,10 @@ openM(`<input id="f_k" type="hidden" value="${o.k}">
 <div class="event-title-field"><input id="f_t" class="event-title-input" value="${esc(o.t||"")}" aria-label="Название мероприятия" autocomplete="off" maxlength="240" placeholder="Например, встреча с командой"></div>
 <div class="event-all-day-row"><span class="i f">schedule</span><span class="event-time-caption">Время</span><div class="event-timezone-field" id="eventTimeZoneField"><select id="f_timeZone" aria-label="${SET.locale==="en"?"UTC offset":"Часовой пояс UTC"}">${eventTimeZoneOptionsMarkup(o.timeZone||getLocalTimeZone(),startDate)}</select></div><label class="event-switch"><input type="checkbox" id="f_allDay" ${o.allDay?"checked":""} ${o.k==="holiday"?"disabled":""}><span class="event-switch-track" aria-hidden="true"></span><span>Весь день</span></label></div>
 <div class="event-datetime-list ${o.allDay?"is-all-day":""}" id="eventTimeFields"><div class="event-datetime-row"><span class="i">play_arrow</span><span class="event-datetime-label">Начало</span><label class="event-date-control"><input type="date" id="f_date" value="${startDate}" aria-label="Дата начала"></label><label class="event-time-control"><input type="time" id="f_a" value="${o.a}" aria-label="Время начала"></label></div><div class="event-datetime-row"><span class="i">stop</span><span class="event-datetime-label">Конец</span><label class="event-date-control"><input type="date" id="f_endDate" value="${endDate}" aria-label="Дата окончания"></label><label class="event-time-control"><input type="time" id="f_z" value="${o.z}" aria-label="Время окончания"></label></div></div>
-<div class="event-repeat-grid ${singleOccurrence?"single-occurrence ":""}${o.rec!=="none"?"has-until":""}" id="eventRepeatGrid"><label class="fl ${singleOccurrence?"hide":""}">Повтор<select id="f_rec" ${singleOccurrence?"disabled":""}>${opt([["none","Не повторяется"],["day","Каждый день"],["week","Каждую неделю"],["biweek","Раз в 2 недели"],["month","Каждый месяц"],["year","Каждый год"]],o.rec)}</select></label><button type="button" class="event-type-pill event-holiday-toggle ${o.k==="holiday"?"on":""}" data-event-holiday style="--event-color:${ET.holiday.c}" aria-pressed="${o.k==="holiday"}"><span class="i" aria-hidden="true">celebration</span>Праздник</button><label class="fl ${singleOccurrence||o.rec==="none"?"hide":""}" id="eventRepeatUntil">Повторять до<input type="date" id="f_until" value="${o.until}"></label></div>
+<div class="event-repeat-grid ${singleOccurrence?"single-occurrence ":""}${o.rec!=="none"?"has-until":""}" id="eventRepeatGrid"><label class="fl ${singleOccurrence?"hide":""}"><select id="f_rec" aria-label="Повтор" ${singleOccurrence?"disabled":""}>${opt([["none","Не повторяется"],["day","Каждый день"],["week","Каждую неделю"],["biweek","Раз в 2 недели"],["month","Каждый месяц"],["year","Каждый год"]],o.rec)}</select></label><button type="button" class="event-type-pill event-holiday-toggle ${o.k==="holiday"?"on":""}" data-event-holiday style="--event-color:${ET.holiday.c}" aria-pressed="${o.k==="holiday"}"><span class="i" aria-hidden="true">celebration</span>Праздник</button><label class="fl ${singleOccurrence||o.rec==="none"?"hide":""}" id="eventRepeatUntil">Повторять до<input type="date" id="f_until" value="${o.until}"></label></div>
 <div class="wds ${o.rec==="week"||o.rec==="biweek"?"":"hide"}" id="wdbox">${DN.map((n,i)=>`<label><input type="checkbox" class="wdc" value="${i+1}" ${wd.includes(i+1)?"checked":""}>${n}</label>`).join("")}</div>
 ${singleOccurrence?`<div class="sub2">Изменится только выбранное вхождение. Остальные повторения сохранятся.</div>`:x&&o.rec!=="none"?`<div class="sub2">Изменения применятся ко всей серии.</div>`:""}
-<label class="fl event-location-field">Место<input id="f_p" value="${esc(o.p)}" placeholder="Добавить место"></label>
+<label class="fl event-location-field"><input id="f_p" value="${esc(o.p)}" placeholder="Добавить место" aria-label="Место"></label>
 <div class="event-color-description-row"><div class="event-color-field"><div class="event-color-title">Цвет мероприятия</div><div class="event-color-options" role="radiogroup" aria-label="Цвет мероприятия">${EVENT_PALETTE.map(color=>`<button type="button" class="event-color-option ${selectedEventColor===color?"on":""}" data-event-color="${color}" style="--event-color:${color}" role="radio" aria-checked="${selectedEventColor===color}" aria-label="Цвет ${color}" title="${color}"><span class="i" aria-hidden="true">check</span></button>`).join("")}</div></div><input type="hidden" id="f_eventColor" value="${selectedEventColor}">
 <label class="fl event-description-field">Описание<textarea id="f_desc" placeholder="Заметки по желанию">${esc(o.desc)}</textarea></label></div>
 <div class="act"><button class="btn n o" data-close>Отмена</button><button class="btn n" data-savee="${x?x.id:""}" data-event-edit-scope="${editContext?.scope||""}" data-event-occurrence="${editContext?.occurrence||""}">Сохранить</button></div>`)}
@@ -3580,7 +3711,7 @@ function completeTaskWithCat(x,anchor,opts={}){
 }
 
 function spawnMiniConfetti(anchor){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let r;if(anchor&&anchor.getBoundingClientRect)r=anchor.getBoundingClientRect();else return;const burst=document.createElement("span");burst.className="mini-confetti-burst";burst.style.left=(r.left+r.width/2)+"px";burst.style.top=(r.top+r.height/2)+"px";burst.innerHTML=Array.from({length:7},(_,i)=>`<i style="--h:${[25,48,145,178,205,285,340][i]} ;--dx:${Math.round(Math.cos(i*Math.PI*2/7)*28)}px;--dy:${Math.round(Math.sin(i*Math.PI*2/7)*25)}px;--r:${i*51}deg"></i>`).join("");document.body.appendChild(burst);setTimeout(()=>burst.remove(),850)}
-function addCozyCatWidget(){const target=$("focus");if(!target||target.querySelector("[data-cat-piano]"))return;target.insertAdjacentHTML("beforeend",`<div class="cozy-cat-piano" data-cat-piano role="group" aria-label="Мяу-пауза"><span class="cozy-cat-scene" aria-hidden="true"><span class="cozy-piano"><span class="cozy-piano-top"></span><span class="cozy-piano-keys"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span class="cozy-cat-pianist">🐈‍⬛<span class="cozy-cat-paw">🐾</span></span></span><span class="cozy-cat-copy"><b>Мяу-пауза</b><small>Котик играет, ты выдыхаешь</small></span><span class="cozy-music-actions" aria-label="Музыкальные сервисы"><a class="cozy-music-link" href="https://youtube.com/playlist?list=PLXbG_nz8mir8&amp;si=NflTdYCQgqPvzxQI" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8z"/><path fill="#fff" d="M9.6 8.5v7l6.2-3.5z"/></svg></a><a class="cozy-music-link" href="https://open.spotify.com/playlist/7n1FyhUdXXtWeuDTu5L3QP?si=LvUSliHpSOmODQN-NXdVHg&amp;utm_source=copy-link&amp;pi=BLF9iPSFTB-Jt&amp;sci=spotify%3Acard-config%3A3p3Jp74tE6edBytB99R4vn" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5" fill="#1DB954"/><path d="M5.5 9.2c4.1-1.2 8.8-.8 12.7 1.2M6.6 12.1c3.3-.9 6.6-.5 9.6 1M7.6 14.9c2.4-.6 4.7-.3 6.6.7" fill="none" stroke="#10251A" stroke-width="1.65" stroke-linecap="round"/></svg></a></span></div>`)}
+function addCozyCatWidget(){const target=$("focus");if(!target||target.querySelector("[data-cat-piano]"))return;target.insertAdjacentHTML("beforeend",`<div class="cozy-cat-piano" data-cat-piano role="group" aria-label="Мяу-пауза"><span class="cozy-cat-scene m3e-meow-wrap" aria-hidden="true"><svg class="m3e-meow-svg" viewBox="0 0 64 56" width="56" height="48" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="m3e-cat-tail" d="M47 41c7 0 11-5 10-10-1-4-4-5-6-3" stroke="#86ecc9" stroke-width="4.5" stroke-linecap="round"/><rect x="14" y="25" width="34" height="23" rx="11.5" fill="#2d453b"/><g class="m3e-cat-head"><path d="M18 24l-2-11 10 6h12l10-6-2 11z" fill="#86ecc9"/><rect x="16" y="16" width="30" height="21" rx="10.5" fill="#86ecc9"/><circle cx="25.5" cy="26" r="2.2" fill="#00382a"/><circle cx="36.5" cy="26" r="2.2" fill="#00382a"/><path d="M29 29.5h4l-2 2.2z" fill="#00382a"/></g><path class="m3e-cat-note" d="M51 12v-7l6-1.5v7" stroke="#a5cde4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle class="m3e-cat-note" cx="49.5" cy="12.5" r="2" fill="#a5cde4"/></svg></span><span class="cozy-cat-copy"><b>Мяу-пауза</b><small>Котик играет, ты выдыхаешь</small></span><span class="cozy-music-actions" aria-label="Музыкальные сервисы"><a class="cozy-music-link" href="https://youtube.com/playlist?list=PLXbG_nz8mir8&amp;si=NflTdYCQgqPvzxQI" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8z"/><path fill="#fff" d="M9.6 8.5v7l6.2-3.5z"/></svg></a><a class="cozy-music-link" href="https://open.spotify.com/playlist/7n1FyhUdXXtWeuDTu5L3QP?si=LvUSliHpSOmODQN-NXdVHg&amp;utm_source=copy-link&amp;pi=BLF9iPSFTB-Jt&amp;sci=spotify%3Acard-config%3A3p3Jp74tE6edBytB99R4vn" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5" fill="#1DB954"/><path d="M5.5 9.2c4.1-1.2 8.8-.8 12.7 1.2M6.6 12.1c3.3-.9 6.6-.5 9.6 1M7.6 14.9c2.4-.6 4.7-.3 6.6.7" fill="none" stroke="#10251A" stroke-width="1.65" stroke-linecap="round"/></svg></a></span></div>`)}
 function renderFocus(){H=normalizeHabits(H);const hp=H.reduce((a,h)=>a+Math.min(habitWeekCount(h),h.goal),0),hg=H.reduce((a,h)=>a+h.goal,0);
 const wt=T.filter(x=>taskHasDate(x)&&isoWeekKey(pd(taskPlanDate(x)||taskDeadlineDate(x)))===isoWeekKey(today)),wd2=wt.filter(x=>x.s==="done").length,tot=hg+wt.length,dn=hp+wd2,pc=tot?Math.round(dn/tot*100):0;
 const moodIndex=pc>=100?5:Math.floor(pc/20),baseEm=["😖","😕","😐","🙂","😄","🥳"][moodIndex],em=SET.festival==="halloween"?"🎃":SET.festival==="christmas"?"🎅":baseEm,L=loadOf(WK),l=lvl(L.v);$("wkc").className="card c4 l"+l;
@@ -3599,7 +3730,7 @@ function renderBoard(el,bk){
 el=el||"board";if(el==="board"&&HOME_VW==="list"){renderHomeList();return}if(el==="board")$("board").classList.remove("is-list");const q=$("q").value.trim().toLowerCase();
 const wk=el==="board",ms=ds(mon),su=ds(addD(mon,6)),cols=COLS.filter(c=>c[0]!=="wait"&&c[0]!=="done");
 const taskCols=cols.map(([k,n,ic])=>{const l=T.filter(x=>x.s!=="done"&&(x.s===k||(k==="todo"&&x.s==="wait"))&&(!bk||bk==="all"||x.b===bk)&&(!wk||(taskInHomeWeek(x,ms,su)))&&matchesTaskQuery(x,q));
-return `<div class="col" data-s="${k}"><div class="ch"><span class="i f" style="color:var(--p);font-size:20px">${ic}</span>${n}<span>${l.length}</span></div>${l.map(x=>`<div class="tk" draggable="true" data-id="${x.id}" data-ot="${x.id}" style="--c:${BL[x.b]?.c||"var(--p)"}"><div class="t">${esc(x.t)}</div><div class="m"><span>${esc(BL[x.b]?.n||"")}</span>${taskDateBadge(x)}<span class="chip pr${priority(x)}">${PN[x.p]}</span><span>${x.h} ч</span>${(x.attachments||[]).length?`<span title="Вложений: ${x.attachments.length}"><span class="i" style="font-size:15px">attach_file</span> ${x.attachments.length}</span>`:""}</div>${subtaskMarkup(x,3)}</div>`).join("")||`<div class="empty-cat"><span class="empty-cat-face">🐈‍⬛</span><span>${k==="todo"?"Здесь пока тихо. Котик рядом, когда появится первый шаг.":"В работе пока спокойно. Можно выдохнуть."}</span></div>`}</div>`}).join("");
+return `<div class="col" data-s="${k}"><div class="ch"><span class="i f" style="color:var(--p);font-size:20px">${ic}</span>${n}<span>${l.length}</span></div>${l.map(x=>`<div class="tk" draggable="true" data-id="${x.id}" data-ot="${x.id}" style="--c:${BL[x.b]?.c||"var(--p)"}"><div class="m task-top-pills"><span>${esc(BL[x.b]?.n||"")}</span>${priorityFlagChip(x)}${hourBadgeChip(x)}${taskDateBadge(x)}</div><div class="t">${esc(x.t)}</div><div class="m">${(x.attachments||[]).length?`<span title="Вложений: ${x.attachments.length}"><span class="i" style="font-size:15px">attach_file</span> ${x.attachments.length}</span>`:""}</div>${subtaskMarkup(x,3)}</div>`).join("")||`<div class="empty-cat"><span class="empty-cat-face">🐈‍⬛</span><span>${k==="todo"?"Здесь пока тихо. Котик рядом, когда появится первый шаг.":"В работе пока спокойно. Можно выдохнуть."}</span></div>`}</div>`}).join("");
 const moveRail=wk?`<div class="col mv" data-s="move" title="Перетащи сюда задачу, чтобы перенести срок"><span class="i side-rail-icon" aria-hidden="true">event_repeat</span><span class="side-rail-label">Перенести</span><small class="side-rail-sub">+ срок</small></div>`:"";
 const completeRail=wk?`<div class="col complete-drop" data-s="done" data-open-archive="1" role="button" tabindex="0" aria-label="Открыть архив выполненных задач" title="Нажми, чтобы открыть архив, или перетащи сюда задачу, чтобы завершить её"><span class="i side-rail-icon" aria-hidden="true">check_circle</span><span class="side-rail-label">Выполнено</span><span class="rail-count">${T.filter(x=>x.s==="done").length}</span><div class="rail-cat">🐈‍⬛<small>заберу!</small></div><span class="archive-open-hint">Архив <span class="i">arrow_forward</span></span></div>`:"";
 $(el).innerHTML=wk?moveRail+taskCols+completeRail:taskCols}
@@ -3611,7 +3742,7 @@ h=h.replace(/<\/div>$/g,'<button type="button" class="ib tasks-add-plus" data-ad
 
 if(VW==="board")h+=`<div class="board" id="bboard"></div>`;
 else{const g={};orderedBlockEntries().forEach(([blockId,block])=>{l.filter(x=>x.b===blockId).forEach(x=>{const k=(allBlocks?(block?.n||"Блок")+" · ":"")+(x.sub||"Без проекта");(g[k]=g[k]||[]).push(x)})});
-h+=Object.entries(g).map(([n,a])=>`<div class="sg"><h4>${esc(n)}<span class="chip">${a.length} активных</span><button type="button" class="group-add" data-addt-context="${a[0].b}" data-addsub-context="${encodeURIComponent(a[0].sub||"")}" aria-label="Добавить задачу в ${esc(n)}"><span class="i">add</span></button></h4>${a.sort((p,q)=>taskSortDate(p).localeCompare(taskSortDate(q))).map(x=>`<div class="row" data-ot="${x.id}"><span class="i f" data-cy="${x.id}" title="Изменить этап задачи" style="color:${x.s==="doing"?"var(--p)":"var(--tx2)"}">${SC(x.s)?.[2]||"radio_button_unchecked"}</span><span class="nm">${esc(x.t)}<small>${SC(x.s)?.[1]||"Запланировано"} ${taskPlanDate(x)?"план "+fmt(pd(taskPlanDate(x)),{day:"numeric",month:"short"}):taskDeadlineDate(x)?"дедлайн "+fmt(pd(taskDeadlineDate(x)),{day:"numeric",month:"short"}):"без даты"} · ${x.h} ч</small></span><span class="chip pr${priority(x)}">${PN[x.p]}</span>${taskDateBadge(x)}</div>${subtaskMarkup(x,2)}`).join("")}</div>`).join("")||`<div class="card empty-cat"><span class="empty-cat-face">🐈‍⬛</span><span>Задач пока нет. Котик составит компанию, пока ты выбираешь первый маленький шаг.</span></div>`}
+h+=Object.entries(g).map(([n,a])=>`<div class="sg"><h4><span class="sg-title">${esc(n)}</span><span class="sg-right"><span class="chip task-count-pill">${taskCountLabel(a.length)}</span><button type="button" class="group-add" data-addt-context="${a[0].b}" data-addsub-context="${encodeURIComponent(a[0].sub||"")}" aria-label="Добавить задачу в ${esc(n)}"><span class="i">add</span></button></span></h4>${a.sort((p,q)=>taskSortDate(p).localeCompare(taskSortDate(q))).map(x=>`<div class="row task-list-row" data-ot="${x.id}"><span class="i f" data-cy="${x.id}" title="Изменить этап задачи" style="color:${x.s==="doing"?"var(--p)":"var(--tx2)"}">${SC(x.s)?.[2]||"radio_button_unchecked"}</span><div class="task-row-body"><div class="task-row-chips">${priorityFlagChip(x)}${hourBadgeChip(x)}${taskDateBadge(x)}</div><span class="nm">${esc(x.t)}<small>${SC(x.s)?.[1]||"Запланировано"} ${taskPlanDate(x)?"план "+fmt(pd(taskPlanDate(x)),{day:"numeric",month:"short"}):taskDeadlineDate(x)?"дедлайн "+fmt(pd(taskDeadlineDate(x)),{day:"numeric",month:"short"}):"без даты"}</small></span></div></div>${subtaskMarkup(x,2)}`).join("")}</div>`).join("")||`<div class="card empty-cat"><span class="empty-cat-face">🐈‍⬛</span><span>Задач пока нет. Котик составит компанию, пока ты выбираешь первый маленький шаг.</span></div>`}
 const recentArchive=archived.slice(0,3);
 h+=`<section class="card c12 archive-card"><div class="archive-head"><div><h2><span class="i f">inventory_2</span> Архив</h2></div><span class="archive-count">${archived.length}</span></div>${recentArchive.length?`<div class="archive-list">${recentArchive.map(archiveRowMarkup).join("")}</div>${archived.length>3?`<div class="archive-more-wrap"><button type="button" class="btn n o archive-more" data-open-archive="1"><span class="i">more_horiz</span> Ещё · ${archived.length-3}<span class="i">arrow_forward</span></button></div>`:""}`:`<div class="archive-empty"><span class="cat-face">🐈‍⬛</span><span>Пока пусто — я тут приглядываю за твоими будущими победами.</span><button type="button" class="cyber-cat-button" data-cat-talk><span class="cat-face">🐾</span> Спросить котика</button></div>`}</section>`;
 $("pg-tasks").innerHTML=h;if(VW==="board")renderBoard("bboard",BK);document.dispatchEvent(new Event("ww:tasks-rendered"))
