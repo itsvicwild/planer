@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F1kEXQh8imEF9umTuCd61Nw2nCAijcvPyRqPRkfLCGM=' 'sha256-H+76nYkfW4YPJgl2ictrDCDSLTAJWt9WuR+kxZxaA/w=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9YipBk7ehiQuyl7d0yE8RWNOAd8+0ics+zPZO+GdM+o=' 'sha256-H+76nYkfW4YPJgl2ictrDCDSLTAJWt9WuR+kxZxaA/w=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -2872,6 +2872,114 @@ button[aria-busy="true"]::before{
 @media (prefers-reduced-motion:reduce){
   .m3e-cat-paw-l,.m3e-cat-paw-r,.ww-cal-title-fade{animation:none!important}
 }
+
+/* === Material 3 Expressive Final Polish — Buttons, 16-Color Picker, Dynamic Mobile Bars, Settings, Smart user-select === */
+
+/* Task 2: Unified flat M3 pill buttons across ALL modals/menus/sheets */
+.md .act .btn,
+.task-view-actions .btn{
+  border-radius:var(--m3-r-full)!important;
+  min-height:44px!important;
+  padding:0 18px!important;
+  border:0!important;
+  box-shadow:none!important;
+  font-weight:580!important;
+  gap:6px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.md .act .btn.d,.task-view-actions .btn.d{background:var(--errc)!important;color:var(--onerrc)!important}
+.md .act .btn.o,.task-view-actions .btn.o{background:var(--secc)!important;color:var(--onsecc)!important}
+.md .act .btn[data-close],.task-view-actions .btn[data-close]{background:var(--s3)!important;color:var(--tx)!important}
+.md .act .btn:not(.o):not(.d):not(.t):not([data-close]){background:var(--pc)!important;color:var(--onpc)!important}
+@media (max-width:720px){
+  .md .act .btn,.task-view-actions .btn{min-height:48px!important}
+}
+
+/* Task 3: Unified flat 16-color Google Calendar swatch grid */
+.event-color-options,.block-color-options,.habit-color-options{
+  display:grid!important;
+  grid-template-columns:repeat(8,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+.event-color-option,.block-color-option,.habit-color-option{
+  width:28px!important;
+  height:28px!important;
+  border-radius:50%!important;
+  border:2px solid transparent!important;
+  box-shadow:none!important;
+  transition:transform var(--m3-dur-spatial-fast) var(--m3-spatial-fast)!important;
+}
+.event-color-option.on,.block-color-option.on,.habit-color-option.on{
+  border-color:var(--tx)!important;
+  transform:scale(1.12)!important;
+}
+
+/* Task 5: Dynamic mobile height for "Загруженность по неделям, часы" (#bars) */
+@media (max-width:720px){
+  #pg-home > .card.c12:has(#bars) .bars,
+  #bars{
+    height:auto!important;
+    min-height:76px!important;
+    padding-top:24px!important;
+    padding-bottom:4px!important;
+    align-items:flex-end!important;
+  }
+}
+
+/* Task 6: Settings (#pg-set) equal-sized edit/delete icon buttons & remove extra divider after "Язык интерфейса" */
+#pg-set .settings-language-row{
+  border-bottom:0!important;
+}
+#pg-set [data-editblock],
+#pg-set [data-delblock],
+#pg-set [data-edithabit],
+#pg-set [data-delhabit],
+#pg-set .block-admin-row .ib,
+#pg-set .habit-admin-row .ib,
+#pg-set .settings-row-actions .ib{
+  width:38px!important;
+  height:38px!important;
+  min-width:38px!important;
+  min-height:38px!important;
+  padding:0!important;
+  display:inline-grid!important;
+  place-items:center!important;
+  border-radius:50%!important;
+  border:0!important;
+  background:var(--s2)!important;
+  flex:none!important;
+}
+#pg-set [data-editblock] .i,
+#pg-set [data-delblock] .i,
+#pg-set [data-edithabit] .i,
+#pg-set [data-delhabit] .i,
+#pg-set .block-admin-row .ib .i,
+#pg-set .habit-admin-row .ib .i{
+  font-size:18px!important;
+  line-height:1!important;
+}
+#pg-set [data-delblock],
+#pg-set [data-delhabit]{
+  background:var(--errc)!important;
+  color:var(--onerrc)!important;
+}
+
+/* Task 7: Smart user-select rules (protect chrome, preserve selectable content) */
+.rail,.ni,.btn,.bt,.bt2,.ib,.fab,.mobile-fab,.mobile-quick-option,.chip,.seg,.card h2,.cn,.wk-h,.sg > h4,.locale-switch,button,[role="tab"]{
+  user-select:none;
+  -webkit-user-select:none;
+}
+input,textarea,[contenteditable="true"],.t,.nm,.dr > div,.ev .ttl,.oc-title,p,small{
+  user-select:text;
+  -webkit-user-select:text;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .event-color-option,.block-color-option,.habit-color-option{transition:none!important}
+  .event-color-option.on,.block-color-option.on,.habit-color-option.on{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -2987,8 +3095,9 @@ function makeLibraryShelvesFromBlocks(source){
 function makeDefaultLibraryShelves(){return [{id:"study",title:"Учёба",color:"#8ab4f8",order:0,systemDefault:true,updatedAt:DEFAULT_BLOCK_STAMP},{id:"work",title:"Работа",color:"#ffb68a",order:1000,systemDefault:true,updatedAt:DEFAULT_BLOCK_STAMP}]}
 const COLS=[["todo","Запланировано","radio_button_unchecked"],["doing","В работе","play_circle"],["wait","Ждёт","hourglass_top"],["done","Готово","check_circle"]];
 const ET={work:{n:"Мероприятие",c:"#8ab4f8"},holiday:{n:"Праздник",c:"#ffb3c7"}};
-const BLOCK_PALETTE=["#6750A4","#006A60","#0061A4","#7D5260","#386A20","#984061","#8C5000","#4F6354","#005B5B","#65558F","#3F5F90","#805600","#B3261E","#49454F","#005E7C","#8E4585"];
-const EVENT_PALETTE=["#8ab4f8","#c6a8ff","#ffb3c7","#ffb68a","#6750A4","#006A60","#0061A4","#7D5260","#386A20","#984061","#8C5000","#4F6354","#005B5B","#65558F","#3F5F90","#B3261E"];
+const GCAL_PALETTE=["#7986CB","#33B679","#8E24AA","#E67C73","#F6BF26","#F4511E","#039BE5","#616161","#3F51B5","#0B8043","#D50000","#D81B60","#F09300","#C0CA33","#009688","#A79B8E"];
+const BLOCK_PALETTE=GCAL_PALETTE;
+const EVENT_PALETTE=GCAL_PALETTE;
 const eventColor=e=>cssColor(e?.c,ET[e?.k]?.c||ET.work.c),eventTextColor=e=>{const hex=eventColor(e).slice(1),ch=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255),lin=v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2),lum=.2126*lin(ch[0])+.7152*lin(ch[1])+.0722*lin(ch[2]),dark=[16,21,20].map(v=>lin(v/255)),darkLum=.2126*lin(dark[0])+.7152*lin(dark[1])+.0722*lin(dark[2]),whiteContrast=1.05/(lum+.05),darkContrast=(lum+.05)/(darkLum+.05);return whiteContrast>=darkContrast?"#ffffff":"#101514"};
 let SELECTED_BLOCK_COLOR=BLOCK_PALETTE[0];
 const PN=["","Высокий","Средний","Низкий"],SC=s=>COLS.find(c=>c[0]===s),DN=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
@@ -3920,7 +4029,7 @@ function renderBars(){
 }
 let PG="home",BK="all",VW="list",HOME_VW=window.matchMedia("(max-width:720px)").matches?"list":"board",CM=new Date(today.getFullYear(),today.getMonth(),1),HABIT_ANIMATING_ID=null,APP_NAV_READY=false,APP_NAV_REPLAY=false,APP_NAV_SEQUENCE=0,WEEKLY_LOAD_SELECTED_INDEX=null;
 let CV="week",CW=mon,DS0=7;const HH=48,pad2=n=>String(n).padStart(2,"0");
-function calTop(em,title){const wk=CV==="week";return `<div class="cn"><h3>${em} ${title}</h3><div class="seg" style="margin:0 8px 0 0"><button data-cv="month" class="${wk?"":"on"}">Месяц</button><button data-cv="week" class="${wk?"on":""}">Неделя</button></div><button class="ib" data-mv="-1" title="Раньше"><span class="i">chevron_left</span></button><button class="ib" data-mv="0" title="Сегодня"><span class="i">today</span></button><button class="ib" data-mv="1" title="Позже"><span class="i">chevron_right</span></button><button type="button" class="ib cal-add-plus" data-cal-add title="Добавить мероприятие" aria-label="Добавить мероприятие"><span class="i">add</span></button></div>`}
+function calTop(em,title){const wk=CV==="week";return `<div class="cn"><h3>${em} ${title}</h3><div class="seg" style="margin:0 8px 0 0"><button data-cv="month" class="${wk?"":"on"}">${SET?.locale==="en"?"Month":"Месяц"}</button><button data-cv="week" class="${wk?"on":""}">${SET?.locale==="en"?"Week":"Неделя"}</button></div><button class="ib" data-mv="-1" title="${SET?.locale==="en"?"Previous":"Раньше"}"><span class="i">chevron_left</span></button><button class="ib" data-mv="0" title="Сегодня"><span class="i">today</span></button><button class="ib" data-mv="1" title="${SET?.locale==="en"?"Next":"Позже"}"><span class="i">chevron_right</span></button><button type="button" class="ib cal-add-plus" data-cal-add title="Добавить мероприятие" aria-label="Добавить мероприятие"><span class="i">add</span></button></div>`}
 const tkChip=(x,k)=>`<div class="ci tk2 ${x.s==="done"?"dn":""}" data-ot="${x.id}" style="--c:${BL[x.b]?.c||"var(--p)"}" title="${esc(x.t)} · ${taskDeadlineDate(x)?"дедлайн "+taskDeadlineDate(x):"план "+taskPlanDate(x)}">${taskDeadlineDate(x)===k&&taskPlanDate(x)!==k?"⌛":"⚑"} ${esc(x.t)}</div>`;
 function allDaySpanSegments(startDate,endDate){
  const startKey=typeof startDate==="string"?startDate:ds(startDate),endKey=typeof endDate==="string"?endDate:ds(endDate),seen=new Map();
@@ -5022,7 +5131,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 </script>
 <script src="./ai-mode.js?rev=7" integrity="sha256-2i9sc/C7fE3uO7rq2wNTGu+0JBhJUTakwDpQxuQHw6c=" crossorigin="anonymous"></script>
 <script src="./ics-import.js?rev=6" integrity="sha256-vKG84kzC8c6eRTVEwhvK2lfGotwfo7dGs/BpF5hfjmI=" crossorigin="anonymous"></script>
-<script src="./calendar-mobile-polish.js?rev=4.0.36" integrity="sha256-zShoiCOhXi4HvhmuW8Dw25Xh4tZxml8hvexEZGTLsQs=" crossorigin="anonymous"></script>
+<script src="./calendar-mobile-polish.js?rev=4.0.37" integrity="sha256-UXL+QxIWIj2mOi+LmAFy3znhcfR6U9aARlPMEE8ffpI=" crossorigin="anonymous"></script>
 <script src="./calendar-week-number.js?rev=5" integrity="sha256-2NYLbDqwNIDmmcHbjzJlazZjDeT7R0askqF8lrPS+HA=" crossorigin="anonymous"></script>
 </body>
 </html>

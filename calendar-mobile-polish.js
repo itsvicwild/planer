@@ -83,7 +83,7 @@
       m = Math.max(0, Math.min(1425, m));
       const time = n => String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
       tip.textContent = dateLabel(c.dataset.col) + " · " + time(m);
-    } else tip.textContent = "Перемести на нужный день";
+    } else tip.textContent = document.documentElement.lang === "en" ? "Move to target day" : "Перемести на нужный день";
     tip.style.display = "block"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px";
   }, true);
 
@@ -215,7 +215,7 @@
     if(headerEl){
       s.headerEl=headerEl;
       const previewHeader=preview.querySelector(".cn");
-      if(previewHeader){s.nextHeaderTitle=previewHeader.querySelector("h2,.ct,b")?.innerHTML||"";previewHeader.remove();}
+      if(previewHeader){s.nextHeaderTitle=previewHeader.querySelector("h3,h2,.ct,b")?.innerHTML||"";previewHeader.remove();}
       const nodesToMove=Array.from(s.root.childNodes).filter(n=>n!==headerEl);
       nodesToMove.forEach(n=>current.appendChild(n));
     }else{
@@ -259,7 +259,7 @@
           s.root.style.touchAction=s.saved.touchAction;s.root.style.minHeight=s.saved.minHeight;
           s.root.appendChild(content);
           if(s.headerEl){
-            const titleEl=s.headerEl.querySelector("h2,.ct,b");
+            const titleEl=s.headerEl.querySelector("h3,h2,.ct,b");
             if(titleEl&&s.nextHeaderTitle){
               titleEl.innerHTML=s.nextHeaderTitle;
               titleEl.classList.remove("ww-cal-title-fade");
