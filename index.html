@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NCUXDhTxx/dye0ZIWeZaklmuwAvcK18SF6N2Q4pgL20=' 'sha256-H+76nYkfW4YPJgl2ictrDCDSLTAJWt9WuR+kxZxaA/w=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wxcq2guVbISZVCrwg17q/XnFujrgwFf8dSFCH6Aqz8E=' 'sha256-H+76nYkfW4YPJgl2ictrDCDSLTAJWt9WuR+kxZxaA/w=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -2771,6 +2771,108 @@ button[aria-busy="true"]::before{
 @media (prefers-reduced-motion:reduce){
   .m3e-cat-head,.m3e-cat-tail,.m3e-cat-note{animation:none!important}
 }
+
+/* === Material 3 Expressive v8 — Final Polish (Items 1–5; Calendar Untouched) === */
+
+/* Item 1: Brighter, bolder expressive cat SVG animations */
+.m3e-meow-wrap{width:68px!important;height:56px!important}
+.m3e-cat-eyes{transform-origin:34px 27px;animation:m3eCatBlink 4.6s ease-in-out infinite}
+@keyframes m3eCatBlink{
+  0%,92%,100%{transform:scaleY(1)}
+  96%{transform:scaleY(0.1)}
+}
+
+/* Item 2: Task detail modal top pills row with priority IN WORDS + hours */
+.task-view-tags{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:6px!important;
+}
+.chip.task-view-prio{
+  font-size:12px!important;
+  font-weight:600!important;
+  padding:4px 10px!important;
+  border-radius:var(--m3-r-full)!important;
+}
+
+/* Item 3: Tasks list side chips (clean right-aligned, no Xh on cards) */
+.task-list-row{
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+}
+.task-list-row .nm{
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+.task-side-chips{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:5px!important;
+  flex:none!important;
+  margin-inline-start:auto!important;
+}
+.task-board-meta{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:5px!important;
+  margin-top:6px!important;
+}
+
+/* Item 4: Settings (#pg-set) visual & mobile UX polish */
+#pg-set .card{
+  border-radius:var(--m3-r-xl)!important;
+  background:var(--s1)!important;
+  border:0!important;
+}
+#pg-set .sr{
+  border-bottom:1px solid rgba(255,255,255,.06)!important;
+  gap:12px!important;
+}
+#pg-set .sr:last-child{border-bottom:0!important}
+#pg-set .bt2,#pg-set .btn{
+  border-radius:var(--m3-r-full)!important;
+}
+@media (max-width:720px){
+  #pg-set .sr{
+    flex-wrap:wrap!important;
+    align-items:center!important;
+  }
+  #pg-set .bt2,#pg-set .btn{
+    min-height:44px!important;
+  }
+  #pg-set .profile-action-stack{
+    width:100%!important;
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:8px!important;
+  }
+}
+
+/* Item 5: Completely hide Home → Tasks overscroll hint at rest */
+.home-edge-jump-hint{
+  opacity:0!important;
+  max-height:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+  transition:opacity .2s var(--m3-effect-fast),max-height .2s var(--m3-effect-fast),transform .2s var(--m3-effect-fast)!important;
+}
+.home-edge-jump-hint.is-pulling{
+  max-height:56px!important;
+  min-height:44px!important;
+  padding:8px 12px!important;
+  margin-top:6px!important;
+  transition:none!important;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .m3e-cat-eyes{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -3474,13 +3576,11 @@ function showT(id){const x=T.find(y=>String(y.id)===String(id));if(!x)return;
  +action("delete",`data-delt="${esc(x.id)}"`,en?"Delete task":"Удалить задачу","d")
  +action("edit",`data-edt="${esc(x.id)}"`,en?"Edit task":"Редактировать задачу","o")
  +action("close",'data-close',en?"Close":"Закрыть");
- openM(`<div class="task-view-tags"><span class="chip" style="background:${cssColor(block.c)};color:#101514">${esc(block.n)}</span>${x.sub?`<span class="chip task-view-subchip">${esc(x.sub)}</span>`:""}</div><h3 style="margin-top:10px">${esc(x.t)}</h3>`
+ openM(`<div class="task-view-tags"><span class="chip" style="background:${cssColor(block.c)};color:#101514">${esc(block.n)}</span>${x.sub?`<span class="chip task-view-subchip">${esc(x.sub)}</span>`:""}<span class="chip task-view-prio pr-f${priority(x)}">${PN[priority(x)]}</span>${hourBadgeChip(x)}</div><h3 style="margin-top:10px">${esc(x.t)}</h3>`
  +kv("Статус",SC(x.s)[1])
  +kv("Запланировано на",plan?dlong(pd(plan)):"")
  +kv("Дедлайн",deadline?dlong(pd(deadline))+(x.s==="done"?"":" "+chip(deadline)):"")
  +kv("Плановый период",plan&&deadline?fmt(pd(plan),{day:"numeric",month:"long"})+" — "+fmt(pd(deadline),{day:"numeric",month:"long"}):"")
- +kv("Оценка",x.h!==undefined&&x.h!==null&&Number.isFinite(Number(x.h))?x.h+" ч":"")
- +kv("Важность",`<span class="chip pr${priority(x)}">${PN[x.p]}</span>`)
  +kv("Описание",descriptionMarkup(x.desc))+subtaskMarkup(x,999)+kv("Вложения",attachmentRows(x.attachments||[],false))
  +`<div class="task-view-actions">${actions}</div>`)}
 function showE(id,od){
@@ -3711,7 +3811,7 @@ function completeTaskWithCat(x,anchor,opts={}){
 }
 
 function spawnMiniConfetti(anchor){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let r;if(anchor&&anchor.getBoundingClientRect)r=anchor.getBoundingClientRect();else return;const burst=document.createElement("span");burst.className="mini-confetti-burst";burst.style.left=(r.left+r.width/2)+"px";burst.style.top=(r.top+r.height/2)+"px";burst.innerHTML=Array.from({length:7},(_,i)=>`<i style="--h:${[25,48,145,178,205,285,340][i]} ;--dx:${Math.round(Math.cos(i*Math.PI*2/7)*28)}px;--dy:${Math.round(Math.sin(i*Math.PI*2/7)*25)}px;--r:${i*51}deg"></i>`).join("");document.body.appendChild(burst);setTimeout(()=>burst.remove(),850)}
-function addCozyCatWidget(){const target=$("focus");if(!target||target.querySelector("[data-cat-piano]"))return;target.insertAdjacentHTML("beforeend",`<div class="cozy-cat-piano" data-cat-piano role="group" aria-label="Мяу-пауза"><span class="cozy-cat-scene m3e-meow-wrap" aria-hidden="true"><svg class="m3e-meow-svg" viewBox="0 0 64 56" width="56" height="48" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="m3e-cat-tail" d="M47 41c7 0 11-5 10-10-1-4-4-5-6-3" stroke="#86ecc9" stroke-width="4.5" stroke-linecap="round"/><rect x="14" y="25" width="34" height="23" rx="11.5" fill="#2d453b"/><g class="m3e-cat-head"><path d="M18 24l-2-11 10 6h12l10-6-2 11z" fill="#86ecc9"/><rect x="16" y="16" width="30" height="21" rx="10.5" fill="#86ecc9"/><circle cx="25.5" cy="26" r="2.2" fill="#00382a"/><circle cx="36.5" cy="26" r="2.2" fill="#00382a"/><path d="M29 29.5h4l-2 2.2z" fill="#00382a"/></g><path class="m3e-cat-note" d="M51 12v-7l6-1.5v7" stroke="#a5cde4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle class="m3e-cat-note" cx="49.5" cy="12.5" r="2" fill="#a5cde4"/></svg></span><span class="cozy-cat-copy"><b>Мяу-пауза</b><small>Котик играет, ты выдыхаешь</small></span><span class="cozy-music-actions" aria-label="Музыкальные сервисы"><a class="cozy-music-link" href="https://youtube.com/playlist?list=PLXbG_nz8mir8&amp;si=NflTdYCQgqPvzxQI" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8z"/><path fill="#fff" d="M9.6 8.5v7l6.2-3.5z"/></svg></a><a class="cozy-music-link" href="https://open.spotify.com/playlist/7n1FyhUdXXtWeuDTu5L3QP?si=LvUSliHpSOmODQN-NXdVHg&amp;utm_source=copy-link&amp;pi=BLF9iPSFTB-Jt&amp;sci=spotify%3Acard-config%3A3p3Jp74tE6edBytB99R4vn" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5" fill="#1DB954"/><path d="M5.5 9.2c4.1-1.2 8.8-.8 12.7 1.2M6.6 12.1c3.3-.9 6.6-.5 9.6 1M7.6 14.9c2.4-.6 4.7-.3 6.6.7" fill="none" stroke="#10251A" stroke-width="1.65" stroke-linecap="round"/></svg></a></span></div>`)}
+function addCozyCatWidget(){const target=$("focus");if(!target||target.querySelector("[data-cat-piano]"))return;target.insertAdjacentHTML("beforeend",`<div class="cozy-cat-piano" data-cat-piano role="group" aria-label="Мяу-пауза"><span class="cozy-cat-scene m3e-meow-wrap" aria-hidden="true"><svg class="m3e-meow-svg" viewBox="0 0 72 60" width="64" height="54" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="m3e-cat-tail" d="M50 45c9 0 14-6 12.5-12.5-1-4.5-4.5-6-7-4" stroke="#86ecc9" stroke-width="5.5" stroke-linecap="round"/><rect x="16" y="29" width="36" height="24" rx="12" fill="#4fd9ad"/><rect x="24" y="34" width="20" height="16" rx="8" fill="#d9fff0"/><ellipse cx="23" cy="52" rx="5.5" ry="3.8" fill="#d9fff0"/><ellipse cx="45" cy="52" rx="5.5" ry="3.8" fill="#d9fff0"/><g class="m3e-cat-head"><path d="M16 25l-2.5-14 12.5 7.5h16L54.5 11 52 25z" fill="#86ecc9"/><path d="M18.5 22l-1.5-8.5 8 4.8z" fill="#ff9f9b"/><path d="M49.5 22l1.5-8.5-8 4.8z" fill="#ff9f9b"/><rect x="14" y="15" width="40" height="26" rx="13" fill="#86ecc9"/><circle cx="22.5" cy="31" r="3.6" fill="#ff9f9b" opacity=".75"/><circle cx="45.5" cy="31" r="3.6" fill="#ff9f9b" opacity=".75"/><g class="m3e-cat-eyes"><circle cx="27" cy="27" r="3.2" fill="#0b241d"/><circle cx="28" cy="26" r="1.1" fill="#ffffff"/><circle cx="41" cy="27" r="3.2" fill="#0b241d"/><circle cx="42" cy="26" r="1.1" fill="#ffffff"/></g><path d="M32 31h4l-2 2.4z" fill="#0b241d"/><path d="M31.2 33.8c1 1.4 2.4 1.4 2.8.4.4 1 1.8 1 2.8-.4" stroke="#0b241d" stroke-width="1.6" stroke-linecap="round"/></g><g class="m3e-cat-note"><path d="M58 13V5l7.5-2v8" stroke="#9fd0eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="13.5" r="2.6" fill="#9fd0eb"/><circle cx="63.5" cy="11.5" r="2.6" fill="#9fd0eb"/></g></svg></span><span class="cozy-cat-copy"><b>Мяу-пауза</b><small>Котик играет, ты выдыхаешь</small></span><span class="cozy-music-actions" aria-label="Музыкальные сервисы"><a class="cozy-music-link" href="https://youtube.com/playlist?list=PLXbG_nz8mir8&amp;si=NflTdYCQgqPvzxQI" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8z"/><path fill="#fff" d="M9.6 8.5v7l6.2-3.5z"/></svg></a><a class="cozy-music-link" href="https://open.spotify.com/playlist/7n1FyhUdXXtWeuDTu5L3QP?si=LvUSliHpSOmODQN-NXdVHg&amp;utm_source=copy-link&amp;pi=BLF9iPSFTB-Jt&amp;sci=spotify%3Acard-config%3A3p3Jp74tE6edBytB99R4vn" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5" fill="#1DB954"/><path d="M5.5 9.2c4.1-1.2 8.8-.8 12.7 1.2M6.6 12.1c3.3-.9 6.6-.5 9.6 1M7.6 14.9c2.4-.6 4.7-.3 6.6.7" fill="none" stroke="#10251A" stroke-width="1.65" stroke-linecap="round"/></svg></a></span></div>`)}
 function renderFocus(){H=normalizeHabits(H);const hp=H.reduce((a,h)=>a+Math.min(habitWeekCount(h),h.goal),0),hg=H.reduce((a,h)=>a+h.goal,0);
 const wt=T.filter(x=>taskHasDate(x)&&isoWeekKey(pd(taskPlanDate(x)||taskDeadlineDate(x)))===isoWeekKey(today)),wd2=wt.filter(x=>x.s==="done").length,tot=hg+wt.length,dn=hp+wd2,pc=tot?Math.round(dn/tot*100):0;
 const moodIndex=pc>=100?5:Math.floor(pc/20),baseEm=["😖","😕","😐","🙂","😄","🥳"][moodIndex],em=SET.festival==="halloween"?"🎃":SET.festival==="christmas"?"🎅":baseEm,L=loadOf(WK),l=lvl(L.v);$("wkc").className="card c4 l"+l;
@@ -3730,7 +3830,7 @@ function renderBoard(el,bk){
 el=el||"board";if(el==="board"&&HOME_VW==="list"){renderHomeList();return}if(el==="board")$("board").classList.remove("is-list");const q=$("q").value.trim().toLowerCase();
 const wk=el==="board",ms=ds(mon),su=ds(addD(mon,6)),cols=COLS.filter(c=>c[0]!=="wait"&&c[0]!=="done");
 const taskCols=cols.map(([k,n,ic])=>{const l=T.filter(x=>x.s!=="done"&&(x.s===k||(k==="todo"&&x.s==="wait"))&&(!bk||bk==="all"||x.b===bk)&&(!wk||(taskInHomeWeek(x,ms,su)))&&matchesTaskQuery(x,q));
-return `<div class="col" data-s="${k}"><div class="ch"><span class="i f" style="color:var(--p);font-size:20px">${ic}</span>${n}<span>${l.length}</span></div>${l.map(x=>`<div class="tk" draggable="true" data-id="${x.id}" data-ot="${x.id}" style="--c:${BL[x.b]?.c||"var(--p)"}"><div class="m task-top-pills"><span>${esc(BL[x.b]?.n||"")}</span>${priorityFlagChip(x)}${hourBadgeChip(x)}${taskDateBadge(x)}</div><div class="t">${esc(x.t)}</div><div class="m">${(x.attachments||[]).length?`<span title="Вложений: ${x.attachments.length}"><span class="i" style="font-size:15px">attach_file</span> ${x.attachments.length}</span>`:""}</div>${subtaskMarkup(x,3)}</div>`).join("")||`<div class="empty-cat"><span class="empty-cat-face">🐈‍⬛</span><span>${k==="todo"?"Здесь пока тихо. Котик рядом, когда появится первый шаг.":"В работе пока спокойно. Можно выдохнуть."}</span></div>`}</div>`}).join("");
+return `<div class="col" data-s="${k}"><div class="ch"><span class="i f" style="color:var(--p);font-size:20px">${ic}</span>${n}<span>${l.length}</span></div>${l.map(x=>`<div class="tk" draggable="true" data-id="${x.id}" data-ot="${x.id}" style="--c:${BL[x.b]?.c||"var(--p)"}"><div class="t">${esc(x.t)}</div><div class="m task-board-meta"><span>${esc(BL[x.b]?.n||"")}</span>${taskDateBadge(x)}${priorityFlagChip(x)}${(x.attachments||[]).length?`<span title="Вложений: ${x.attachments.length}"><span class="i" style="font-size:15px">attach_file</span> ${x.attachments.length}</span>`:""}</div>${subtaskMarkup(x,3)}</div>`).join("")||`<div class="empty-cat"><span class="empty-cat-face">🐈‍⬛</span><span>${k==="todo"?"Здесь пока тихо. Котик рядом, когда появится первый шаг.":"В работе пока спокойно. Можно выдохнуть."}</span></div>`}</div>`}).join("");
 const moveRail=wk?`<div class="col mv" data-s="move" title="Перетащи сюда задачу, чтобы перенести срок"><span class="i side-rail-icon" aria-hidden="true">event_repeat</span><span class="side-rail-label">Перенести</span><small class="side-rail-sub">+ срок</small></div>`:"";
 const completeRail=wk?`<div class="col complete-drop" data-s="done" data-open-archive="1" role="button" tabindex="0" aria-label="Открыть архив выполненных задач" title="Нажми, чтобы открыть архив, или перетащи сюда задачу, чтобы завершить её"><span class="i side-rail-icon" aria-hidden="true">check_circle</span><span class="side-rail-label">Выполнено</span><span class="rail-count">${T.filter(x=>x.s==="done").length}</span><div class="rail-cat">🐈‍⬛<small>заберу!</small></div><span class="archive-open-hint">Архив <span class="i">arrow_forward</span></span></div>`:"";
 $(el).innerHTML=wk?moveRail+taskCols+completeRail:taskCols}
@@ -3742,7 +3842,7 @@ h=h.replace(/<\/div>$/g,'<button type="button" class="ib tasks-add-plus" data-ad
 
 if(VW==="board")h+=`<div class="board" id="bboard"></div>`;
 else{const g={};orderedBlockEntries().forEach(([blockId,block])=>{l.filter(x=>x.b===blockId).forEach(x=>{const k=(allBlocks?(block?.n||"Блок")+" · ":"")+(x.sub||"Без проекта");(g[k]=g[k]||[]).push(x)})});
-h+=Object.entries(g).map(([n,a])=>`<div class="sg"><h4><span class="sg-title">${esc(n)}</span><span class="sg-right"><span class="chip task-count-pill">${taskCountLabel(a.length)}</span><button type="button" class="group-add" data-addt-context="${a[0].b}" data-addsub-context="${encodeURIComponent(a[0].sub||"")}" aria-label="Добавить задачу в ${esc(n)}"><span class="i">add</span></button></span></h4>${a.sort((p,q)=>taskSortDate(p).localeCompare(taskSortDate(q))).map(x=>`<div class="row task-list-row" data-ot="${x.id}"><span class="i f" data-cy="${x.id}" title="Изменить этап задачи" style="color:${x.s==="doing"?"var(--p)":"var(--tx2)"}">${SC(x.s)?.[2]||"radio_button_unchecked"}</span><div class="task-row-body"><div class="task-row-chips">${priorityFlagChip(x)}${hourBadgeChip(x)}${taskDateBadge(x)}</div><span class="nm">${esc(x.t)}<small>${SC(x.s)?.[1]||"Запланировано"} ${taskPlanDate(x)?"план "+fmt(pd(taskPlanDate(x)),{day:"numeric",month:"short"}):taskDeadlineDate(x)?"дедлайн "+fmt(pd(taskDeadlineDate(x)),{day:"numeric",month:"short"}):"без даты"}</small></span></div></div>${subtaskMarkup(x,2)}`).join("")}</div>`).join("")||`<div class="card empty-cat"><span class="empty-cat-face">🐈‍⬛</span><span>Задач пока нет. Котик составит компанию, пока ты выбираешь первый маленький шаг.</span></div>`}
+h+=Object.entries(g).map(([n,a])=>`<div class="sg"><h4><span class="sg-title">${esc(n)}</span><span class="sg-right"><span class="chip task-count-pill">${taskCountLabel(a.length)}</span><button type="button" class="group-add" data-addt-context="${a[0].b}" data-addsub-context="${encodeURIComponent(a[0].sub||"")}" aria-label="Добавить задачу в ${esc(n)}"><span class="i">add</span></button></span></h4>${a.sort((p,q)=>taskSortDate(p).localeCompare(taskSortDate(q))).map(x=>`<div class="row task-list-row" data-ot="${x.id}"><span class="i f" data-cy="${x.id}" title="Изменить этап задачи" style="color:${x.s==="doing"?"var(--p)":"var(--tx2)"}">${SC(x.s)?.[2]||"radio_button_unchecked"}</span><span class="nm">${esc(x.t)}<small>${SC(x.s)?.[1]||"Запланировано"} ${taskPlanDate(x)?"план "+fmt(pd(taskPlanDate(x)),{day:"numeric",month:"short"}):taskDeadlineDate(x)?"дедлайн "+fmt(pd(taskDeadlineDate(x)),{day:"numeric",month:"short"}):"без даты"}</small></span><span class="task-side-chips">${priorityFlagChip(x)}${taskDateBadge(x)}</span></div>${subtaskMarkup(x,2)}`).join("")}</div>`).join("")||`<div class="card empty-cat"><span class="empty-cat-face">🐈‍⬛</span><span>Задач пока нет. Котик составит компанию, пока ты выбираешь первый маленький шаг.</span></div>`}
 const recentArchive=archived.slice(0,3);
 h+=`<section class="card c12 archive-card"><div class="archive-head"><div><h2><span class="i f">inventory_2</span> Архив</h2></div><span class="archive-count">${archived.length}</span></div>${recentArchive.length?`<div class="archive-list">${recentArchive.map(archiveRowMarkup).join("")}</div>${archived.length>3?`<div class="archive-more-wrap"><button type="button" class="btn n o archive-more" data-open-archive="1"><span class="i">more_horiz</span> Ещё · ${archived.length-3}<span class="i">arrow_forward</span></button></div>`:""}`:`<div class="archive-empty"><span class="cat-face">🐈‍⬛</span><span>Пока пусто — я тут приглядываю за твоими будущими победами.</span><button type="button" class="cyber-cat-button" data-cat-talk><span class="cat-face">🐾</span> Спросить котика</button></div>`}</section>`;
 $("pg-tasks").innerHTML=h;if(VW==="board")renderBoard("bboard",BK);document.dispatchEvent(new Event("ww:tasks-rendered"))
@@ -4744,7 +4844,8 @@ function initHomeEdgeNavigation(){
   if(!hint)return;
   const arrow=hint.querySelector(".i");
   let gesture=null;
-  const threshold=90;
+  const threshold=180;
+  const revealOffset=35;
   const labels=()=>SET?.locale==="en"?"To tasks":"К задачам";
   const setHintLabel=()=>{hint.querySelector("span").textContent=labels()};
   const resetHint=()=>{
@@ -4754,11 +4855,13 @@ function initHomeEdgeNavigation(){
     if(arrow)arrow.style.transform="";
   };
   const setPullProgress=value=>{
-    const progress=Math.max(0,Math.min(1,value/threshold));
+    const adjusted=Math.max(0,value-revealOffset);
+    const progress=Math.max(0,Math.min(1,adjusted/(threshold-revealOffset)));
+    if(adjusted<=0){resetHint();return}
     hint.classList.add("is-pulling");
-    hint.style.opacity=String(.12+.88*progress);
-    hint.style.transform="translate3d(0,"+(4*(1-progress))+"px,0)";
-    if(arrow)arrow.style.transform="translateX("+(-2+5*progress)+"px)";
+    hint.style.opacity=String(progress);
+    hint.style.transform="translate3d(0,"+(10*(1-progress))+"px,0)";
+    if(arrow)arrow.style.transform="translateX("+(-2+6*progress)+"px)";
   };
   const atBottom=()=>{
     const scroller=document.scrollingElement||document.documentElement;
