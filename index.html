@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zMATF7JIjWqbvuJLxQM6Cnr88YapjyX0zZU2E0YN3Rc=' 'sha256-H+76nYkfW4YPJgl2ictrDCDSLTAJWt9WuR+kxZxaA/w=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F1kEXQh8imEF9umTuCd61Nw2nCAijcvPyRqPRkfLCGM=' 'sha256-H+76nYkfW4YPJgl2ictrDCDSLTAJWt9WuR+kxZxaA/w=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -176,13 +176,6 @@ main{padding:16px 14px calc(114px + env(safe-area-inset-bottom,0px))}.c4{grid-co
 .sth{isolation:isolate}
 .cn{flex-wrap:wrap}.cn h3{min-width:0;overflow-wrap:anywhere}
 
-
-
-
-
-
-
-
 .quick-chip[data-attach-picker="image"] .i,.quick-chip[data-attach-picker="file"] .i{color:var(--p)}
 .attachments-list{display:grid;gap:7px;margin:9px 0 2px}.attachment-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--ol);border-radius:12px;background:var(--s1);min-width:0}.attachment-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--s3);color:var(--p)}.attachment-info{flex:1;min-width:0}.attachment-info b{display:block;font-size:13px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.attachment-info small{display:block;margin-top:3px;color:var(--tx2);font-size:11px;overflow-wrap:anywhere}.attachment-actions{display:flex;gap:4px;align-items:center;flex:none}.attachment-action{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--tx2);cursor:pointer}.attachment-action:hover{background:var(--s4);color:var(--p)}.attachment-action.danger:hover{color:var(--err)}.attachment-note{font-size:11px;color:var(--tx2);margin:7px 0 0}.attachment-local{color:var(--warn)!important}
 .mini-confetti-burst{position:fixed;z-index:80;width:0;height:0;pointer-events:none}.mini-confetti-burst i{position:absolute;left:0;top:0;width:5px;height:8px;border-radius:2px;background:hsl(var(--h),75%,65%);animation:miniConfetti .68s cubic-bezier(.15,.7,.3,1) forwards;transform:translate(-50%,-50%) rotate(var(--r))}
@@ -192,7 +185,6 @@ main{padding:16px 14px calc(114px + env(safe-area-inset-bottom,0px))}.c4{grid-co
 @media(max-width:720px){.attachment-row{align-items:flex-start}.attachment-actions{align-self:center}.wcard{height:62vh;min-height:300px;max-height:calc(100dvh - 215px);padding:0 8px 8px}.wk-h,.ad,.wg{grid-template-columns:26px repeat(7,minmax(0,1fr));min-width:0}.week-title{font-size:20px}}
 @media(max-height:520px){.wcard{height:calc(100dvh - 155px);min-height:170px;max-height:calc(100dvh - 155px)}.wh{padding:1px}.wh b{width:31px;height:31px;line-height:31px;font-size:18px}.wk-h{padding-bottom:2px}.ad{min-height:26px;padding-bottom:3px}.ad>.al{font-size:9px;padding:3px 3px 0 0}.ad>div{gap:1px;padding:0 1px}.ad .ci{font-size:10px;line-height:1.15;padding:1px 3px}.sth .wk-h .wh{font-size:10px}.cn{margin-bottom:7px}.top{margin-bottom:12px}main{padding-top:14px}}
 @media(prefers-reduced-motion:reduce){.mini-confetti-burst{display:none!important}.page.on,.page-enter,.celebrate.on,.celebrate-content{animation:none!important}html{scroll-behavior:auto}}
-
 
 /* Wild Workspace v2.4 — planning dates, Material You palette, compact onboarding and reset polish */
 html{scroll-behavior:smooth}body{transition:background-color .28s ease,color .28s ease}.app{overflow:clip}.rail{z-index:6}.logo{box-shadow:0 6px 18px color-mix(in srgb,var(--p) 20%,transparent);transition:transform .25s ease,box-shadow .25s ease}.logo:hover{transform:translateY(-2px) rotate(-3deg);box-shadow:0 10px 26px color-mix(in srgb,var(--p) 30%,transparent)}.brand-label{font-size:9px;font-weight:700;line-height:1.2;letter-spacing:.025em;text-align:center;max-width:88px;margin-top:-12px;margin-bottom:12px;color:var(--tx2)}.brand-w{font:800 31px/1 "Roboto Flex",sans-serif;letter-spacing:-.12em;transform:translateX(-2px);background:linear-gradient(140deg,var(--p),var(--onpc));background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:0 3px 10px color-mix(in srgb,var(--p) 22%,transparent)}
@@ -214,7 +206,6 @@ button,.btn,.bt,.bt2,.ib,.ni,.row,.ring-clickable,.tk{transition:background-colo
   .wcard{height:calc(100dvh - 145px);min-height:150px;max-height:calc(100dvh - 145px)}
   .wk-h .wh b{width:31px;height:31px;line-height:31px;font-size:18px}
 }
-
 
 /* v2.4 usability pass */
 .home-week-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}.home-week-head h2{margin:0;min-width:0}.home-week-head .seg{flex:none}.home-week-head .seg button{padding:0 14px;height:36px}
@@ -248,8 +239,6 @@ button,.btn,.bt,.bt2,.ib,.ni,.row,.ring-clickable,.tk{transition:background-colo
 }
 @media(prefers-reduced-motion:reduce){.wild-w-particle{display:none!important}.ov.on,.ov.on .md{animation:none!important}}
 
-
-
 .plan-date-chip{gap:7px}.plan-date-chip input[type=date]{width:126px}
 .archive-card{margin-top:18px}.archive-head{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}.archive-head h2{margin-bottom:4px}.archive-head p{color:var(--tx2);font-size:13px;margin:0 0 12px}.archive-count{flex:none;display:grid;place-items:center;min-width:38px;height:38px;border-radius:13px;background:var(--s3);color:var(--tx2);font-weight:700}.archive-list{display:grid;gap:6px}.archive-row{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:14px;background:var(--s1);min-width:0}.archive-row .nm{min-width:0}.archive-row small{display:block;color:var(--tx2);font-size:12px}.archive-check{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:var(--p);color:var(--onp)}.archive-row .bt2{flex:none}.archive-empty{display:flex;align-items:center;gap:12px;color:var(--tx2);padding:18px 8px}.cyber-cat-button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ol);border-radius:999px;background:var(--s3);color:var(--tx);padding:7px 11px;font:500 12px "Roboto Flex",sans-serif;cursor:pointer}.cyber-cat-button:hover{background:var(--s4)}.cat-face{font-size:19px;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--p) 45%,transparent))}.task-sweeping{animation:taskSweepAway .52s cubic-bezier(.3,.7,.2,1) forwards!important;pointer-events:none!important}.cyber-cat-sweep{position:fixed;z-index:95;left:0;top:0;display:flex;align-items:center;gap:2px;pointer-events:none;filter:drop-shadow(0 5px 10px color-mix(in srgb,var(--p) 35%,transparent));animation:catPounce .58s cubic-bezier(.3,.75,.2,1) forwards}.cyber-cat-sweep .cat-body{font-size:34px}.cyber-cat-sweep .cat-paw{font-size:23px;transform:rotate(-24deg);animation:catPaw .18s ease-in-out infinite alternate}.cyber-cat-sweep:after{content:"W W ✦";position:absolute;left:8px;top:-13px;font-size:11px;font-weight:800;color:var(--p);white-space:nowrap;opacity:.9}@keyframes taskSweepAway{0%{opacity:1;transform:translateX(0) scale(1)}100%{opacity:0;transform:translateX(105vw) scale(.96)}}@keyframes catPounce{0%{transform:translateX(-85px) scale(.72);opacity:0}18%{opacity:1}100%{transform:translateX(108vw) scale(1.12);opacity:0}}@keyframes catPaw{from{transform:rotate(-28deg)}to{transform:rotate(16deg)}}.app-about-copy{margin:0;color:var(--tx2);font-size:13px}.app-version{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:var(--s3);font-weight:650;font-size:12px}
 @media(max-width:720px){.plan-date-chip{flex-wrap:wrap;justify-content:flex-start}.plan-date-chip input[type=date]{width:130px}.archive-row{align-items:flex-start;flex-wrap:wrap}.archive-row .nm{flex:1 1 calc(100% - 44px)}.archive-row .bt2{margin-left:34px}.cyber-cat-button{font-size:11px}}
@@ -272,7 +261,6 @@ button,.btn,.bt,.bt2,.ib,.ni,.row,.ring-clickable,.tk{transition:background-colo
 .board.w .col.mv .mvt{writing-mode:vertical-rl;font-size:11px;letter-spacing:.02em;opacity:.95}
 @keyframes catIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}
 .home-week-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.cat-quick{min-height:36px;padding:5px 10px}.cat-quick .cat-face{font-size:17px}.cat-quick-label{font-size:12px}
 .habit-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
 .habit-section-head .sub2{margin:0;min-width:0}.habit-caption{font-size:10px;color:var(--tx2)}
 .habit-add{display:inline-flex;align-items:center;gap:4px;flex:none;border:0;border-radius:10px;padding:5px 8px;background:var(--s3);color:var(--p);font:600 11px "Roboto Flex",sans-serif;cursor:pointer}
@@ -302,12 +290,9 @@ button,.btn,.bt,.bt2,.ib,.ni,.row,.ring-clickable,.tk{transition:background-colo
 @media(max-height:400px){.ov.welcome-overlay .welcome-foot{display:block!important;font-size:8px;line-height:1.15;margin-top:3px}.ov.welcome-overlay .welcome-features small{display:none}}
 @media(prefers-reduced-motion:reduce){.board.w .rail-cat,.mobile-fab{animation:none!important}}
 
-
 .mobile-fab>span{font:350 38px/1 "Roboto Flex",sans-serif;display:block;transform:translateY(-1px)}
 @media(max-width:720px){.habit-item .pips{gap:2px;flex:none}.habit-item .pips b{width:9px;height:6px}}
 
-
-/* Wild Workspace v2.8 legacy styles retained */
 .board.w{grid-template-columns:76px repeat(2,minmax(0,1fr)) 76px}
 .cyber-cat-sweep{z-index:110;gap:8px;padding:6px 10px;min-height:54px;overflow:visible;border:2px solid var(--p);border-radius:18px;background:color-mix(in srgb,var(--s1) 94%,transparent);box-shadow:0 8px 24px rgba(0,0,0,.24),0 0 0 4px color-mix(in srgb,var(--p) 18%,transparent);animation:catPounce .72s cubic-bezier(.25,.72,.18,1) forwards}
 .cyber-cat-sweep .cat-body{display:block;font-size:38px;line-height:1;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
@@ -323,7 +308,6 @@ button,.btn,.bt,.bt2,.ib,.ni,.row,.ring-clickable,.tk{transition:background-colo
 @media(max-width:720px){.board.w{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.board.w .complete-drop,.board.w .col.mv{grid-column:span 1;min-height:95px;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.cyber-cat-sweep .cat-paw{animation:none!important}}
 
-
 /* Long-reaching cyber-cat arm: starts at the right edge and reaches the task before pulling it away. */
 .cyber-cat-sweep{position:fixed!important;z-index:115!important;left:var(--reach-left,0px)!important;right:0!important;top:0;bottom:auto;width:auto;height:66px;display:block!important;overflow:visible!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;pointer-events:none!important;filter:drop-shadow(0 5px 9px rgba(0,0,0,.22));animation:none!important}
 .cyber-cat-sweep .cat-body{position:absolute;right:7px;top:11px;z-index:3;display:block;font-size:40px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28));animation:catNod .26s ease-in-out 2 alternate}
@@ -338,7 +322,6 @@ button,.btn,.bt,.bt2,.ib,.ni,.row,.ring-clickable,.tk{transition:background-colo
 @keyframes catPawReach{0%{transform:translateX(0) rotate(-18deg)}78%{transform:translateX(calc(var(--reach-left) - 100vw + 96px)) rotate(-28deg)}88%{transform:translateX(calc(var(--reach-left) - 100vw + 96px)) rotate(-12deg) scale(1.1)}100%{transform:translateX(calc(var(--reach-left) - 100vw + 96px)) rotate(-18deg) scale(1)}}
 @keyframes catNod{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @media(prefers-reduced-motion:reduce){.cyber-cat-sweep .cat-paw,.cyber-cat-sweep .cat-arm,.cyber-cat-sweep .cat-body{animation:none!important;transform:none!important}.cyber-cat-sweep .cat-paw{left:0}}
-
 
 /* Wild Workspace v2.10 — interaction polish + PWA layout */
 .cloud-account-actions{display:flex;align-items:center;justify-content:flex-start;width:100%;margin:14px 0 10px}
@@ -381,8 +364,6 @@ button,.btn,.bt,.bt2,.ib,.ni,.row,.ring-clickable,.tk{transition:background-colo
 @keyframes catSparkV29{0%,47%,78%,100%{opacity:0;transform:scale(.4) rotate(-20deg)}56%,66%{opacity:1;transform:scale(1.1) rotate(12deg)}}
 @keyframes taskSweepAwayV29{0%{opacity:1;transform:translateX(0) scale(1)}18%{opacity:1;transform:translateX(2vw) scale(.99)}65%{opacity:.88;transform:translateX(72vw) scale(.94)}100%{opacity:0;transform:translateX(108vw) scale(.9)}}
 @media(prefers-reduced-motion:reduce){.cyber-cat-sweep .cat-paw,.cyber-cat-sweep .cat-arm,.cyber-cat-sweep .cat-body,.cyber-cat-sweep:after,.cyber-cat-sweep .cat-spark{animation:none!important;transform:none!important}.task-sweeping{animation:none!important;opacity:0!important}}
-
-
 
 /* v2.11.1 — PWA-first polish: calm, cozy, responsive and recoverable */
 html,body{max-width:100%;overflow-x:hidden}main,.grid,.card,.page{min-width:0}.card{overflow-wrap:anywhere}
@@ -428,7 +409,6 @@ html,body{max-width:100%;overflow-x:hidden}main,.grid,.card,.page{min-width:0}.c
 @media(max-width:720px){main{padding-left:12px;padding-right:12px}.grid{gap:12px}.card{padding:16px}.wcard{width:100%;min-width:0;overflow-x:hidden;scrollbar-width:none;padding:0 4px 8px}.wcard::-webkit-scrollbar{display:none}.wk-h,.ad,.wg{grid-template-columns:26px repeat(7,minmax(0,1fr));min-width:0;width:100%;gap:0}.wk-h .wh{font-size:10px;padding:5px 0}.wk-h .wh b{width:29px;height:29px;line-height:29px;font-size:15px}.ad{padding-bottom:5px}.ad>.al{font-size:0;padding:4px 0 0;text-align:center}.ad>.al::before{content:"☀";font-size:12px}.ad>div:not(.al){padding:2px 1px;gap:2px;margin:2px 0 0}.ad .ci{font-size:8.5px;line-height:1.15;padding:2px;white-space:normal;overflow-wrap:anywhere;border-left-width:2px;border-radius:6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.ad .ci.mr{display:block;-webkit-line-clamp:unset;font-size:8px;padding:3px 1px;white-space:normal}.tcol .hr{font-size:8px;padding-right:3px;transform:translateY(-6px)}.wc{min-width:0}.we{font-size:9px;line-height:1.15;padding:2px;border-radius:7px;overflow-wrap:anywhere}.we small{font-size:8px;line-height:1.1;white-space:normal;overflow-wrap:anywhere}.board.w .complete-drop .ch,.board.w .col.mv .ch{min-height:70px}.board.w .complete-drop .ch .rail-caption,.board.w .col.mv .ch .rail-caption{top:46px}.board.w .complete-drop .ch .rail-count{top:64px}.board.w .col.mv,.board.w .complete-drop{grid-column:1/-1;min-height:58px;flex-direction:row;align-items:center;justify-content:center;gap:12px}.board.w .col.mv .ch,.board.w .complete-drop .ch{min-height:0;flex-direction:row;align-items:center;gap:8px;padding:0}.board.w .col.mv .ch .rail-caption,.board.w .complete-drop .ch .rail-caption{position:static;transform:none;width:auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}.board.w .complete-drop .ch .rail-count{position:static;transform:none}.board.w .col.mv .mvt{transform:none;writing-mode:horizontal-tb;margin:0}.board.w .complete-drop .rail-cat{flex-direction:row;font-size:19px}.board.w .complete-drop .rail-cat small{font-size:10px}.focus-quick{min-height:34px;padding:4px 8px}.focus-quick .focus-quick-label{font-size:11px}.ov.quick-add-overlay{padding:0}.ov.quick-add-overlay .md{border-radius:24px 24px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px))}.focus-timer-copy>small{max-width:180px}}@media(max-width:390px){.focus-presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.focus-quick-label{display:none}.we small{display:none}.history-summary{grid-template-columns:1fr}.undo-toast{gap:7px;padding:8px}.undo-copy{font-size:11px}.undo-action{padding:8px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.cozy-cat-pianist,.cozy-cat-paw,.cozy-piano-keys i,.empty-cat-face{animation:none!important}}
-
 
 /* v2.11.1 — calmer rails, list-mode fix, bottom-sheet creation and Zen placeholder */
 
@@ -477,16 +457,8 @@ html,body{max-width:100%;overflow-x:hidden}main,.grid,.card,.page{min-width:0}.c
 .wk-h .wh b{font-size:19px}.overdue-more{width:100%;margin-top:8px}.overdue-modal-list{display:grid;gap:3px;max-height:min(58dvh,560px);overflow:auto;padding:4px 0}
 .task-context-add{margin-top:8px;min-height:36px;height:auto;padding:8px 11px;white-space:normal}.group-add{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;margin-left:auto;border:0;border-radius:9px;background:var(--s3);color:var(--p);cursor:pointer}.group-add .i{font-size:18px}.sg h4{display:flex;align-items:center;gap:8px;min-width:0}.sg h4>span.chip{margin-left:auto}
 
-
-
-
-
-
-
-
 @media(max-width:720px){.wk-h .wh{font-size:12px!important}.wk-h .wh b{width:32px;height:32px;line-height:32px;font-size:17px}.we{font-size:10px;line-height:1.2;padding:2px 3px;overflow-wrap:anywhere}.we small{font-size:9px}.ad .ci{font-size:10px;line-height:1.2}.board.w:not(.is-list){grid-template-columns:1fr!important}.board.w>.col.mv,.board.w>.complete-drop{grid-column:1!important;grid-row:auto!important;position:relative!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:64px!important;padding:12px!important;gap:9px!important;overflow:visible!important;text-align:center!important}.board.w .side-rail-label{position:static!important;transform:none!important;width:auto!important;height:auto!important;margin:0;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important;font-size:13px!important}.board.w .side-rail-sub{position:static!important;font-size:11px!important}.board.w>.col.mv>.side-rail-icon,.board.w>.complete-drop>.side-rail-icon{position:static!important;transform:none!important;font-size:22px}.board.w>.complete-drop>.rail-count{position:static!important;transform:none!important}.board.w>.complete-drop>.rail-cat{position:static!important;flex-direction:row!important;font-size:18px!important}.board.w>.complete-drop>.archive-open-hint{position:static!important;font-size:11px!important}}
 @media(min-width:721px){.board.w{grid-template-columns:minmax(96px,.75fr) repeat(2,minmax(0,1fr)) minmax(96px,.75fr)!important;gap:12px!important}.board.w>.col.mv,.board.w>.complete-drop{min-height:240px!important;padding:16px 10px!important;justify-content:center!important;gap:10px!important;overflow:visible!important}.board.w>.col.mv>.side-rail-icon,.board.w>.complete-drop>.side-rail-icon{position:static!important;transform:none!important;margin-bottom:4px;font-size:24px}.board.w .side-rail-label{position:static!important;transform:none!important;width:auto!important;max-width:100%;height:auto!important;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere!important;font-size:12px!important;line-height:1.25!important;text-align:center}.board.w .side-rail-sub{position:static!important;margin-top:4px;font-size:11px!important;line-height:1.25}.board.w>.complete-drop>.rail-count{position:static!important;transform:none!important;margin:0}.board.w>.complete-drop>.rail-cat{position:static!important;flex-direction:row!important;gap:4px;font-size:20px!important}.board.w>.complete-drop>.rail-cat small{display:none}.board.w>.complete-drop>.archive-open-hint{position:static!important;display:inline-flex;margin-top:4px;white-space:normal!important;line-height:1.25;font-size:10px!important}}@media(min-width:721px) and (max-width:1100px){.board.w{grid-template-columns:88px repeat(2,minmax(0,1fr)) 88px!important;gap:8px!important}.board.w>.col.mv,.board.w>.complete-drop{min-height:240px!important}}
-
 
 .profile-layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start;width:100%;max-width:none;}
 .profile-layout>.card.set{grid-column:span 6;width:auto;max-width:none;min-width:0;margin:0;}
@@ -514,38 +486,6 @@ html,body{max-width:100%;overflow-x:hidden}main,.grid,.card,.page{min-width:0}.c
 @media(min-width:721px) and (max-width:1100px){.board.w{grid-template-columns:44px repeat(2,minmax(0,1fr)) 44px!important;gap:8px!important}.board.w>.col.mv,.board.w>.complete-drop{padding-inline:5px!important}.board.w .side-rail-label{font-size:11px!important}}
 /* The Zen section alone switches to a midnight-blue/purple Material You accent palette. */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @media(max-width:900px){.profile-layout>.card.set{grid-column:span 6;}.profile-layout>.card.set.profile-blocks,.profile-layout>.card.set.profile-load{grid-column:span 6;}}
 @media(max-width:720px){
   .profile-layout{grid-template-columns:minmax(0,1fr);gap:12px;}
@@ -563,8 +503,6 @@ html,body{max-width:100%;overflow-x:hidden}main,.grid,.card,.page{min-width:0}.c
   
   
 }
-
-
 
 /* Patch 9: Material-like selected navigation and overdue cards. */
 .seg button.on,.bt.on,.ni.on,.tab.on,.segmented-control button.on{border-radius:10px!important}
@@ -676,7 +614,6 @@ html,body{max-width:100%;overflow-x:hidden}main,.grid,.card,.page{min-width:0}.c
   .profile-layout .profile-about>.sr{margin-top:8px;padding:12px 0 0;border:0;border-top:1px solid var(--s3)}
 }
 
-
 /* v3.5.3 — Material You pills, upcoming-task curation, mobile auth timeout. */
 @media(max-width:720px){
   .ov.auth-overlay{top:var(--auth-vtop,0px);right:0;bottom:auto;left:0;height:var(--auth-vh,100dvh);max-height:var(--auth-vh,100dvh);min-height:0;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
@@ -755,7 +692,6 @@ html,body{max-width:100%;overflow-x:hidden}main,.grid,.card,.page{min-width:0}.c
  .quick-setting-chip{flex:0 0 auto!important}
 }
 
-
 /* v3.5.7 — Settings: blocks on the left, combined appearance controls on the right. */
 .profile-layout>.card.set.profile-blocks{grid-column:span 8}
 .profile-layout>.card.set.profile-appearance{grid-column:span 4}
@@ -776,7 +712,6 @@ html,body{max-width:100%;overflow-x:hidden}main,.grid,.card,.page{min-width:0}.c
   .profile-appearance .sr .nm{min-width:0;flex:1 1 135px}
 }
 
-
 /* Wild Workspace v4.0.2 — localization, seasonal themes and fixed desktop navigation. */
 .app{position:relative;z-index:1;overflow:visible!important}
 @media(min-width:721px){.rail{position:fixed;left:0;top:0;width:96px;height:100vh;height:100dvh;align-self:start;z-index:12}main{grid-column:2}}
@@ -792,7 +727,6 @@ html,body{max-width:100%;overflow-x:hidden}main,.grid,.card,.page{min-width:0}.c
 .festival-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.42}
 .festival-particle{position:absolute;left:var(--x);top:-34px;font-size:var(--size);line-height:1;opacity:.62;animation:festivalDrift var(--dur) linear var(--delay) infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.14));will-change:transform}
 @keyframes festivalDrift{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}8%{opacity:.7}88%{opacity:.55}100%{transform:translate3d(var(--sway),108vh,0) rotate(260deg);opacity:0}}
-
 
 html[data-festival="halloween"] .festival-atmosphere{opacity:.34}html[data-festival="christmas"] .festival-atmosphere{opacity:.48}
 html[data-festival="halloween"] .festival-particle:nth-child(3n){filter:drop-shadow(0 0 7px rgba(255,135,35,.45))}html[data-festival="christmas"] .festival-particle:nth-child(4n){filter:drop-shadow(0 0 8px rgba(174,220,255,.72));color:#d8eeff}
@@ -832,8 +766,6 @@ html[data-festival="christmas"] .chk{box-shadow:0 0 0 1px rgba(185,221,255,.13)}
 #dlCard.is-overdue .overdue-card{border-color:#ef2929!important;box-shadow:0 0 0 1px rgba(239,41,41,.14)}
 @media(max-width:420px){.profile-appearance .locale-switch-btn{min-width:43px;padding:0 10px}}
 
-
-
 /* v4.0 follow-up — equal profile cards and direct task quick-controls. */
 @media(min-width:721px){.profile-layout>.card.set.profile-blocks,.profile-layout>.card.set.profile-appearance{grid-column:span 6!important}}
 @media(max-width:720px){.profile-layout>.card.set.profile-blocks,.profile-layout>.card.set.profile-appearance{grid-column:1/-1!important}}
@@ -853,7 +785,6 @@ html[data-festival="christmas"] .chk{box-shadow:0 0 0 1px rgba(185,221,255,.13)}
 
 /* v4.0.2 — quiet, lofi-inspired seasonal mood; Material You surfaces remain primary. */
 .quick-hours-icon{font-size:18px;display:inline-grid;place-items:center;min-width:18px}.hours-stepper .quick-hours-icon{font-size:18px}
-
 
 .festival-atmosphere{z-index:0;opacity:1!important}
 .festival-atmosphere::before{content:"";position:absolute;z-index:0;pointer-events:none;width:min(48vw,560px);height:min(48vw,560px);left:-14vw;bottom:-18vw;border-radius:50%;filter:blur(26px);opacity:.26}
@@ -886,7 +817,6 @@ html[data-festival="halloween"] body,html[data-festival="christmas"] body{backgr
 @media(min-width:721px){.event-color-description-row{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}.event-color-description-row .event-color-field,.event-color-description-row .event-description-field{margin-top:0}.event-color-options{grid-template-columns:repeat(8,28px);gap:8px;width:max-content;max-width:100%;margin-top:8px}.event-color-option{width:28px;height:28px;border-width:2px}.event-color-option .i{font-size:14px}.event-color-option.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--event-color) 23%,transparent)}}
 @media(max-width:720px){.mobile-quick-menu{right:17px;bottom:calc(155px + env(safe-area-inset-bottom,0px));gap:8px}.mobile-quick-option{min-height:44px;padding:10px 15px;font-size:13px}.mobile-fab{transition:border-radius .18s,background .18s,color .18s,transform .18s}.ov.entry-sheet.task-form-overlay,.ov.entry-sheet.event-form-overlay{padding:0}.ov.entry-sheet.task-form-overlay .md{width:100%;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:94dvh;max-height:94svh;overflow-x:hidden}.task-title-field,.event-title-field{margin-top:8px}.task-title-input,.event-title-input{min-height:46px;padding:10px 12px;font-size:17px}.task-date-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}.task-date-row>.quick-chip{width:100%;min-width:0;box-sizing:border-box;min-height:44px}.task-date-row>.quick-date{width:100%;min-width:0;display:flex;gap:7px;padding:6px 9px}.task-date-row .plan-date-chip input[type=date],.task-date-row>.quick-date input[type=date]{width:auto;min-width:0;flex:1 1 95px;max-width:145px;font-size:12px}.quick-row.task-action-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.task-action-row .quick-chip{width:100%;min-width:0;justify-content:flex-start;box-sizing:border-box;padding:7px 9px;font-size:12px;overflow-wrap:anywhere}.task-block-project-row{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.task-block-project-row .fl{min-width:0;margin-top:8px}.ov.entry-sheet.task-form-overlay .act,.ov.entry-sheet.event-form-overlay .act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;margin-top:14px}.ov.entry-sheet.task-form-overlay .act .btn,.ov.entry-sheet.event-form-overlay .act .btn{min-width:0;white-space:normal}.ov.entry-sheet.event-form-overlay .md{width:100%;padding:16px 15px calc(16px + env(safe-area-inset-bottom,0px));max-height:94dvh;max-height:94svh;overflow-x:hidden}.event-type-pills{display:flex;align-items:center;gap:6px;margin-bottom:10px}.event-type-pill{min-width:0;min-height:40px;padding:7px 12px;font-size:12px;gap:6px;flex-direction:row}.event-all-day-row{gap:8px;margin-top:7px;min-height:40px}.event-datetime-row{grid-template-columns:21px 48px minmax(0,1fr) 82px;gap:5px}.event-datetime-label{font-size:11.5px}.event-date-control input,.event-time-control input{min-height:40px;padding:7px 6px;font-size:11.5px;border-radius:11px}.event-datetime-list.is-all-day .event-datetime-row{grid-template-columns:21px 48px minmax(0,1fr)}.event-repeat-grid.has-until{grid-template-columns:minmax(0,1fr) auto}.event-color-options{gap:7px;margin-top:8px}.event-color-option{border-width:2px}}
 @media(max-width:380px){.event-datetime-row{grid-template-columns:19px 43px minmax(0,1fr) 76px;gap:4px}.event-datetime-label{font-size:11px}.event-date-control input,.event-time-control input{padding-inline:4px;font-size:10.5px}.event-color-options{gap:5px}}
-
 
 /* v4.0.9 — compact mobile task controls and seasonal details */
 @media(max-width:720px){
@@ -941,7 +871,6 @@ html[data-festival="christmas"] #pg-home>.card.c7{border-color:rgba(196,225,250,
   html[data-festival="halloween"] .festival-particle{animation:none!important;opacity:.08!important}
 }
 
-
 /* v4.0.10 — two-row mobile task controls; desktop layout unchanged */
 @media(min-width:361px) and (max-width:720px){
   .ov.entry-sheet.task-form-overlay .md{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:6px;row-gap:8px;align-content:start}
@@ -967,7 +896,6 @@ html[data-festival="christmas"] #pg-home>.card.c7{border-color:rgba(196,225,250,
   .ov.entry-sheet.task-form-overlay .task-action-row [data-toggle-extra="repeat"],
   .ov.entry-sheet.task-form-overlay .task-action-row [data-attach-picker="file"]{grid-column:span 2}
 }
-
 
 /* Mobile new-task sheet: stripped-back dark composer with floating option panels. */
 @media(max-width:720px){
@@ -1023,7 +951,6 @@ html[data-festival="christmas"] #pg-home>.card.c7{border-color:rgba(196,225,250,
   .ov.task-create-compact .task-option-popover .hide{display:none!important}
   @keyframes taskOptionIn{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 }
-
 
 /* v4.0.14 — rebuild the phone task composer as exactly three non-overlapping rows. */
 @media(max-width:720px){
@@ -1186,7 +1113,6 @@ html[data-festival="christmas"] #pg-home>.card.c7{border-color:rgba(196,225,250,
     color:#f4f2f8!important;box-shadow:0 14px 45px rgba(0,0,0,.45)!important;
   }
 }
-
 
 /* v4.0.15 — compact mobile create; complete mobile edit. */
 @media(max-width:720px){
@@ -1477,7 +1403,6 @@ body.calendar-view-fixed .page#pg-cal .month-cal .cm-week .cd>b{top:7px;left:8px
  body.calendar-view-fixed .page#pg-cal .month-cal .cm-week .cd>b{top:4px;left:3px}
 }
 
-
 /* Week numbers in the calendar header. */
 .wk-h>.ww-week-number-column{display:grid;place-items:center}
 .ww-week-number-desktop{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s3);color:var(--tx2);font-size:11px;font-weight:600;line-height:1;user-select:none}
@@ -1485,7 +1410,6 @@ body.calendar-view-fixed .page#pg-cal .month-cal .cm-week .cd>b{top:7px;left:8px
   /* Reuse the existing 26px calendar gutter; do not alter the seven-day grid. */
   .ww-week-number-desktop{width:22px;height:22px;font-size:10px}
 }
-
 
 /* Christmas refresh — cozy winter evening, isolated from the other themes. */
 html[data-festival="christmas"][data-theme="dark"]{
@@ -1634,7 +1558,6 @@ html[data-festival="christmas"] #focus .emo[data-mood="5"]{
   }
 }
 
-
 /* Christmas finishing touches — warm details, no extra clutter. */
 html[data-festival="christmas"] .festival-atmosphere::after{
   display:block!important;
@@ -1757,7 +1680,6 @@ html[data-festival="christmas"] #celebrate .celebrate-icon{
     opacity:.48;
   }
 }
-
 
 /* Christmas atmosphere layer — shared by every page and kept out of the way. */
 .christmas-atmosphere-overlay{display:none}
@@ -1943,7 +1865,6 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
 }
 .sth{background:var(--bg)!important;}
 
-
 /* Mobile navigation: taller bar and generous full-height touch targets. */
 @media(max-width:720px){
   .rail{
@@ -1965,16 +1886,13 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
   }
 }
 
-
 /* Settings: keep one divider at each appearance subsection boundary. */
 .profile-appearance .settings-language-row,
 .profile-appearance .settings-accent-row{border-bottom:0}
 .profile-appearance .settings-load>.sr:last-child{border-bottom:0}
 
-
 /* Disable the browser's default tap flash throughout the app; keep authored active and focus states. */
 *,*::before,*::after{-webkit-tap-highlight-color:transparent}
-
 
 /* Minimal home-to-tasks edge hint, revealed by overscroll distance. */
 .home-edge-jump-hint{grid-column:1 / -1;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;margin:2px 0 0;padding:0 12px;color:var(--tx2);font-size:13px;font-weight:550;letter-spacing:.01em;opacity:.12;transform:translate3d(0,4px,0);transition:opacity .22s ease,transform .22s ease;pointer-events:none;user-select:none}
@@ -1982,7 +1900,6 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
 .home-edge-jump-hint .i{font-size:18px;transform:translateX(-2px);transition:transform .22s ease}
 .home-edge-jump-hint.is-pulling .i{transition:none}
 @media(prefers-reduced-motion:reduce){.home-edge-jump-hint,.home-edge-jump-hint .i{transition:none!important}}
-
 
 .task-view-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 .task-view-tags>.chip{display:inline-flex;align-items:center;min-height:28px;max-width:100%}
@@ -2011,7 +1928,6 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
   .profile-organization .profile-habit-row{align-items:center}
   .profile-organization .profile-habit-actions{gap:4px}
 }
-
 
 .gemini-mark{display:inline-block;flex:none;width:1.15em;height:1.15em;vertical-align:-.18em;fill:currentColor;color:var(--p)}.modal-eyebrow .gemini-mark{width:17px;height:17px}.mobile-quick-option .gemini-mark{width:20px;height:20px}
 .ai-mode-prompt{min-height:124px;resize:vertical;line-height:1.5}
@@ -2906,6 +2822,56 @@ button[aria-busy="true"]::before{
   .m3e-meow-wrap[data-cat-talk]{transition:none!important}
   .m3e-meow-wrap[data-cat-talk]:active{transform:none!important}
 }
+
+/* === M3E Update: Cat Paw Animation, Day-Click Modal M3 Buttons & Cal Title Cross-Fade === */
+.m3e-cat-paw-l{transform-origin:23px 52px;animation:m3ePawTap 1.4s var(--m3-spatial-default) infinite}
+.m3e-cat-paw-r{transform-origin:45px 52px;animation:m3ePawTap 1.4s var(--m3-spatial-default) infinite;animation-delay:.7s}
+@keyframes m3ePawTap{
+  0%,100%{transform:translateY(0)}
+  35%{transform:translateY(-3.5px)}
+  60%{transform:translateY(0)}
+}
+
+.act.m3e-day-act{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+  justify-content:flex-end!important;
+  margin-top:18px!important;
+}
+.act.m3e-day-act .btn{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  min-height:44px!important;
+  padding:0 18px!important;
+  border-radius:var(--m3-r-full)!important;
+  border:0!important;
+  box-shadow:none!important;
+  font-weight:580!important;
+}
+.act.m3e-day-act .m3e-tonal-sec{background:var(--secc)!important;color:var(--onsecc)!important}
+.act.m3e-day-act .m3e-tonal-pri{background:var(--pc)!important;color:var(--onpc)!important}
+.act.m3e-day-act .m3e-tonal-close{background:var(--s3)!important;color:var(--tx)!important}
+@media (max-width:720px){
+  .act.m3e-day-act{display:grid!important;grid-template-columns:1fr 1fr!important}
+  .act.m3e-day-act .m3e-tonal-close{grid-column:span 2!important}
+  .act.m3e-day-act .btn{min-height:48px!important}
+}
+
+/* Smooth cross-fade for Calendar header period title during swipe */
+.ww-cal-title-fade{
+  animation:m3eCalTitleSwap 260ms var(--m3-effect-default) both!important;
+}
+@keyframes m3eCalTitleSwap{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .m3e-cat-paw-l,.m3e-cat-paw-r,.ww-cal-title-fade{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -3026,9 +2992,9 @@ const EVENT_PALETTE=["#8ab4f8","#c6a8ff","#ffb3c7","#ffb68a","#6750A4","#006A60"
 const eventColor=e=>cssColor(e?.c,ET[e?.k]?.c||ET.work.c),eventTextColor=e=>{const hex=eventColor(e).slice(1),ch=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255),lin=v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2),lum=.2126*lin(ch[0])+.7152*lin(ch[1])+.0722*lin(ch[2]),dark=[16,21,20].map(v=>lin(v/255)),darkLum=.2126*lin(dark[0])+.7152*lin(dark[1])+.0722*lin(dark[2]),whiteContrast=1.05/(lum+.05),darkContrast=(lum+.05)/(darkLum+.05);return whiteContrast>=darkContrast?"#ffffff":"#101514"};
 let SELECTED_BLOCK_COLOR=BLOCK_PALETTE[0];
 const PN=["","Высокий","Средний","Низкий"],SC=s=>COLS.find(c=>c[0]===s),DN=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
-function taskCountLabel(n){const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return n+" задач";if(b>1&&b<5)return n+" задачи";if(b===1)return n+" задача";return n+" задач"}
-function priorityFlagChip(x){const p=priority(x),lbl=PN[p]||"Средний";return `<span class="chip prio-flag pr-f${p}" aria-label="Приоритет: ${lbl}" title="Приоритет: ${lbl}"><span class="i f" aria-hidden="true">flag</span></span>`}
-function hourBadgeChip(x){const h=Number(x?.h);if(!Number.isFinite(h)||h<=0)return"";const cls=h<=2?"hr-low":h<=5?"hr-mid":"hr-high";const txt=Number.isInteger(h)?h:String(h).replace(/\.0$/,"");return `<span class="chip hr-badge ${cls}" title="Оценка времени: ${txt} ч" aria-label="Оценка времени: ${txt} ч">${txt}h</span>`}
+function taskCountLabel(n){if(SET?.locale==="en")return n===1?"1 task":n+" tasks";const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return n+" задач";if(b>1&&b<5)return n+" задачи";if(b===1)return n+" задача";return n+" задач"}
+function priorityFlagChip(x){const p=priority(x),en=SET?.locale==="en",lbl=en?(["","High","Medium","Low"][p]||"Medium"):(PN[p]||"Средний"),prefix=en?"Priority: ":"Приоритет: ";return `<span class="chip prio-flag pr-f${p}" aria-label="${prefix}${lbl}" title="${prefix}${lbl}"><span class="i f" aria-hidden="true">flag</span></span>`}
+function hourBadgeChip(x){const h=Number(x?.h);if(!Number.isFinite(h)||h<=0)return"";const en=SET?.locale==="en",cls=h<=2?"hr-low":h<=5?"hr-mid":"hr-high";const txt=Number.isInteger(h)?h:String(h).replace(/\.0$/,""),lbl=en?`Time estimate: ${txt}h`:`Оценка времени: ${txt} ч`;return `<span class="chip hr-badge ${cls}" title="${lbl}" aria-label="${lbl}">${txt}h</span>`}
 let NOW=new Date(),today=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate());let CLOCK_REFRESH_PENDING=false;
 const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -3379,7 +3345,7 @@ function tintHex(hex,whiteRatio=.82){const n=parseInt(hex.replace("#",""),16),r=
 
 const I18N_PAIRS=[
 ["Главная","Home"],["Календарь","Calendar"],["Задачи","Tasks"],["Ещё","More"],["Настройки","Settings"],["Архив","Archive"],["Сегодня","Today"],["Скоро","Coming up"],["Неделя","Week"],["Задачи на неделю","Tasks this week"],["Поиск по задачам","Search tasks"],["Задача","Task"],["Мероприятие","Event"],["Котик","Kitty"],["Доска","Board"],["Список","List"],
-["Расписание","Schedule"],["Мероприятий нет","No events"],["Задачи на сегодня","Tasks for today"],["Задач на сегодня нет 🌱","No tasks for today 🌱"],["Весь день","All day"],["Сейчас","Now"],["Праздник","Holiday"],["план на сегодня","planned for today"],["дедлайн сегодня","due today"],["План","Plan"],["Дедлайн","Deadline"],["Дата","Date"],["Время","Time"],["Место","Location"],["Описание","Description"],["Чек-лист","Checklist"],["Файл","File"],["Ссылка","Link"],["Вложения","Attachments"],
+["Расписание","Schedule"],["Мероприятий нет","No events"],["Задачи на сегодня","Tasks for today"],["Задач на сегодня нет 🌱","No tasks for today 🌱"],["Весь день","All day"],["Сейчас","Now"],["Праздник","Holiday"],[(SET?.locale==="en"?"planned for today":"план на сегодня"),"planned for today"],["дедлайн сегодня","due today"],["План","Plan"],["Дедлайн","Deadline"],["Дата","Date"],["Время","Time"],["Место","Location"],["Описание","Description"],["Чек-лист","Checklist"],["Файл","File"],["Ссылка","Link"],["Вложения","Attachments"],
 ["Запланировано","Planned"],["В работе","In progress"],["Ждёт","Waiting"],["Готово","Done"],["Выполнено","Completed"],["Перенести","Reschedule"],["Все","All"],["Все блоки","All blocks"],["Лёгкая","Light"],["Средняя","Medium"],["Высокая","High"],["Низкая","Low"],["Нагрузка","Workload"],["Сделано","Completed"],["Привычки","Habits"],["Привычки на неделе","Habits this week"],["Добавить привычку","Add habit"],["Настроить привычку","Edit habit"],["Спросить котика","Ask the cat"],["Последние 4 недели","Last 4 weeks"],["маленькие повторения тоже считаются","small steps count too"],["нажми, чтобы отметить сегодня","tap to mark today"],["отмечено сегодня","marked today"],
 ["Профиль и аккаунт","Profile and account"],["Как к вам обращаться","What should we call you?"],["Это имя появится в приветствии на главной.","This name appears in your home greeting."],["Имя","Name"],["Аккаунт не подключён","No account connected"],["Войти","Log in"],["Войти снова","Log in again"],["Выйти","Log out"],["Создать аккаунт","Create account"],["Создать аккаунт или войти","Create account or log in"],["Синхронизировать сейчас","Sync now"],["Синхронизировать","Sync"],["Синхронизировано","Synced"],["Ожидает синхронизации","Waiting to sync"],["Ожидает сети","Waiting for connection"],["Ошибка синхронизации","Sync error"],["Требуется повторный вход","Sign-in required"],["Войди, чтобы пользоваться одним планером на нескольких устройствах.","Sign in to use one planner across devices."],["Изменения сохранены в облаке.","Changes are saved to the cloud."],["Есть локальные изменения, ожидающие отправки.","Local changes are waiting to upload."],["Нет соединения. Изменения сохраняются на устройстве и отправятся после восстановления сети.","You're offline. Changes are saved on this device and will sync when the connection returns."],
 ["Небольшие повторения без серий и штрафов. Отметки на главной останутся на месте.","Small, steady habits without streaks or penalties. Your home-screen check-ins will stay in place."],["Цель","Goal"],["Цель в неделю","Weekly goal"],["раз в неделю","times per week"],["Пока нет привычек. Начни с небольшого действия, которое приятно повторять.","No habits yet. Start with a small action that feels good to repeat."],["Мои блоки","My blocks"],["Организация","Organization"],["Настрой блоки под свою жизнь. Стрелки меняют порядок блоков в разделе Задачи. Полки Библиотеки настраиваются отдельно. При удалении блока задачи можно перенести в другой, чтобы ничего не потерять.","Shape your blocks around your life. The arrows change block order in Tasks. Library shelves are managed separately. When deleting a block, you can move its tasks elsewhere."],["Добавить блок","Add block"],["Изменить","Edit"],["Удалить блок","Delete block"],["Оформление","Appearance"],["Тема приложения","App theme"],["Переключай оформление в любой момент.","Change the look any time."],["Светлая","Light"],["Тёмная","Dark"],["Акцентный цвет","Accent color"],["Цвет прогресса и активных элементов.","Color for progress and active elements."],
@@ -3397,7 +3363,7 @@ const I18N_PAIRS=[
 ["Твои задачи всегда с тобой ☁️","Your tasks are always with you ☁️"],["Создай аккаунт или войди, чтобы синхронизировать планы между устройствами.","Create an account or log in to sync plans across devices."],["Электронная почта","Email address"],["Пароль","Password"],["Не менее 6 символов","At least 6 characters"],["Пока нет вложений. Можно добавить фото или файл.","No attachments yet. Add a photo or file."],["Фото, документы и ссылки к этой задаче","Photos, files and links for this task"],["Файлы до 10 МБ. Для доступа на других устройствах подключи облако. В JSON-резервную копию содержимое файлов не входит.","Files up to 10 MB. Connect the cloud to access them on other devices. File contents aren't included in JSON backups."],["Открыть","Open"],["Убрать","Remove"],["ТВОЯ ЗАДАЧА","YOUR TASK"],["НОВАЯ ЗАДАЧА","NEW TASK"],["ПЕРЕНОС ЗАДАЧИ","RESCHEDULE TASK"],["Перенесём и план, и дедлайн на выбранную дату.","Move both the plan and deadline to the selected date."],["Или выбрать дату","Or choose a date"],["На выходные","This weekend"],["Перенести на дату","Move to date"],["К задачам","Back to tasks"],["Все завершённые задачи","All completed tasks"],["В этом разделе пока нет завершённых задач.","There are no completed tasks in this section yet."],["По этому запросу завершённых задач не найдено.","No completed tasks match this search."],["Открыть","Open"],["Открыть задачу блока","Open block tasks"],["Цвет блока · выбери один из 16 оттенков","Block color · choose one of 16 shades"],["Новый блок","New block"],["Изменить блок","Edit block"],["Удалить блок","Delete block"],["В блоке","In this block"],["Нажми для маленького сюрприза ✨","Click for a tiny surprise ✨"],["Срок перенесён","Deadline moved"],["Мероприятие перенесено","Event moved"],["Только это","This occurrence only"],["Всю серию","Entire series"],["Переместить мероприятие","Move event"],["Перенести мероприятие","Move event"],["Повтор","Repeat"],["Ежедневно","Daily"],["Еженедельно","Weekly"],["Каждые две недели","Every two weeks"],["Ежемесячно","Monthly"],["Ежегодно","Yearly"],["Без повтора","Does not repeat"],["До даты","Until"],["Рабочее","Work"],["Личное","Personal"],["Учёба","Study"],["Проект","Project"],["Следующее небольшое действие","The next small action"],["Показывать только","Show only"],["Обычный","Classic"],["Вся неделя","Full week"],["Неделя начинается с понедельника","Week starts on Monday"],
 ["Все дела","All items"],["План и срок","Plan and deadline"],["Оценка времени","Time estimate"],["Вложения:","Attachments:"],["только на этом устройстве","only on this device"],["в облаке","in the cloud"],["Скоро","Coming up"],["Архив","Archive"],["Добавить задачу","Add task"],["Добавить мероприятие","Add event"],["Сохранить мероприятие","Save event"],["Название мероприятия","Event title"],["Тип мероприятия","Event type"],["Время начала","Start time"],["Время окончания","End time"],["Весь день","All day"],["Повторять","Repeat"],["Выбрать дату","Choose date"],["Выбрать блок","Choose block"],["Отметить выполнение","Mark complete"],["Дата выполнения","Completion date"],["Без срока","No deadline"],["Скрыть","Hide"],["Показать ещё","Show more"],["Нет","None"],["Ничего не найдено","Nothing found"],["Синхронизация не включена","Sync is off"],["Нужно выбрать источник данных","Choose a data source"],["Последняя попытка не удалась:","The last attempt failed:"],["Данные сохранены на устройстве; синхронизация будет повторена.","Your data is saved on this device; sync will be retried."],["Выбери, как объединить локальные и облачные данные.","Choose how to merge local and cloud data."],["Изменения ожидают отправки.","Changes are waiting to upload."],["Вернуть","Restore"],["Удалить задачу","Delete task"],["Удалить мероприятие","Delete event"],["Перенести срок","Move deadline"],["Праздник","Holiday"],["События","Events"],["Начать","Start"],["Подтвердить удаление","Confirm deletion"],["Сбросить","Reset"],
 ["Профиль","Profile"],["Просроченные задачи","Overdue tasks"],["Срок","Deadline"],["Открыть задачу","Open task"],["ПРОСРОЧЕННЫЕ ЗАДАЧИ","OVERDUE TASKS"],["ВЕРНЁМСЯ К ДЕЛАМ","LET’S GET BACK TO IT"],["Без спешки: открой задачу, заверши её или выбери новый срок.","No rush: open a task, complete it, or choose a new deadline."],["Отключить аккаунт","Disconnect account"],["При включённом подтверждении email мы пришлём письмо для активации.","If email confirmation is enabled, we’ll send an activation email."],["Я сохранил резервную копию в надёжном месте.","I saved the backup somewhere safe."],["Требуется повторный вход · локальные данные сохранены","Sign-in required · local data is saved"],["Порог жёлтой недели, часов","Yellow-week threshold, hours"],["Порог красной недели, часов","Red-week threshold, hours"],["Завтра","Tomorrow"],["Сегодня праздник:","Holiday today:"],["Завтра праздник:","Holiday tomorrow:"],["Счётчик","Counter"],["Часы","Hours"],["Важность: Высокая","Priority: High"],["Важность: Средняя","Priority: Medium"],["Важность: Низкая","Priority: Low"],["Тема Halloween включена 🎃","Halloween theme enabled 🎃"],["Тема Christmas включена 🎄","Christmas theme enabled 🎄"],["Тема Material You включена","Material You theme enabled"],["Неделя начинается с понедельника","Week starts on Monday"],
-["· маленькие повторения тоже считаются","· small repetitions count too"],["маленькие повторения тоже считаются","small repetitions count too"],["Лёгкая нагрузка","Light workload"],["Средняя нагрузка","Medium workload"],["Высокая нагрузка","High workload"],["+ срок","+ deadline"],["Что добавим? ✨","What shall we add? ✨"],["БЫСТРОЕ ДОБАВЛЕНИЕ","QUICK ADD"],["Большие планы можно разбить на маленькие шаги.","Big plans can be broken into small steps."],["Задачу","Task"],["План и дедлайн","Plan & deadline"],["Встреча, учёба или отдых","Meetings, study or downtime."],["Встреча, учёба или отдых.","Meetings, study or downtime."],["Мяу-пауза","Meow break"],["Котик играет, ты выдыхаешь","The cat plays while you take a breath"],["Мяу-Пауза","Meow break"],["Выбери музыку для паузы","Choose music for a break"],["Выбрать музыку для паузы","Choose music for a break"],["Открыть Мяу-паузу","Open Meow Break"],["Открыть плейлист YouTube","Open YouTube playlist"],["Открыть плейлист Spotify","Open Spotify playlist"],["Выполнено на неделе","Completed this week"],["Запланировано на сегодня","Planned for today"],["завершённых задач","completed tasks"],["ещё предстоит сделать","still to do"],["незавершённых задач","unfinished tasks"],["с известной датой выполнения","with a recorded completion date"],["Профиль и аккаунт","Profile & account"],["Что у тебя запланировано?","What have you got planned?"],["Заметки по желанию","Notes (optional)"],["Например, встреча с командой","e.g. a team meeting"],["Название блока","Block name"],["Например, Проекты","e.g. Projects"],["При удалении блока задачи можно перенести в другой, чтобы ничего не потерять.","When deleting a block, you can move its tasks to another block so nothing is lost."],["Перед удалением приложение скачает резервную копию, затем попросит ввести слово-подтверждение. Будут удалены данные планера из облака и с этого устройства; сам аккаунт Supabase не удаляется.","Before deleting, the app will download a backup and ask you to type a confirmation word. Planner data will be removed from the cloud and this device; your sign-in account will remain."],["Сначала войди в аккаунт, чтобы удалить его облачные данные.","Log in first to delete the account's cloud data."],["Уменьшить часы","Decrease hours"],["Увеличить часы","Increase hours"],["Уменьшить на 0,5 часа","Decrease by 0.5 hours"],["Увеличить на 0,5 часа","Increase by 0.5 hours"],["Оценка времени","Time estimate"],["Человеко-часы","Effort estimate (hours)"],["Подробная статистика","Detailed statistics"],["Загрузка по дням","Daily load"],["Завершённые задачи собраны в отдельном архиве.","Completed tasks are kept in a separate archive."],["Профиль","Profile"],["Светлая","Light"],["Тёмная","Dark"],["Темы приложения","App themes"],["Нагрузка","Workload"],["Порог жёлтой недели, часов","Yellow-week threshold, hours"],["Порог красной недели, часов","Red-week threshold, hours"],["Скачать JSON","Download JSON"],["Скачать .ics для календаря","Download calendar .ics"],["Удалить все данные аккаунта","Delete all account data"],["Твой личный планер","Your personal planner"],["Настроить","Configure"],["В блоке","In this block"],["Привычки","Habits"],["Сегодняшний план выполнен. Ты заслужил немного отдыха.","Today's plan is complete. You deserve a little rest."],["Данные появятся, когда добавишь первые задачи.","Data will appear when you add your first tasks."],["Внимание","Attention"],["Проверить","Check"],["Ошибка","Error"],["Имя сохранено","Name saved"],["Открытые задачи","Open tasks"],["Данные и резервные копии","Data and backups"],["Сначала скачай резервную копию","Download a backup first"],["Подтверди, что резервная копия сохранена.","Confirm that the backup has been saved."],["Пауза тоже часть пути. Не забывай отдыхать.","A pause is part of the journey. Remember to rest."],["Пока нет вложений. Можно добавить фото или файл.","No attachments yet. You can add a photo or file."],["Файлы до 10 МБ. Для доступа на других устройствах подключи облако. В JSON-резервную копию содержимое файлов не входит.","Files up to 10 MB. Connect cloud sync to access them on other devices. File contents are not included in JSON backups."],["Встреча","Meeting"],["Нагрузка по дням, часы","Daily load, hours"],["В ближайшие 7 дней","In the next 7 days"],["Закрыто на неделе","Completed this week"],["Без активных задач","No active tasks"],["Привычки можно создавать и настраивать в разделе «Настройки».","Habits can be created and managed in Settings."],["Синхронизировать сейчас","Sync now"],["Отключить аккаунт","Disconnect account"],["Выйти","Log out"],["Войти снова","Log in again"],["Создать аккаунт или войти","Create account or log in"],["Сохранить изменения","Save changes"],["Сохранить задачу","Save task"],["Сохранить мероприятие","Save event"],["Удалить блок","Delete block"],["Добавить блок","Add block"],["Добавить привычку","Add habit"],["Настроить привычку","Edit habit"],["Новая задача","New task"],["Новое мероприятие","New event"],["Мероприятие перенесено","Event rescheduled"],["Срок перенесён","Deadline rescheduled"],["План и срок перенесены","Plan and deadline rescheduled"],["Язык установлен: русский","Language set to Russian"],["Рады видеть тебя в Wild Workspace","Welcome to Wild Workspace"],["Начать с чистого листа","Start fresh"],["События","Events"],["Сохранено","Saved"],["Действие","Action"],
+["· маленькие повторения тоже считаются","· small repetitions count too"],["маленькие повторения тоже считаются","small repetitions count too"],["Поговорить с котиком","Talk to the cat"],["Мяу-пауза","Meow break"],["Котик играет, ты выдыхаешь","The cat plays, you breathe"],["Закрыть меню добавления","Close add menu"],["Добавить задачу или мероприятие","Add task or event"],["Лёгкая нагрузка","Light workload"],["Средняя нагрузка","Medium workload"],["Высокая нагрузка","High workload"],["+ срок","+ deadline"],["Что добавим? ✨","What shall we add? ✨"],["БЫСТРОЕ ДОБАВЛЕНИЕ","QUICK ADD"],["Большие планы можно разбить на маленькие шаги.","Big plans can be broken into small steps."],["Задачу","Task"],["План и дедлайн","Plan & deadline"],["Встреча, учёба или отдых","Meetings, study or downtime."],["Встреча, учёба или отдых.","Meetings, study or downtime."],["Мяу-пауза","Meow break"],["Котик играет, ты выдыхаешь","The cat plays while you take a breath"],["Мяу-Пауза","Meow break"],["Выбери музыку для паузы","Choose music for a break"],["Выбрать музыку для паузы","Choose music for a break"],["Открыть Мяу-паузу","Open Meow Break"],["Открыть плейлист YouTube","Open YouTube playlist"],["Открыть плейлист Spotify","Open Spotify playlist"],["Выполнено на неделе","Completed this week"],["Запланировано на сегодня","Planned for today"],["завершённых задач","completed tasks"],["ещё предстоит сделать","still to do"],["незавершённых задач","unfinished tasks"],["с известной датой выполнения","with a recorded completion date"],["Профиль и аккаунт","Profile & account"],["Что у тебя запланировано?","What have you got planned?"],["Заметки по желанию","Notes (optional)"],["Например, встреча с командой","e.g. a team meeting"],["Название блока","Block name"],["Например, Проекты","e.g. Projects"],["При удалении блока задачи можно перенести в другой, чтобы ничего не потерять.","When deleting a block, you can move its tasks to another block so nothing is lost."],["Перед удалением приложение скачает резервную копию, затем попросит ввести слово-подтверждение. Будут удалены данные планера из облака и с этого устройства; сам аккаунт Supabase не удаляется.","Before deleting, the app will download a backup and ask you to type a confirmation word. Planner data will be removed from the cloud and this device; your sign-in account will remain."],["Сначала войди в аккаунт, чтобы удалить его облачные данные.","Log in first to delete the account's cloud data."],["Уменьшить часы","Decrease hours"],["Увеличить часы","Increase hours"],["Уменьшить на 0,5 часа","Decrease by 0.5 hours"],["Увеличить на 0,5 часа","Increase by 0.5 hours"],["Оценка времени","Time estimate"],["Человеко-часы","Effort estimate (hours)"],["Подробная статистика","Detailed statistics"],["Загрузка по дням","Daily load"],["Завершённые задачи собраны в отдельном архиве.","Completed tasks are kept in a separate archive."],["Профиль","Profile"],["Светлая","Light"],["Тёмная","Dark"],["Темы приложения","App themes"],["Нагрузка","Workload"],["Порог жёлтой недели, часов","Yellow-week threshold, hours"],["Порог красной недели, часов","Red-week threshold, hours"],["Скачать JSON","Download JSON"],["Скачать .ics для календаря","Download calendar .ics"],["Удалить все данные аккаунта","Delete all account data"],["Твой личный планер","Your personal planner"],["Настроить","Configure"],["В блоке","In this block"],["Привычки","Habits"],["Сегодняшний план выполнен. Ты заслужил немного отдыха.","Today's plan is complete. You deserve a little rest."],["Данные появятся, когда добавишь первые задачи.","Data will appear when you add your first tasks."],["Внимание","Attention"],["Проверить","Check"],["Ошибка","Error"],["Имя сохранено","Name saved"],["Открытые задачи","Open tasks"],["Данные и резервные копии","Data and backups"],["Сначала скачай резервную копию","Download a backup first"],["Подтверди, что резервная копия сохранена.","Confirm that the backup has been saved."],["Пауза тоже часть пути. Не забывай отдыхать.","A pause is part of the journey. Remember to rest."],["Пока нет вложений. Можно добавить фото или файл.","No attachments yet. You can add a photo or file."],["Файлы до 10 МБ. Для доступа на других устройствах подключи облако. В JSON-резервную копию содержимое файлов не входит.","Files up to 10 MB. Connect cloud sync to access them on other devices. File contents are not included in JSON backups."],["Встреча","Meeting"],["Нагрузка по дням, часы","Daily load, hours"],["В ближайшие 7 дней","In the next 7 days"],["Закрыто на неделе","Completed this week"],["Без активных задач","No active tasks"],["Привычки можно создавать и настраивать в разделе «Настройки».","Habits can be created and managed in Settings."],["Синхронизировать сейчас","Sync now"],["Отключить аккаунт","Disconnect account"],["Выйти","Log out"],["Войти снова","Log in again"],["Создать аккаунт или войти","Create account or log in"],["Сохранить изменения","Save changes"],["Сохранить задачу","Save task"],["Сохранить мероприятие","Save event"],["Удалить блок","Delete block"],["Добавить блок","Add block"],["Добавить привычку","Add habit"],["Настроить привычку","Edit habit"],["Новая задача","New task"],["Новое мероприятие","New event"],["Мероприятие перенесено","Event rescheduled"],["Срок перенесён","Deadline rescheduled"],["План и срок перенесены","Plan and deadline rescheduled"],["Язык установлен: русский","Language set to Russian"],["Рады видеть тебя в Wild Workspace","Welcome to Wild Workspace"],["Начать с чистого листа","Start fresh"],["События","Events"],["Сохранено","Saved"],["Действие","Action"],
 ["☀️ Завтра выходной — можно запланировать немного отдыха.","☀️ Tomorrow is a day off — maybe plan a little rest."],["Библиотека","Library"],["БИБЛИОТЕКА","LIBRARY"],["Без категории","Uncategorized"],["Встроенный раздел","Built-in section"],["Новая книга","New book"],["Редактировать книгу","Edit book"],["Действия с книгой","Book actions"],["Добавить книгу на эту полку","Add a book to this shelf"],["Цвет · 16 оттенков","Color · 16 shades"],["Цвет книги","Book color"],["Полка","Shelf"],["Пока пусто","Nothing here yet"],["Здесь будут книги этого направления.","Books for this area will appear here."],["Режим перемещения","Move mode"],["Книга добавлена на полку","Book added to shelf"],["Книга обновлена","Book updated"],["Книга уже удалена или изменилась.","This book was deleted or changed."],["Введите название книги.","Enter a book title."],["Введите корректную ссылку на сайт.","Enter a valid website URL."],["Порядок книг изменён","Book order updated"],["Книга перемещена на другую полку","Book moved to another shelf"],["Не удалось сохранить книгу на устройстве.","Could not save the book on this device."],["Добавить книгу","Add a book"],["Открыть Библиотеку","Open Library"],["Переместить книгу","Move book"],["УДАЛЕНИЕ КАРТОЧКИ","REMOVE BOOK CARD"],["Удалить карточку","Delete card"],["Оставить","Keep"],["Карточка удалена. Ссылка не затронута.","Card deleted. The link is unaffected."],["Не удалось удалить карточку.","Could not delete the card."],["Не удалось сохранить новый порядок книг.","Could not save the new book order."],["Режим перемещения включён","Move mode enabled"],["Из Библиотеки исчезнет только карточка. Сам сайт или документ по ссылке не будет удалён.","Only the card will be removed from the Library. The linked website or document will not be deleted."]
 
 ];
@@ -3636,10 +3602,11 @@ function showE(id,od){
    +kv(en?"Related tasks":"Связанные задачи",lt.map(x=>`<a href="#" data-ot="${x.id}" style="color:var(--p)">${esc(x.t)}</a>`).join("<br>"))+kv(en?"Description":"Описание",descriptionMarkup(e.desc))
    +`<div class="task-view-actions">${actions}</div>`);
  }
-function showDay(k){const d=pd(k),ev=evOn(d),ts=T.filter(x=>(x.planDate||x.d)===k||x.d===k);
-openM(`<h3 style="text-transform:capitalize">${dlong(d)}</h3><div class="sub">${ev.length} мероприятий, ${ts.length} дедлайнов</div>${holOn(d).map(h=>`<div class="row" data-oh="${h.id}"><span>🎉</span><span class="nm">${esc(h.t)}<small>Праздник</small></span></div>`).join("")}<div class="sub2">Мероприятия</div>`+(ev.map(e=>evRow(e,d,"")).join("")||`<div class="sub2">Нет</div>`)
-+`<div class="sub2">Задачи на этот день и дедлайны</div>`+(ts.map(x=>`<div class="row ${x.s==="done"?"done":""}" data-ot="${x.id}"><span class="dot" style="background:${BL[x.b].c}"></span><span class="nm">${esc(x.t)}<small>${(x.planDate||x.d)===k?"Запланировано": "Дедлайн"} · ${SC(x.s)[1]} · ${x.h} ч</small></span><span class="chip pr${priority(x)}">${PN[x.p]}</span></div>`).join("")||`<div class="sub2">Нет</div>`)
-+`<div class="act"><button class="btn n o" data-adde="${k}">Мероприятие</button><button class="btn n o" data-addt="${k}">Задача</button><button class="btn n" data-close>Закрыть</button></div>`)}
+function showDay(k){const d=pd(k),ev=evOn(d),ts=T.filter(x=>(x.planDate||x.d)===k||x.d===k),en=SET?.locale==="en";
+const cntLine=en?`${ev.length} ${ev.length===1?"event":"events"}, ${ts.length} ${ts.length===1?"task":"tasks"}`:`${ev.length} мероприятий, ${ts.length} дедлайнов`;
+openM(`<h3 style="text-transform:capitalize">${dlong(d)}</h3><div class="sub">${cntLine}</div>${holOn(d).map(h=>`<div class="row" data-oh="${h.id}"><span>🎉</span><span class="nm">${esc(h.t)}<small>${en?"Holiday":"Праздник"}</small></span></div>`).join("")}<div class="sub2">${en?"Events":"Мероприятия"}</div>`+(ev.map(e=>evRow(e,d,"")).join("")||`<div class="sub2">${en?"None":"Нет"}</div>`)
++`<div class="sub2">${en?"Tasks and deadlines":"Задачи на этот день и дедлайны"}</div>`+(ts.map(x=>`<div class="row ${x.s==="done"?"done":""}" data-ot="${x.id}"><span class="dot" style="background:${BL[x.b].c}"></span><span class="nm">${esc(x.t)}<small>${(x.planDate||x.d)===k?(en?"Scheduled":"Запланировано"):(en?"Deadline":"Дедлайн")} · ${en?(x.s==="done"?"Done":x.s==="doing"?"In progress":"Planned"):SC(x.s)[1]}</small></span>${priorityFlagChip(x)}</div>`).join("")||`<div class="sub2">${en?"None":"Нет"}</div>`)
++`<div class="act m3e-day-act"><button type="button" class="btn n m3e-tonal-sec" data-adde="${k}"><span class="i" aria-hidden="true">event</span>${en?"Event":"Мероприятие"}</button><button type="button" class="btn n m3e-tonal-pri" data-addt="${k}"><span class="i" aria-hidden="true">add</span>${en?"Task":"Задача"}</button><button type="button" class="btn n m3e-tonal-close" data-close>${en?"Close":"Закрыть"}</button></div>`)}
 // ---------- формы ----------
 function formSubtaskRow(st){return `<div class="check-edit-row" data-formsubrow="${esc(st.id)}"><input type="checkbox" data-st-done="${esc(st.id)}" ${st.done?"checked":""} aria-label="Шаг выполнен"><input type="text" data-st-text="${esc(st.id)}" value="${esc(st.t)}" placeholder="Следующий небольшой шаг"><button type="button" class="mini-remove" data-removesub="${esc(st.id)}" aria-label="Удалить шаг">×</button></div>`}
 function syncTaskRepeatForm(){
@@ -3751,7 +3718,7 @@ function evRow(e,d,st,hideCategory=false){
  const liveState=e.allDay?"":st,_t=new Date(),span=dur(e),pc=span?Math.min(100,Math.max(0,(_t.getHours()+_t.getMinutes()/60-hm(e.a))/span*100)):0;
  const liveAttrs=e.allDay?"":`data-live-start="${Math.round(hm(e.a)*60)}" data-live-end="${Math.round(hm(e.z)*60)}" data-live-duration="${Number.isFinite(span)?span:0}"`;
  return `<div class="ev ${liveState}" data-oe="${e.id}" data-od="${e._occDate||ds(d)}" ${liveAttrs}><span class="tm">${e.allDay?"Весь<br>день":e.a+"<br>"+e.z}</span><div class="bx" style="--c:${eventColor(e)}"><span class="chip nowc" data-live-label ${!e.allDay&&st==="now"?"":"hidden"}>Сейчас</span>${e.k==="holiday"?"🎉 ":""}${esc(e.t)}<small>${hideCategory?(e.p?esc(e.p):""):(ET[e.k]?.n||"Мероприятие")}${e.p&&!hideCategory?" · "+esc(e.p):""}</small>${e.allDay?"":`<div class="bar" data-live-progress ${st==="now"?"":"hidden"} style="height:6px;margin:10px 0 0;background:rgba(0,0,0,.2)"><i data-live-progress-fill style="width:${pc}%;background:var(--onp)"></i></div>`}</div></div>`;
-}function trow(x){const due=taskDeadlineDate(x),plan=taskPlanDate(x),todayKey=ds(today),label=plan===todayKey?"план на сегодня":due===todayKey?"дедлайн сегодня":"";return `<div class="row" data-ot="${x.id}"><span class="chk" data-done="${x.id}"><span class="i">check</span></span><span class="dot" style="background:${BL[x.b]?.c||"var(--p)"}"></span><span class="nm">${esc(x.t)}<small>${esc(BL[x.b]?.n||"")}${label?" · "+label:""}</small></span>${taskDateBadge(x)}</div>`}
+}function trow(x){const due=taskDeadlineDate(x),plan=taskPlanDate(x),todayKey=ds(today),label=plan===todayKey?(SET?.locale==="en"?"planned for today":"план на сегодня"):due===todayKey?"дедлайн сегодня":"";return `<div class="row" data-ot="${x.id}"><span class="chk" data-done="${x.id}"><span class="i">check</span></span><span class="dot" style="background:${BL[x.b]?.c||"var(--p)"}"></span><span class="nm">${esc(x.t)}<small>${esc(BL[x.b]?.n||"")}${label?" · "+label:""}</small></span>${taskDateBadge(x)}</div>`}
 function renderToday(){const _t=new Date(),n=_t.getHours()+_t.getMinutes()/60;
 const ev=evOn(today).map(e=>evRow(e,today,n>=hm(e.z)?"past":n>=hm(e.a)?"now":"",true)).join("");
 const todayKey=ds(today),tomorrow=addD(today,1);const tk=T.filter(x=>x.s!=="done"&&(taskPlanDate(x)===todayKey||taskDeadlineDate(x)===todayKey)).sort((a,b)=>taskSortDate(a).localeCompare(taskSortDate(b))).map(trow).join("");
@@ -3844,7 +3811,7 @@ function completeTaskWithCat(x,anchor,opts={}){
 }
 
 function spawnMiniConfetti(anchor){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let r;if(anchor&&anchor.getBoundingClientRect)r=anchor.getBoundingClientRect();else return;const burst=document.createElement("span");burst.className="mini-confetti-burst";burst.style.left=(r.left+r.width/2)+"px";burst.style.top=(r.top+r.height/2)+"px";burst.innerHTML=Array.from({length:7},(_,i)=>`<i style="--h:${[25,48,145,178,205,285,340][i]} ;--dx:${Math.round(Math.cos(i*Math.PI*2/7)*28)}px;--dy:${Math.round(Math.sin(i*Math.PI*2/7)*25)}px;--r:${i*51}deg"></i>`).join("");document.body.appendChild(burst);setTimeout(()=>burst.remove(),850)}
-function addCozyCatWidget(){const target=$("focus");if(!target||target.querySelector("[data-cat-piano]"))return;target.insertAdjacentHTML("beforeend",`<div class="cozy-cat-piano" data-cat-piano role="group" aria-label="Мяу-пауза"><span class="cozy-cat-scene m3e-meow-wrap" data-cat-talk role="button" tabindex="0" aria-label="Поговорить с котиком" title="Поговорить с котиком"><svg class="m3e-meow-svg" viewBox="0 0 72 60" width="64" height="54" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="m3e-cat-tail" d="M50 45c9 0 14-6 12.5-12.5-1-4.5-4.5-6-7-4" stroke="#86ecc9" stroke-width="5.5" stroke-linecap="round"/><rect x="16" y="29" width="36" height="24" rx="12" fill="#4fd9ad"/><rect x="24" y="34" width="20" height="16" rx="8" fill="#d9fff0"/><ellipse cx="23" cy="52" rx="5.5" ry="3.8" fill="#d9fff0"/><ellipse cx="45" cy="52" rx="5.5" ry="3.8" fill="#d9fff0"/><g class="m3e-cat-head"><path d="M16 25l-2.5-14 12.5 7.5h16L54.5 11 52 25z" fill="#86ecc9"/><path d="M18.5 22l-1.5-8.5 8 4.8z" fill="#ff9f9b"/><path d="M49.5 22l1.5-8.5-8 4.8z" fill="#ff9f9b"/><rect x="14" y="15" width="40" height="26" rx="13" fill="#86ecc9"/><circle cx="22.5" cy="31" r="3.6" fill="#ff9f9b" opacity=".75"/><circle cx="45.5" cy="31" r="3.6" fill="#ff9f9b" opacity=".75"/><g class="m3e-cat-eyes"><circle cx="27" cy="27" r="3.2" fill="#0b241d"/><circle cx="28" cy="26" r="1.1" fill="#ffffff"/><circle cx="41" cy="27" r="3.2" fill="#0b241d"/><circle cx="42" cy="26" r="1.1" fill="#ffffff"/></g><path d="M32 31h4l-2 2.4z" fill="#0b241d"/><path d="M31.2 33.8c1 1.4 2.4 1.4 2.8.4.4 1 1.8 1 2.8-.4" stroke="#0b241d" stroke-width="1.6" stroke-linecap="round"/></g><g class="m3e-cat-note"><path d="M58 13V5l7.5-2v8" stroke="#9fd0eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="13.5" r="2.6" fill="#9fd0eb"/><circle cx="63.5" cy="11.5" r="2.6" fill="#9fd0eb"/></g></svg></span><span class="cozy-cat-copy"><b>Мяу-пауза</b><small>Котик играет, ты выдыхаешь</small></span><span class="cozy-music-actions" aria-label="Музыкальные сервисы"><a class="cozy-music-link" href="https://youtube.com/playlist?list=PLXbG_nz8mir8&amp;si=NflTdYCQgqPvzxQI" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8z"/><path fill="#fff" d="M9.6 8.5v7l6.2-3.5z"/></svg></a><a class="cozy-music-link" href="https://open.spotify.com/playlist/7n1FyhUdXXtWeuDTu5L3QP?si=LvUSliHpSOmODQN-NXdVHg&amp;utm_source=copy-link&amp;pi=BLF9iPSFTB-Jt&amp;sci=spotify%3Acard-config%3A3p3Jp74tE6edBytB99R4vn" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5" fill="#1DB954"/><path d="M5.5 9.2c4.1-1.2 8.8-.8 12.7 1.2M6.6 12.1c3.3-.9 6.6-.5 9.6 1M7.6 14.9c2.4-.6 4.7-.3 6.6.7" fill="none" stroke="#10251A" stroke-width="1.65" stroke-linecap="round"/></svg></a></span></div>`)}
+function addCozyCatWidget(){const target=$("focus");if(!target||target.querySelector("[data-cat-piano]"))return;target.insertAdjacentHTML("beforeend",`<div class="cozy-cat-piano" data-cat-piano role="group" aria-label="Мяу-пауза"><span class="cozy-cat-scene m3e-meow-wrap" data-cat-talk role="button" tabindex="0" aria-label="${SET?.locale==="en"?"Talk to the cat":"Поговорить с котиком"}" title="${SET?.locale==="en"?"Talk to the cat":"Поговорить с котиком"}"><svg class="m3e-meow-svg" viewBox="0 0 72 60" width="64" height="54" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="m3e-cat-tail" d="M50 45c9 0 14-6 12.5-12.5-1-4.5-4.5-6-7-4" stroke="#86ecc9" stroke-width="5.5" stroke-linecap="round"/><rect x="16" y="29" width="36" height="24" rx="12" fill="#4fd9ad"/><rect x="24" y="34" width="20" height="16" rx="8" fill="#d9fff0"/><ellipse class="m3e-cat-paw-l" cx="23" cy="52" rx="5.5" ry="3.8" fill="#d9fff0"/><ellipse class="m3e-cat-paw-r" cx="45" cy="52" rx="5.5" ry="3.8" fill="#d9fff0"/><g class="m3e-cat-head"><path d="M16 25l-2.5-14 12.5 7.5h16L54.5 11 52 25z" fill="#86ecc9"/><path d="M18.5 22l-1.5-8.5 8 4.8z" fill="#ff9f9b"/><path d="M49.5 22l1.5-8.5-8 4.8z" fill="#ff9f9b"/><rect x="14" y="15" width="40" height="26" rx="13" fill="#86ecc9"/><circle cx="22.5" cy="31" r="3.6" fill="#ff9f9b" opacity=".75"/><circle cx="45.5" cy="31" r="3.6" fill="#ff9f9b" opacity=".75"/><g class="m3e-cat-eyes"><circle cx="27" cy="27" r="3.2" fill="#0b241d"/><circle cx="28" cy="26" r="1.1" fill="#ffffff"/><circle cx="41" cy="27" r="3.2" fill="#0b241d"/><circle cx="42" cy="26" r="1.1" fill="#ffffff"/></g><path d="M32 31h4l-2 2.4z" fill="#0b241d"/><path d="M31.2 33.8c1 1.4 2.4 1.4 2.8.4.4 1 1.8 1 2.8-.4" stroke="#0b241d" stroke-width="1.6" stroke-linecap="round"/></g><g class="m3e-cat-note"><path d="M58 13V5l7.5-2v8" stroke="#9fd0eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="13.5" r="2.6" fill="#9fd0eb"/><circle cx="63.5" cy="11.5" r="2.6" fill="#9fd0eb"/></g></svg></span><span class="cozy-cat-copy"><b>${SET?.locale==="en"?"Meow break":"Мяу-пауза"}</b><small>${SET?.locale==="en"?"The cat plays, you breathe":"Котик играет, ты выдыхаешь"}</small></span><span class="cozy-music-actions" aria-label="Музыкальные сервисы"><a class="cozy-music-link" href="https://youtube.com/playlist?list=PLXbG_nz8mir8&amp;si=NflTdYCQgqPvzxQI" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8z"/><path fill="#fff" d="M9.6 8.5v7l6.2-3.5z"/></svg></a><a class="cozy-music-link" href="https://open.spotify.com/playlist/7n1FyhUdXXtWeuDTu5L3QP?si=LvUSliHpSOmODQN-NXdVHg&amp;utm_source=copy-link&amp;pi=BLF9iPSFTB-Jt&amp;sci=spotify%3Acard-config%3A3p3Jp74tE6edBytB99R4vn" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5" fill="#1DB954"/><path d="M5.5 9.2c4.1-1.2 8.8-.8 12.7 1.2M6.6 12.1c3.3-.9 6.6-.5 9.6 1M7.6 14.9c2.4-.6 4.7-.3 6.6.7" fill="none" stroke="#10251A" stroke-width="1.65" stroke-linecap="round"/></svg></a></span></div>`)}
 function renderFocus(){H=normalizeHabits(H);const hp=H.reduce((a,h)=>a+Math.min(habitWeekCount(h),h.goal),0),hg=H.reduce((a,h)=>a+h.goal,0);
 const wt=T.filter(x=>taskHasDate(x)&&isoWeekKey(pd(taskPlanDate(x)||taskDeadlineDate(x)))===isoWeekKey(today)),wd2=wt.filter(x=>x.s==="done").length,tot=hg+wt.length,dn=hp+wd2,pc=tot?Math.round(dn/tot*100):0;
 const moodIndex=pc>=100?5:Math.floor(pc/20),baseEm=["😖","😕","😐","🙂","😄","🥳"][moodIndex],em=SET.festival==="halloween"?"🎃":SET.festival==="christmas"?"🎅":baseEm,L=loadOf(WK),l=lvl(L.v);$("wkc").className="card c4 l"+l;
@@ -3871,11 +3838,11 @@ function renderTasks(){document.dispatchEvent(new Event("ww:tasks-before-render"
 VW="list";if(BK!=="all"&&!BL[BK])BK="all";const q=$("q")?.value.trim().toLocaleLowerCase("ru-RU")||"",allBlocks=BK==="all",B=allBlocks?{n:"Все блоки",c:"var(--p)"}:BL[BK],allMatches=T.filter(x=>(allBlocks||x.b===BK)&&matchesTaskQuery(x,q)),archived=allMatches.filter(x=>x.s==="done").sort((a,b)=>(b.completedAt||b.updatedAt||"").localeCompare(a.completedAt||a.updatedAt||"")),l=allMatches.filter(x=>x.s!=="done"),dn=archived.length,pct=allMatches.length?Math.round(dn/allMatches.length*100):0;
 const op=l.slice().sort((a,b)=>taskSortDate(a).localeCompare(taskSortDate(b))),nearestDeadline=op.filter(x=>taskDeadlineDate(x)).sort((a,b)=>taskDeadlineDate(a).localeCompare(taskDeadlineDate(b)))[0],hrs=op.reduce((sum,x)=>sum+x.h,0);
 let h=`<div class="bts"><button class="bt ${allBlocks?"on":""}" data-bk="all" style="--c:var(--p)">Все</button>${orderedBlockEntries().map(([k,b])=>`<button class="bt ${k===BK?"on":""}" data-bk="${k}" style="--c:${b.c}">${esc(b.n)}</button>`).join("")}</div>`;
-h=h.replace(/<\/div>$/g,'<button type="button" class="ib tasks-add-plus" data-add-current-task title="Добавить задачу" aria-label="Добавить задачу"><span class="i">add</span></button></div>');h+=`<div class="bh" style="--c:${B.c}"><div><h3>${esc(B.n)}</h3><div style="color:var(--tx2)">${l.length} активных задач · ${dn} в архиве</div><div class="bar"><i style="width:${pct}%"></i></div></div><div class="kv2"><b>${hrs} ч</b>осталось по активным задачам</div><div class="kv2"><b>${nearestDeadline?fmt(pd(taskDeadlineDate(nearestDeadline)),{day:"numeric",month:"short"}):"—"}</b>ближайший дедлайн</div></div>`;
+h=h.replace(/<\/div>$/g,'<button type="button" class="ib tasks-add-plus" data-add-current-task title="Добавить задачу" aria-label="Добавить задачу"><span class="i">add</span></button></div>');h+=`<div class="bh" style="--c:${B.c}"><div><h3>${esc(B.n)}</h3><div style="color:var(--tx2)">${l.length} активных задач · ${dn} в архиве</div><div class="bar"><i style="width:${pct}%"></i></div></div><div class="kv2"><b>${hrs} ч</b>осталось по активным задачам</div><div class="kv2"><b>${nearestDeadline?fmt(pd(taskDeadlineDate(nearestDeadline)),{day:"numeric",month:"short"}):"—"}</b>${SET?.locale==="en"?"next deadline":"ближайший дедлайн"}</div></div>`;
 
 if(VW==="board")h+=`<div class="board" id="bboard"></div>`;
 else{const g={};orderedBlockEntries().forEach(([blockId,block])=>{l.filter(x=>x.b===blockId).forEach(x=>{const k=(allBlocks?(block?.n||"Блок")+" · ":"")+(x.sub||"Без проекта");(g[k]=g[k]||[]).push(x)})});
-h+=Object.entries(g).map(([n,a])=>`<div class="sg"><h4><span class="sg-title">${esc(n)}</span><span class="sg-right"><span class="chip task-count-pill">${taskCountLabel(a.length)}</span><button type="button" class="group-add" data-addt-context="${a[0].b}" data-addsub-context="${encodeURIComponent(a[0].sub||"")}" aria-label="Добавить задачу в ${esc(n)}"><span class="i">add</span></button></span></h4>${a.sort((p,q)=>taskSortDate(p).localeCompare(taskSortDate(q))).map(x=>`<div class="row task-list-row" data-ot="${x.id}"><span class="i f" data-cy="${x.id}" title="Изменить этап задачи" style="color:${x.s==="doing"?"var(--p)":"var(--tx2)"}">${SC(x.s)?.[2]||"radio_button_unchecked"}</span><span class="nm">${esc(x.t)}<small>${SC(x.s)?.[1]||"Запланировано"} ${taskPlanDate(x)?"план "+fmt(pd(taskPlanDate(x)),{day:"numeric",month:"short"}):taskDeadlineDate(x)?"дедлайн "+fmt(pd(taskDeadlineDate(x)),{day:"numeric",month:"short"}):"без даты"}</small></span><span class="task-side-chips">${priorityFlagChip(x)}${taskDateBadge(x)}</span></div>${subtaskMarkup(x,2)}`).join("")}</div>`).join("")||`<div class="card empty-cat"><span class="empty-cat-face">🐈‍⬛</span><span>Задач пока нет. Котик составит компанию, пока ты выбираешь первый маленький шаг.</span></div>`}
+h+=Object.entries(g).map(([n,a])=>`<div class="sg"><h4><span class="sg-title">${esc(n)}</span><span class="sg-right"><span class="chip task-count-pill">${taskCountLabel(a.length)}</span><button type="button" class="group-add" data-addt-context="${a[0].b}" data-addsub-context="${encodeURIComponent(a[0].sub||"")}" aria-label="Добавить задачу в ${esc(n)}"><span class="i">add</span></button></span></h4>${a.sort((p,q)=>taskSortDate(p).localeCompare(taskSortDate(q))).map(x=>`<div class="row task-list-row" data-ot="${x.id}"><span class="i f" data-cy="${x.id}" title="Изменить этап задачи" style="color:${x.s==="doing"?"var(--p)":"var(--tx2)"}">${SC(x.s)?.[2]||"radio_button_unchecked"}</span><span class="nm">${esc(x.t)}<small>${SET?.locale==="en"?(x.s==="done"?"Done":x.s==="doing"?"In progress":"Planned"):(SC(x.s)?.[1]||"Запланировано")} ${taskPlanDate(x)?(SET?.locale==="en"?"planned ":"план ")+fmt(pd(taskPlanDate(x)),{day:"numeric",month:"short"}):taskDeadlineDate(x)?(SET?.locale==="en"?"due ":"дедлайн ")+fmt(pd(taskDeadlineDate(x)),{day:"numeric",month:"short"}):(SET?.locale==="en"?"no date":"без даты")}</small></span><span class="task-side-chips">${priorityFlagChip(x)}${taskDateBadge(x)}</span></div>${subtaskMarkup(x,2)}`).join("")}</div>`).join("")||`<div class="card empty-cat"><span class="empty-cat-face">🐈‍⬛</span><span>Задач пока нет. Котик составит компанию, пока ты выбираешь первый маленький шаг.</span></div>`}
 const recentArchive=archived.slice(0,3);
 h+=`<section class="card c12 archive-card"><div class="archive-head"><div><h2><span class="i f">inventory_2</span> Архив</h2></div><span class="archive-count">${archived.length}</span></div>${recentArchive.length?`<div class="archive-list">${recentArchive.map(archiveRowMarkup).join("")}</div>${archived.length>3?`<div class="archive-more-wrap"><button type="button" class="btn n o archive-more" data-open-archive="1"><span class="i">more_horiz</span> Ещё · ${archived.length-3}<span class="i">arrow_forward</span></button></div>`:""}`:`<div class="archive-empty"><span class="cat-face">🐈‍⬛</span><span>Пока пусто — я тут приглядываю за твоими будущими победами.</span><button type="button" class="cyber-cat-button" data-cat-talk><span class="cat-face">🐾</span> Спросить котика</button></div>`}</section>`;
 $("pg-tasks").innerHTML=h;if(VW==="board")renderBoard("bboard",BK);document.dispatchEvent(new Event("ww:tasks-rendered"))
@@ -4492,7 +4459,7 @@ function saveLibraryBook(id){
 }
 function deleteLibraryBook(id){const previousBooks=deepCloneData(LIB_BOOKS),previousDeleted=deepCloneData(LIBRARY_DELETIONS),exists=LIB_BOOKS.some(book=>book.id===id);if(!exists)return closeM();LIB_BOOKS=LIB_BOOKS.filter(book=>book.id!==id);LIBRARY_DELETIONS[id]=new Date().toISOString();if(!save()){LIB_BOOKS=previousBooks;LIBRARY_DELETIONS=previousDeleted;return toast("Не удалось удалить карточку.")}closeM();renderLibrary();toast("Карточка удалена. Ссылка не затронута.")}
 function renderPage(){({tasks:renderTasks,archive:renderArchive,cal:renderCal,library:renderLibrary,profile:renderProfile}[PG]||(()=>{}))()}
-function setMobileQuickMenu(open){const menu=$("mobileQuickMenu"),backdrop=$("mobileQuickBackdrop"),fab=$("mobileFab");if(!menu||!backdrop||!fab)return;const active=!!open&&PG==="home"&&window.matchMedia("(max-width:720px)").matches;menu.hidden=!active;backdrop.hidden=!active;menu.setAttribute("aria-hidden",String(!active));backdrop.setAttribute("aria-hidden",String(!active));fab.classList.toggle("is-open",active);fab.setAttribute("aria-expanded",String(active));fab.setAttribute("aria-label",active?"Закрыть меню добавления":"Добавить задачу или мероприятие");fab.title=active?"Закрыть":"Добавить"}
+function setMobileQuickMenu(open){const menu=$("mobileQuickMenu"),backdrop=$("mobileQuickBackdrop"),fab=$("mobileFab");if(!menu||!backdrop||!fab)return;const en=SET?.locale==="en";const active=!!open&&window.matchMedia("(max-width:720px)").matches;menu.hidden=!active;backdrop.hidden=!active;menu.setAttribute("aria-hidden",String(!active));backdrop.setAttribute("aria-hidden",String(!active));fab.classList.toggle("is-open",active);fab.setAttribute("aria-expanded",String(active));fab.setAttribute("aria-label",active?(en?"Close add menu":"Закрыть меню добавления"):(en?"Add task or event":"Добавить задачу или мероприятие"));fab.title=active?(en?"Close":"Закрыть"):(en?"Add":"Добавить")}
 function closeMobileQuickMenu(){setMobileQuickMenu(false)}
 function syncEventAllDayUI(){const allDay=!!$("f_allDay")?.checked||$("f_k")?.value==="holiday";$("eventTimeFields")?.classList.toggle("is-all-day",allDay);$("eventTimeZoneField")?.classList.toggle("hide",allDay);document.querySelectorAll("#eventTimeFields .event-time-control input").forEach(input=>{input.disabled=allDay})}
 function syncEventRepeatUI(){const repeat=$("f_rec")?.value||"none",show=repeat!=="none";$("eventRepeatUntil")?.classList.toggle("hide",!show);$("eventRepeatGrid")?.classList.toggle("has-until",show);$("wdbox")?.classList.toggle("hide",repeat!=="week"&&repeat!=="biweek")}
@@ -4510,7 +4477,7 @@ function initAppBackNavigation(){
 function go(p){const previousPage=PG;if(p==="stats")p="home";closeMobileQuickMenu();if(APP_NAV_READY&&!APP_NAV_REPLAY&&p!==PG){APP_NAV_SEQUENCE++;try{history.pushState({__wwAppPage:p,__wwAppSequence:APP_NAV_SEQUENCE},"",location.href)}catch(e){}}PG=p;document.querySelectorAll(".ni").forEach(n=>n.classList.toggle("on",n.dataset.p===(p==="archive"?"tasks":p)));
 const id=p==="profile"?"set":p;document.querySelectorAll(".page").forEach(e=>{const on=e.id==="pg-"+id;e.classList.toggle("on",on);if(on){e.classList.remove("page-enter");void e.offsetWidth;e.classList.add("page-enter")}});
 if(p==="home")head();else $("hello").textContent=NAMES[p];
-const top=$("appTop");top?.classList.toggle("library-page-head",p==="library");top?.classList.toggle("quiet-page-head",["cal","tasks"].includes(p));top?.classList.toggle("compact-add-controls",["cal","tasks"].includes(p));document.body.classList.toggle("calendar-view-fixed",p==="cal");const ed=p==="home"||p==="cal"||p==="tasks";["addT","addE"].forEach(i=>$(i).classList.toggle("hide",!ed));const aiModeButton=$("aiModeButton");if(aiModeButton)aiModeButton.classList.toggle("hide",p!=="home");if($("mobileFab"))$("mobileFab").classList.toggle("hide",!ed);$("srch").classList.toggle("hide",!(p==="tasks"||p==="archive"));renderPage();document.dispatchEvent(new CustomEvent("ww:page-changed",{detail:{page:p,previousPage}}))}
+const top=$("appTop");top?.classList.toggle("library-page-head",p==="library");top?.classList.toggle("quiet-page-head",["cal","tasks"].includes(p));top?.classList.toggle("compact-add-controls",["cal","tasks"].includes(p));document.body.classList.toggle("calendar-view-fixed",p==="cal");const ed=p==="home"||p==="cal"||p==="tasks";["addT","addE"].forEach(i=>$(i).classList.toggle("hide",!ed));const aiModeButton=$("aiModeButton");if(aiModeButton)aiModeButton.classList.toggle("hide",p!=="home");if($("mobileFab"))$("mobileFab").classList.remove("hide");$("srch").classList.toggle("hide",!(p==="tasks"||p==="archive"));renderPage();document.dispatchEvent(new CustomEvent("ww:page-changed",{detail:{page:p,previousPage}}))}
 function all(){renderToday();renderDL();renderFocus();renderBoard();renderBars();renderPage()}
 // ---------- действия ----------
 async function saveT(id){if(TASK_SAVE_BUSY)return;TASK_SAVE_BUSY=true;const saveButton=$("md")?.querySelector("[data-savet]"),originalButtonMarkup=saveButton?.innerHTML;if(saveButton){saveButton.disabled=true;saveButton.setAttribute("aria-busy","true");saveButton.textContent=$("ov")?.classList.contains("task-create-compact")?"…":"Сохраняем…"}const updateTaskSaveProgress=label=>{if(saveButton?.isConnected)saveButton.textContent=label};let committed=false;try{const t=$("f_t").value.trim();if(!t){toast("Введите название");return}const planValue=$("f_planDate")?.value||"",deadlineValue=$("f_d")?.value||"",hoursRaw=$("f_h")?.value??"",repeatFormPresent=!!$("f_repeatUnit"),repeatUnit=repeatFormPresent?String($("f_repeatUnit").value||"none"):"none",repeatIntervalRaw=repeatFormPresent?($("f_repeatInterval")?.value??"1"):"1",repeatInterval=Number(repeatIntervalRaw),repeatPanel=$("taskRepeatCreate"),lockedRepeatAnchor=repeatPanel?.dataset.repeatAnchorLocked==="true"&&validISODate(repeatPanel.dataset.repeatAnchor)?repeatPanel.dataset.repeatAnchor:"",repeatAnchorDate=lockedRepeatAnchor||planValue||deadlineValue||ds(today);if(repeatFormPresent&&repeatUnit!=="none"&&!["none","day","week","month","year"].includes(repeatUnit))throw new Error("Выбери корректный период повторения.");if(repeatFormPresent&&repeatUnit!=="none"&&(!Number.isInteger(repeatInterval)||repeatInterval<1||repeatInterval>365))throw new Error("Интервал повтора должен быть целым числом от 1 до 365.");const newRepeatRule=repeatFormPresent&&repeatUnit!=="none"?{unit:repeatUnit,interval:repeatInterval,anchorDate:repeatAnchorDate}:null;if(planValue&&!validISODate(planValue))throw new Error("Укажите корректную плановую дату.");if(deadlineValue&&!validISODate(deadlineValue))throw new Error("Укажите корректный дедлайн.");if(planValue&&deadlineValue&&planValue>deadlineValue)throw new Error("Плановая дата не может быть позже дедлайна.");if(hoursRaw.trim()===""||!Number.isFinite(Number(hoursRaw))||Number(hoursRaw)<0||Number(hoursRaw)>1000)throw new Error("Оценка времени должна быть числом от 0 до 1000 часов.");const rows=[...document.querySelectorAll("#f_subtasks .check-edit-row")],subtasks=rows.map(r=>({id:r.dataset.formsubrow,t:r.querySelector("[data-st-text]").value.trim(),done:r.querySelector("[data-st-done]").checked})).filter(st=>st.t);const attachments=FORM_ATTACHMENTS.map(a=>({...a}));const existing=id?T.find(y=>sameId(y.id,id)):null;if(id&&!existing)throw new Error("Задача уже изменилась на другом устройстве. Открой её заново и повтори сохранение.");const originalTask=existing?deepCloneData(existing):null;const originalUpdatedAt=String(existing?.updatedAt||"");let autoCompleted=false;const o={t,b:$("f_b").value,sub:$("f_sub").value.trim(),planDate:planValue,s0:planValue,d:deadlineValue,h:Number(hoursRaw),p:+$("f_p").value||2,s:existing?.s||"todo",ev:existing?.ev||null,completedAt:existing?.completedAt||null,desc:$("f_desc").value,links:existing?.links||[],attachments,subtasks,repeatRule:repeatFormPresent?newRepeatRule:(existing?.repeatRule||null),repeatSeriesId:existing?.repeatSeriesId||null,repeatIndex:existing?.repeatIndex??0,updatedAt:new Date().toISOString()};if(subtasks.length&&subtasks.every(st=>st.done)&&o.s!=="done"){o.s="done";o.completedAt=o.updatedAt;autoCompleted=true}o.s0=o.planDate;const taskId=existing?existing.id:(id?String(id):nid());o.id=taskId;
@@ -4717,7 +4684,7 @@ if(a=g("[data-addhabit]")){formHabit();return}
 if(a=g("[data-edit-habit]")){formHabit(a.dataset.editHabit);return}
 if(a=g("[data-savehabit]")){const id=a.dataset.savehabit,title=$("habitTitle").value.trim(),goal=Math.max(1,Math.min(7,parseInt($("habitGoal").value,10)||1));if(!title)return toast("Напиши название привычки");if(id){const h=H.find(x=>String(x.id)===String(id));if(h){Object.assign(h,{t:title,goal,updatedAt:new Date().toISOString()});delete h.b}}else H.push({id:"habit-"+Date.now().toString(36),t:title,goal,log:[],logOps:{},legacyCounts:{},updatedAt:new Date().toISOString()});H=normalizeHabits(H);save();closeM();all();toast(id?"Привычка обновлена 🌱":"Привычка добавлена — пусть растёт понемногу 🌱");return}
 if(a=g("[data-deletehabit]")){armUndoDelete("Привычка удалена");H=H.filter(x=>String(x.id)!==String(a.dataset.deletehabit));save();sealUndoDelete();all();renderProfile();return}
- if(a=g("[data-mobile-fab]")){if(PG==="home"){setMobileQuickMenu($("mobileQuickMenu")?.hidden!==false);return}closeMobileQuickMenu();if(PG==="cal"){formE();return}if(PG==="tasks"){formT();return}return}
+ if(a=g("[data-mobile-fab]")){setMobileQuickMenu($("mobileQuickMenu")?.hidden!==false);return}
 if(g("[data-mobile-quick-close]")){closeMobileQuickMenu();return}
 if(a=g("[data-mobile-add]")){const kind=a.dataset.mobileAdd;closeMobileQuickMenu();kind==="task"?formT():formE();return}
 if(a=g("[data-complete-task],[data-complete-overdue]")){const id=a.dataset.completeTask||a.dataset.completeOverdue,x=T.find(y=>sameId(y.id,id));if(!x)return;completeTaskWithCat(x,a,{closeModal:true,celebration:true});return}
@@ -5055,7 +5022,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 </script>
 <script src="./ai-mode.js?rev=7" integrity="sha256-2i9sc/C7fE3uO7rq2wNTGu+0JBhJUTakwDpQxuQHw6c=" crossorigin="anonymous"></script>
 <script src="./ics-import.js?rev=6" integrity="sha256-vKG84kzC8c6eRTVEwhvK2lfGotwfo7dGs/BpF5hfjmI=" crossorigin="anonymous"></script>
-<script src="./calendar-mobile-polish.js?rev=4.0.35" integrity="sha256-oFobB+XHxWh5R0dujc7gVDDVwLejoFIixL41KJglbdQ=" crossorigin="anonymous"></script>
+<script src="./calendar-mobile-polish.js?rev=4.0.36" integrity="sha256-zShoiCOhXi4HvhmuW8Dw25Xh4tZxml8hvexEZGTLsQs=" crossorigin="anonymous"></script>
 <script src="./calendar-week-number.js?rev=5" integrity="sha256-2NYLbDqwNIDmmcHbjzJlazZjDeT7R0askqF8lrPS+HA=" crossorigin="anonymous"></script>
 </body>
 </html>

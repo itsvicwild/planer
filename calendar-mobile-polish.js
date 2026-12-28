@@ -211,7 +211,16 @@
     preview.className="ww-swipe-panel ww-swipe-preview";preview.innerHTML=result.html;
     s.saved={overflow:s.root.style.overflow,position:s.root.style.position,touchAction:s.root.style.touchAction,minHeight:s.root.style.minHeight};
     s.root.style.overflow="hidden";s.root.style.position="relative";s.root.style.touchAction="pan-y";s.root.style.minHeight="1px";
-    while(s.root.firstChild)current.appendChild(s.root.firstChild);
+    const headerEl=s.kind==="cal"?s.root.querySelector(".cn"):null;
+    if(headerEl){
+      s.headerEl=headerEl;
+      const previewHeader=preview.querySelector(".cn");
+      if(previewHeader){s.nextHeaderTitle=previewHeader.querySelector("h2,.ct,b")?.innerHTML||"";previewHeader.remove();}
+      const nodesToMove=Array.from(s.root.childNodes).filter(n=>n!==headerEl);
+      nodesToMove.forEach(n=>current.appendChild(n));
+    }else{
+      while(s.root.firstChild)current.appendChild(s.root.firstChild);
+    }
     if(step>0){track.append(current,preview);s.currentPanel=current;}else{track.append(preview,current);s.currentPanel=current;}
     s.previewPanel=preview;s.root.appendChild(track);
     for(const panel of [current,preview]){
@@ -249,6 +258,15 @@
           s.root.style.overflow=s.saved.overflow;s.root.style.position=s.saved.position;
           s.root.style.touchAction=s.saved.touchAction;s.root.style.minHeight=s.saved.minHeight;
           s.root.appendChild(content);
+          if(s.headerEl){
+            const titleEl=s.headerEl.querySelector("h2,.ct,b");
+            if(titleEl&&s.nextHeaderTitle){
+              titleEl.innerHTML=s.nextHeaderTitle;
+              titleEl.classList.remove("ww-cal-title-fade");
+              void titleEl.offsetWidth;
+              titleEl.classList.add("ww-cal-title-fade");
+            }
+          }
           if(s.savedScrollTop!==null){
             const card=s.root.querySelector(".wcard");
             if(card){void card.getBoundingClientRect();card.scrollTop=s.savedScrollTop;card.scrollLeft=s.savedScrollLeft||0;}
