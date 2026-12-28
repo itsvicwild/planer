@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wxcq2guVbISZVCrwg17q/XnFujrgwFf8dSFCH6Aqz8E=' 'sha256-H+76nYkfW4YPJgl2ictrDCDSLTAJWt9WuR+kxZxaA/w=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zMATF7JIjWqbvuJLxQM6Cnr88YapjyX0zZU2E0YN3Rc=' 'sha256-H+76nYkfW4YPJgl2ictrDCDSLTAJWt9WuR+kxZxaA/w=' 'sha256-HDOeS/AfUS9OzUZlFK7y9DGsvUQkWJxjmqLPiRvHyto='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://adsfjbrjgimgovtcjqvl.supabase.co wss://adsfjbrjgimgovtcjqvl.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Wild Workspace</title>
 <meta name="description" content="Wild Workspace — личное пространство для задач, привычек, событий и маленьких побед.">
 <meta name="theme-color" content="#0e1411">
@@ -2873,6 +2873,39 @@ button[aria-busy="true"]::before{
 @media (prefers-reduced-motion:reduce){
   .m3e-cat-eyes{animation:none!important}
 }
+
+/* === Material 3 Expressive v9 — Flag in Task Modal, Clickable Cat SVG & Unclipped Tasks Circle === */
+.m3e-meow-wrap[data-cat-talk]{
+  cursor:pointer!important;
+  border-radius:var(--m3-r-m)!important;
+  outline:none;
+  transition:transform var(--m3-dur-spatial-fast) var(--m3-spatial-fast)!important;
+}
+.m3e-meow-wrap[data-cat-talk]:active{transform:scale(.92)!important}
+.m3e-meow-wrap[data-cat-talk]:focus-visible{
+  outline:2px solid var(--p)!important;
+  outline-offset:3px!important;
+}
+
+/* Fix clipped left circle/checkbox icon in Tasks list (prevent flex-shrink < 24px) */
+#pg-tasks .row > [data-cy],
+.task-list-row > [data-cy],
+.row > .i[data-cy]{
+  flex:0 0 24px!important;
+  width:24px!important;
+  height:24px!important;
+  min-width:24px!important;
+  display:inline-grid!important;
+  place-items:center!important;
+  overflow:hidden!important;
+  line-height:1!important;
+}
+.task-list-row{padding-inline-start:12px!important;overflow:visible!important}
+
+@media (prefers-reduced-motion:reduce){
+  .m3e-meow-wrap[data-cat-talk]{transition:none!important}
+  .m3e-meow-wrap[data-cat-talk]:active{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -2956,7 +2989,7 @@ button[aria-busy="true"]::before{
     <section class="card c4 acc"><h2><span class="i f">today</span>Сегодня</h2><div id="today"></div></section>
     <section class="card c4" id="dlCard"><h2 id="dlTitle"><span class="i f">flag</span>Скоро</h2><div id="dl"></div></section>
     <section class="card c4" id="wkc"><h2><span class="i f">target</span>Неделя <span id="wk"></span></h2><div id="focus"></div></section>
-    <section class="card c12"><div class="home-week-head"><h2><span class="i f">view_kanban</span>Задачи на неделю</h2><div class="home-week-actions"><button type="button" class="cyber-cat-button cat-quick" data-cat-talk title="Поговорить с киберкотиком" aria-label="Поговорить с киберкотиком"><span class="cat-face">🐈‍⬛</span><span class="cat-quick-label">Котик</span></button><div class="seg" style="margin:0"><button type="button" data-home-vw="board" class="on">Доска</button><button type="button" data-home-vw="list">Список</button></div></div></div><div class="board w" id="board"></div></section>
+    <section class="card c12"><div class="home-week-head"><h2><span class="i f">view_kanban</span>Задачи на неделю</h2><div class="home-week-actions"><div class="seg" style="margin:0"><button type="button" data-home-vw="board" class="on">Доска</button><button type="button" data-home-vw="list">Список</button></div></div></div><div class="board w" id="board"></div></section>
     <section class="card c12"><h2><span class="i f">bar_chart</span>Загруженность по неделям, часы</h2><div class="bars" id="bars"></div><div class="weekly-load-detail" id="weeklyLoadDetail" hidden></div></section>
     <div class="home-edge-jump-hint" id="homeEdgeJumpHint" aria-hidden="true"><span>К задачам</span><span class="i">arrow_forward</span></div>
   </div>
@@ -3576,7 +3609,7 @@ function showT(id){const x=T.find(y=>String(y.id)===String(id));if(!x)return;
  +action("delete",`data-delt="${esc(x.id)}"`,en?"Delete task":"Удалить задачу","d")
  +action("edit",`data-edt="${esc(x.id)}"`,en?"Edit task":"Редактировать задачу","o")
  +action("close",'data-close',en?"Close":"Закрыть");
- openM(`<div class="task-view-tags"><span class="chip" style="background:${cssColor(block.c)};color:#101514">${esc(block.n)}</span>${x.sub?`<span class="chip task-view-subchip">${esc(x.sub)}</span>`:""}<span class="chip task-view-prio pr-f${priority(x)}">${PN[priority(x)]}</span>${hourBadgeChip(x)}</div><h3 style="margin-top:10px">${esc(x.t)}</h3>`
+ openM(`<div class="task-view-tags"><span class="chip" style="background:${cssColor(block.c)};color:#101514">${esc(block.n)}</span>${x.sub?`<span class="chip task-view-subchip">${esc(x.sub)}</span>`:""}${priorityFlagChip(x)}${hourBadgeChip(x)}</div><h3 style="margin-top:10px">${esc(x.t)}</h3>`
  +kv("Статус",SC(x.s)[1])
  +kv("Запланировано на",plan?dlong(pd(plan)):"")
  +kv("Дедлайн",deadline?dlong(pd(deadline))+(x.s==="done"?"":" "+chip(deadline)):"")
@@ -3811,7 +3844,7 @@ function completeTaskWithCat(x,anchor,opts={}){
 }
 
 function spawnMiniConfetti(anchor){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let r;if(anchor&&anchor.getBoundingClientRect)r=anchor.getBoundingClientRect();else return;const burst=document.createElement("span");burst.className="mini-confetti-burst";burst.style.left=(r.left+r.width/2)+"px";burst.style.top=(r.top+r.height/2)+"px";burst.innerHTML=Array.from({length:7},(_,i)=>`<i style="--h:${[25,48,145,178,205,285,340][i]} ;--dx:${Math.round(Math.cos(i*Math.PI*2/7)*28)}px;--dy:${Math.round(Math.sin(i*Math.PI*2/7)*25)}px;--r:${i*51}deg"></i>`).join("");document.body.appendChild(burst);setTimeout(()=>burst.remove(),850)}
-function addCozyCatWidget(){const target=$("focus");if(!target||target.querySelector("[data-cat-piano]"))return;target.insertAdjacentHTML("beforeend",`<div class="cozy-cat-piano" data-cat-piano role="group" aria-label="Мяу-пауза"><span class="cozy-cat-scene m3e-meow-wrap" aria-hidden="true"><svg class="m3e-meow-svg" viewBox="0 0 72 60" width="64" height="54" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="m3e-cat-tail" d="M50 45c9 0 14-6 12.5-12.5-1-4.5-4.5-6-7-4" stroke="#86ecc9" stroke-width="5.5" stroke-linecap="round"/><rect x="16" y="29" width="36" height="24" rx="12" fill="#4fd9ad"/><rect x="24" y="34" width="20" height="16" rx="8" fill="#d9fff0"/><ellipse cx="23" cy="52" rx="5.5" ry="3.8" fill="#d9fff0"/><ellipse cx="45" cy="52" rx="5.5" ry="3.8" fill="#d9fff0"/><g class="m3e-cat-head"><path d="M16 25l-2.5-14 12.5 7.5h16L54.5 11 52 25z" fill="#86ecc9"/><path d="M18.5 22l-1.5-8.5 8 4.8z" fill="#ff9f9b"/><path d="M49.5 22l1.5-8.5-8 4.8z" fill="#ff9f9b"/><rect x="14" y="15" width="40" height="26" rx="13" fill="#86ecc9"/><circle cx="22.5" cy="31" r="3.6" fill="#ff9f9b" opacity=".75"/><circle cx="45.5" cy="31" r="3.6" fill="#ff9f9b" opacity=".75"/><g class="m3e-cat-eyes"><circle cx="27" cy="27" r="3.2" fill="#0b241d"/><circle cx="28" cy="26" r="1.1" fill="#ffffff"/><circle cx="41" cy="27" r="3.2" fill="#0b241d"/><circle cx="42" cy="26" r="1.1" fill="#ffffff"/></g><path d="M32 31h4l-2 2.4z" fill="#0b241d"/><path d="M31.2 33.8c1 1.4 2.4 1.4 2.8.4.4 1 1.8 1 2.8-.4" stroke="#0b241d" stroke-width="1.6" stroke-linecap="round"/></g><g class="m3e-cat-note"><path d="M58 13V5l7.5-2v8" stroke="#9fd0eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="13.5" r="2.6" fill="#9fd0eb"/><circle cx="63.5" cy="11.5" r="2.6" fill="#9fd0eb"/></g></svg></span><span class="cozy-cat-copy"><b>Мяу-пауза</b><small>Котик играет, ты выдыхаешь</small></span><span class="cozy-music-actions" aria-label="Музыкальные сервисы"><a class="cozy-music-link" href="https://youtube.com/playlist?list=PLXbG_nz8mir8&amp;si=NflTdYCQgqPvzxQI" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8z"/><path fill="#fff" d="M9.6 8.5v7l6.2-3.5z"/></svg></a><a class="cozy-music-link" href="https://open.spotify.com/playlist/7n1FyhUdXXtWeuDTu5L3QP?si=LvUSliHpSOmODQN-NXdVHg&amp;utm_source=copy-link&amp;pi=BLF9iPSFTB-Jt&amp;sci=spotify%3Acard-config%3A3p3Jp74tE6edBytB99R4vn" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5" fill="#1DB954"/><path d="M5.5 9.2c4.1-1.2 8.8-.8 12.7 1.2M6.6 12.1c3.3-.9 6.6-.5 9.6 1M7.6 14.9c2.4-.6 4.7-.3 6.6.7" fill="none" stroke="#10251A" stroke-width="1.65" stroke-linecap="round"/></svg></a></span></div>`)}
+function addCozyCatWidget(){const target=$("focus");if(!target||target.querySelector("[data-cat-piano]"))return;target.insertAdjacentHTML("beforeend",`<div class="cozy-cat-piano" data-cat-piano role="group" aria-label="Мяу-пауза"><span class="cozy-cat-scene m3e-meow-wrap" data-cat-talk role="button" tabindex="0" aria-label="Поговорить с котиком" title="Поговорить с котиком"><svg class="m3e-meow-svg" viewBox="0 0 72 60" width="64" height="54" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="m3e-cat-tail" d="M50 45c9 0 14-6 12.5-12.5-1-4.5-4.5-6-7-4" stroke="#86ecc9" stroke-width="5.5" stroke-linecap="round"/><rect x="16" y="29" width="36" height="24" rx="12" fill="#4fd9ad"/><rect x="24" y="34" width="20" height="16" rx="8" fill="#d9fff0"/><ellipse cx="23" cy="52" rx="5.5" ry="3.8" fill="#d9fff0"/><ellipse cx="45" cy="52" rx="5.5" ry="3.8" fill="#d9fff0"/><g class="m3e-cat-head"><path d="M16 25l-2.5-14 12.5 7.5h16L54.5 11 52 25z" fill="#86ecc9"/><path d="M18.5 22l-1.5-8.5 8 4.8z" fill="#ff9f9b"/><path d="M49.5 22l1.5-8.5-8 4.8z" fill="#ff9f9b"/><rect x="14" y="15" width="40" height="26" rx="13" fill="#86ecc9"/><circle cx="22.5" cy="31" r="3.6" fill="#ff9f9b" opacity=".75"/><circle cx="45.5" cy="31" r="3.6" fill="#ff9f9b" opacity=".75"/><g class="m3e-cat-eyes"><circle cx="27" cy="27" r="3.2" fill="#0b241d"/><circle cx="28" cy="26" r="1.1" fill="#ffffff"/><circle cx="41" cy="27" r="3.2" fill="#0b241d"/><circle cx="42" cy="26" r="1.1" fill="#ffffff"/></g><path d="M32 31h4l-2 2.4z" fill="#0b241d"/><path d="M31.2 33.8c1 1.4 2.4 1.4 2.8.4.4 1 1.8 1 2.8-.4" stroke="#0b241d" stroke-width="1.6" stroke-linecap="round"/></g><g class="m3e-cat-note"><path d="M58 13V5l7.5-2v8" stroke="#9fd0eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="13.5" r="2.6" fill="#9fd0eb"/><circle cx="63.5" cy="11.5" r="2.6" fill="#9fd0eb"/></g></svg></span><span class="cozy-cat-copy"><b>Мяу-пауза</b><small>Котик играет, ты выдыхаешь</small></span><span class="cozy-music-actions" aria-label="Музыкальные сервисы"><a class="cozy-music-link" href="https://youtube.com/playlist?list=PLXbG_nz8mir8&amp;si=NflTdYCQgqPvzxQI" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8z"/><path fill="#fff" d="M9.6 8.5v7l6.2-3.5z"/></svg></a><a class="cozy-music-link" href="https://open.spotify.com/playlist/7n1FyhUdXXtWeuDTu5L3QP?si=LvUSliHpSOmODQN-NXdVHg&amp;utm_source=copy-link&amp;pi=BLF9iPSFTB-Jt&amp;sci=spotify%3Acard-config%3A3p3Jp74tE6edBytB99R4vn" target="_blank" rel="noopener noreferrer" aria-label="Открыть плейлист Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5" fill="#1DB954"/><path d="M5.5 9.2c4.1-1.2 8.8-.8 12.7 1.2M6.6 12.1c3.3-.9 6.6-.5 9.6 1M7.6 14.9c2.4-.6 4.7-.3 6.6.7" fill="none" stroke="#10251A" stroke-width="1.65" stroke-linecap="round"/></svg></a></span></div>`)}
 function renderFocus(){H=normalizeHabits(H);const hp=H.reduce((a,h)=>a+Math.min(habitWeekCount(h),h.goal),0),hg=H.reduce((a,h)=>a+h.goal,0);
 const wt=T.filter(x=>taskHasDate(x)&&isoWeekKey(pd(taskPlanDate(x)||taskDeadlineDate(x)))===isoWeekKey(today)),wd2=wt.filter(x=>x.s==="done").length,tot=hg+wt.length,dn=hp+wd2,pc=tot?Math.round(dn/tot*100):0;
 const moodIndex=pc>=100?5:Math.floor(pc/20),baseEm=["😖","😕","😐","🙂","😄","🥳"][moodIndex],em=SET.festival==="halloween"?"🎃":SET.festival==="christmas"?"🎅":baseEm,L=loadOf(WK),l=lvl(L.v);$("wkc").className="card c4 l"+l;
@@ -4964,6 +4997,8 @@ const HOME_WEEK_MEDIA_QUERY=window.matchMedia("(max-width:720px)");
 HOME_VW=HOME_WEEK_MEDIA_QUERY.matches?"list":"board";
 document.querySelectorAll("[data-home-vw]").forEach(button=>button.classList.toggle("on",button.dataset.homeVw===HOME_VW));
 initAppBackNavigation();initSwipeNavigation();initHomeEdgeNavigation();initLocaleObserver();applyAcc();applyTheme();applyLocale(document.body);head();all();applyLocale(document.body);if(!SET.onboarded)showWelcome();if(AUTH?.user)setTimeout(restoreCloudSession,0);restartCloudPolling();if(!AUTH?.user)setTimeout(()=>collectOrphanAttachments(false).catch(()=>{}),10000);setInterval(()=>{if(AUTH?.user&&CLOUD.syncState==="synced"&&!CLOUD.choicePending)scheduleAttachmentGarbageCollection(true);else if(!AUTH?.user)collectOrphanAttachments(false).catch(()=>{})},15*60*1000)
+
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target?.closest?.("[data-cat-talk]")){e.preventDefault();catTalk()}});
 </script>
 <script>
 NAMES.library="Библиотека";
