@@ -1330,7 +1330,7 @@ body.ww-calendar-draft-active #ov{background:rgba(0,0,0,.43)}
 html{background:var(--bg)!important;color-scheme:light dark}
 
 /* Real finger-following horizontal swipe track. */
-.ww-swipe-track{position:relative;flex:0 0 auto;overflow:visible;transform-style:preserve-3d;backface-visibility:hidden}
+.ww-swipe-track{position:relative;flex:0 0 auto;overflow:hidden;backface-visibility:hidden}
 .ww-swipe-panel{position:relative;flex-shrink:0;min-width:0;backface-visibility:hidden}
 .ww-swipe-preview{pointer-events:none;user-select:none;-webkit-user-select:none}
 .ww-swipe-preview .we,.ww-swipe-preview .ci,.ww-swipe-preview button{pointer-events:none!important}
@@ -2865,8 +2865,8 @@ button[aria-busy="true"]::before{
   animation:m3eCalTitleSwap 260ms var(--m3-effect-default) both!important;
 }
 @keyframes m3eCalTitleSwap{
-  from{opacity:0;transform:translateY(4px)}
-  to{opacity:1;transform:translateY(0)}
+  from{opacity:0}
+  to{opacity:1}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -3000,11 +3000,7 @@ button[aria-busy="true"]::before{
   font-size:18px!important;
   line-height:1!important;
 }
-#pg-set [data-delblock],
-#pg-set [data-delhabit]{
-  background:var(--errc)!important;
-  color:var(--onerrc)!important;
-}
+/* unified in v14 block below */
 
 /* Task 7: Smart user-select rules (protect chrome, preserve selectable content) */
 .rail,.ni,.btn,.bt,.bt2,.ib,.fab,.mobile-fab,.mobile-quick-option,.chip,.seg,.card h2,.cn,.wk-h,.sg > h4,.locale-switch,button,[role="tab"]{
@@ -3051,18 +3047,13 @@ input,textarea,[contenteditable="true"],.t,.nm,.dr > div,.ev .ttl,.oc-title,p,sm
   transform:scale(1.14)!important;
 }
 
-/* Unified 38x38 circular flat tonal icon buttons across ALL 3 Settings sections (Blocks, Shelves, Habits) */
-#pg-set .block-admin-row button[data-editblock],
-#pg-set .block-admin-row button[data-delblock],
-#pg-set .library-shelf-admin-row button,
-#pg-set .shelf-admin-row button,
-#pg-set .habit-admin-row button,
-#pg-set button[data-library-shelf-edit],
-#pg-set button[data-library-shelf-delete],
+/* Unified 38x38 borderless flat tonal icon buttons across ALL 3 Settings sections (Habits, My blocks, My shelves) — My blocks reference, red trash icon */
 #pg-set button[data-edit-habit],
-#pg-set button[data-del-habit],
-#pg-set button[data-edith],
-#pg-set button[data-delh],
+#pg-set button[data-deletehabit],
+#pg-set button[data-editblock],
+#pg-set button[data-delblock],
+#pg-set button[data-edit-library-shelf],
+#pg-set button[data-del-library-shelf],
 #pg-set .ib{
   width:38px!important;
   height:38px!important;
@@ -3073,24 +3064,27 @@ input,textarea,[contenteditable="true"],.t,.nm,.dr > div,.ev .ttl,.oc-title,p,sm
   place-items:center!important;
   border-radius:50%!important;
   border:0!important;
+  box-shadow:none!important;
   background:var(--s2)!important;
   color:var(--tx)!important;
   flex:none!important;
 }
+#pg-set button[data-deletehabit],
 #pg-set button[data-delblock],
-#pg-set button[data-library-shelf-delete],
-#pg-set button[data-del-habit],
-#pg-set button[data-delh]{
-  background:var(--errc)!important;
-  color:var(--onerrc)!important;
+#pg-set button[data-del-library-shelf]{
+  background:var(--s2)!important;
+  color:var(--err)!important;
 }
-#pg-set .ib .i,
-#pg-set button[data-library-shelf-edit] .i,
-#pg-set button[data-library-shelf-delete] .i,
 #pg-set button[data-edit-habit] .i,
-#pg-set button[data-del-habit] .i{
+#pg-set button[data-deletehabit] .i,
+#pg-set button[data-editblock] .i,
+#pg-set button[data-delblock] .i,
+#pg-set button[data-edit-library-shelf] .i,
+#pg-set button[data-del-library-shelf] .i,
+#pg-set .ib .i{
   font-size:18px!important;
   line-height:1!important;
+  color:inherit!important;
 }
 
 /* Ensure showT / showE / all modal icon+label pills look crisp */
@@ -5278,7 +5272,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 </script>
 <script src="./ai-mode.js?rev=7" integrity="sha256-2i9sc/C7fE3uO7rq2wNTGu+0JBhJUTakwDpQxuQHw6c=" crossorigin="anonymous"></script>
 <script src="./ics-import.js?rev=6" integrity="sha256-vKG84kzC8c6eRTVEwhvK2lfGotwfo7dGs/BpF5hfjmI=" crossorigin="anonymous"></script>
-<script src="./calendar-mobile-polish.js?rev=4.0.37" integrity="sha256-UXL+QxIWIj2mOi+LmAFy3znhcfR6U9aARlPMEE8ffpI=" crossorigin="anonymous"></script>
+<script src="./calendar-mobile-polish.js?rev=4.0.38" integrity="sha256-oN7A+Al4U15RHqkSj759O6z08ltCiNEtWwH+rzt2ISo=" crossorigin="anonymous"></script>
 <script src="./calendar-week-number.js?rev=5" integrity="sha256-2NYLbDqwNIDmmcHbjzJlazZjDeT7R0askqF8lrPS+HA=" crossorigin="anonymous"></script>
 </body>
 </html>

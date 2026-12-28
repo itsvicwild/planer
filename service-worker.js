@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "wild-workspace-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v5.3.30";
+const CACHE_NAME = CACHE_PREFIX + "v5.3.32";
 const scopeUrl = self.registration.scope;
 const asset = (path) => new URL(path, scopeUrl).href;
 const CORE_ASSETS = [
@@ -8,7 +8,7 @@ const CORE_ASSETS = [
   asset("./ai-mode.js?rev=7"),
   asset("./ics-import.js?rev=6"),
   asset("./additive-json-import.js?rev=2"),
-  asset("./calendar-mobile-polish.js?rev=4.0.37"),
+  asset("./calendar-mobile-polish.js?rev=4.0.38"),
   asset("./calendar-week-number.js?rev=5"),
   asset("./manifest.webmanifest"),
   asset("./icons/icon.svg"),

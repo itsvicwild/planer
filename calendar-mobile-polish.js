@@ -201,17 +201,19 @@
     // Keep a definite height while the live page is inside the swipe track.
     // Otherwise the added flex layer can let .wcard expand and clamp scrollTop.
     const rootCss=s.kind==="cal"?getComputedStyle(s.root):null;
-    const stageHeight=rootCss?Math.max(1,s.root.clientHeight-(parseFloat(rootCss.paddingTop)||0)-(parseFloat(rootCss.paddingBottom)||0)):0;
+    const headerEl=s.kind==="cal"?s.root.querySelector(".cn"):null;
+    const headerCss=headerEl?getComputedStyle(headerEl):null;
+    const headerFootprint=headerEl?headerEl.getBoundingClientRect().height+(parseFloat(headerCss.marginTop)||0)+(parseFloat(headerCss.marginBottom)||0):0;
+    const stageHeight=rootCss?Math.max(1,Math.round(s.root.clientHeight-(parseFloat(rootCss.paddingTop)||0)-(parseFloat(rootCss.paddingBottom)||0)-headerFootprint)):0;
     const result=previewMarkup(s.root,s.kind,step);if(!result.can)return false;
     const width=Math.max(1,s.root.getBoundingClientRect().width),track=document.createElement("div");
-    track.className="ww-swipe-track";track.style.width=(width*2)+"px";if(s.kind==="cal")track.style.height=stageHeight+"px";
+    track.className="ww-swipe-track";track.style.width=(width*2)+"px";if(s.kind==="cal"){track.style.height=stageHeight+"px";track.style.maxHeight=stageHeight+"px";track.style.flex="0 0 "+stageHeight+"px";}
     track.style.transform="translate3d("+(step>0?0:-width)+"px,0,0)";track.style.transition="none";
     const current=document.createElement("div"),preview=document.createElement("div");
     current.className="ww-swipe-panel ww-swipe-current";
     preview.className="ww-swipe-panel ww-swipe-preview";preview.innerHTML=result.html;
     s.saved={overflow:s.root.style.overflow,position:s.root.style.position,touchAction:s.root.style.touchAction,minHeight:s.root.style.minHeight};
-    s.root.style.overflow="hidden";s.root.style.position="relative";s.root.style.touchAction="pan-y";s.root.style.minHeight="1px";
-    const headerEl=s.kind==="cal"?s.root.querySelector(".cn"):null;
+    s.root.style.overflow="hidden";s.root.style.position="relative";s.root.style.touchAction="pan-y";s.root.style.minHeight="0";
     if(headerEl){
       s.headerEl=headerEl;
       const previewHeader=preview.querySelector(".cn");
