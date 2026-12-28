@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.45 "Roboto Fl
 .app{display:grid;grid-template-columns:96px 1fr;min-height:100vh}
 .rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0;background:var(--bg)}
 .fab{width:56px;height:56px;border:0;border-radius:18px;background:var(--pc);color:var(--onpc);cursor:pointer;margin-bottom:18px;display:grid;place-items:center}
-.fab:hover{filter:brightness(1.15)}
+/* .fab:hover moved to M3 Expressive Phase 1 state-layer block */
 .logo{width:56px;height:56px;border-radius:18px;background:var(--pc);color:var(--onpc);margin-bottom:18px;display:grid;place-items:center}
 .ni{width:80px;border:0;background:none;color:var(--tx2);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;margin-bottom:10px;font:500 12px "Roboto Flex",sans-serif}
 .ni .pill{width:68px;height:36px;border-radius:18px;display:grid;place-items:center;transition:background .2s}
@@ -2059,7 +2059,417 @@ html[data-festival="halloween"] .settings-accent-row,html[data-festival="christm
     overscroll-behavior:contain
   }
 }
-.event-timezone-field{flex:none;margin:0;opacity:.78}.event-timezone-field select{display:block;width:84px;max-width:84px;box-sizing:border-box;min-height:28px;padding:4px 5px;border:1px solid var(--ol);border-radius:8px;background:var(--s2);color:var(--tx2);font:500 10.5px "Roboto Flex",sans-serif}.event-view-badges{display:flex;align-items:center;gap:7px;min-height:28px}.event-zone-badge{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:3px 7px;box-sizing:border-box;border:1px solid var(--ol);border-radius:8px;background:var(--s2);color:var(--tx2);font:500 10.5px/1 "Roboto Flex",sans-serif;white-space:nowrap}</style>
+.event-timezone-field{flex:none;margin:0;opacity:.78}.event-timezone-field select{display:block;width:84px;max-width:84px;box-sizing:border-box;min-height:28px;padding:4px 5px;border:1px solid var(--ol);border-radius:8px;background:var(--s2);color:var(--tx2);font:500 10.5px "Roboto Flex",sans-serif}.event-view-badges{display:flex;align-items:center;gap:7px;min-height:28px}.event-zone-badge{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:3px 7px;box-sizing:border-box;border:1px solid var(--ol);border-radius:8px;background:var(--s2);color:var(--tx2);font:500 10.5px/1 "Roboto Flex",sans-serif;white-space:nowrap}
+/* === Material 3 Expressive — Phase 1: Design Tokens, Shape Scale, Motion Physics & State Layers === */
+:root{
+  /* Extended M3 Expressive Shape Scale (existing --r:24px preserved) */
+  --m3-r-none:0px;
+  --m3-r-xs:4px;
+  --m3-r-s:8px;
+  --m3-r-m:12px;
+  --m3-r-l:16px;
+  --m3-r-l-inc:20px;
+  --m3-r-xl:28px;
+  --m3-r-xl-inc:32px;
+  --m3-r-2xl:48px;
+  --m3-r-full:9999px;
+
+  /* Harmonized M3 Surface Hierarchy (mapped to existing --bg / --s1..--s4) */
+  --m3-surface-dim:color-mix(in srgb,var(--bg) 92%,#000);
+  --m3-surface:var(--bg);
+  --m3-surface-bright:color-mix(in srgb,var(--s4) 88%,var(--tx));
+  --m3-surface-container-lowest:#0a0f0c;
+  --m3-surface-container-low:var(--s1);
+  --m3-surface-container:var(--s2);
+  --m3-surface-container-high:var(--s3);
+  --m3-surface-container-highest:var(--s4);
+
+  /* Missing M3 Color Roles (Secondary & Tertiary harmonized with mint/dark base) */
+  --sec:#b2ccc0;
+  --onsec:#1e352c;
+  --secc:#354c42;
+  --onsecc:#cee8db;
+  --tert:#a7cce0;
+  --ontert:#0b3446;
+  --tertc:#264b5d;
+  --ontertc:#c3e8fc;
+
+  /* State-layer opacities */
+  --m3-state-hover:.08;
+  --m3-state-focus:.12;
+  --m3-state-press:.12;
+  --m3-state-drag:.16;
+
+  /* Unified M3 Expressive Motion Tokens: Spatial (overshoot allowed) & Effect (no overshoot) */
+  --m3-spring-spatial-fast:cubic-bezier(.34,1.36,.64,1);
+  --m3-spring-spatial-default:cubic-bezier(.28,1.22,.48,1);
+  --m3-spring-spatial-slow:cubic-bezier(.22,1.12,.36,1);
+  --m3-spring-effect-fast:cubic-bezier(.31,.94,.34,1);
+  --m3-spring-effect-default:cubic-bezier(.2,.8,.2,1);
+  --m3-spring-effect-slow:cubic-bezier(.16,.76,.2,1);
+
+  --m3-dur-spatial-fast:320ms;
+  --m3-dur-spatial-default:460ms;
+  --m3-dur-spatial-slow:600ms;
+  --m3-dur-effect-fast:150ms;
+  --m3-dur-effect-default:220ms;
+  --m3-dur-effect-slow:300ms;
+
+  /* Emphasized Typography Scale (Roboto Flex variable axes) */
+  --m3-type-display-emp:620 clamp(28px,5vw,38px)/1.12 "Roboto Flex",Roboto,system-ui,sans-serif;
+  --m3-type-headline-emp:600 24px/1.2 "Roboto Flex",Roboto,system-ui,sans-serif;
+  --m3-type-title-emp:580 18px/1.28 "Roboto Flex",Roboto,system-ui,sans-serif;
+  --m3-type-label-emp:600 13px/1.2 "Roboto Flex",Roboto,system-ui,sans-serif;
+  --m3-track-emp:-.02em;
+}
+@supports (transition-timing-function: linear(0, 1)){
+  :root{
+    /* Native CSS spring() curves for Expressive Spatial motion */
+    --m3-spring-spatial-fast:linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+    --m3-spring-spatial-default:linear(0,0.006,0.025 2.8%,0.101 6.1%,0.539 18.9%,0.721 25.3%,0.849 31.5%,0.937 38.1%,0.968 41.8%,0.991 45.7%,1.006 50.1%,1.015 55%,1.017 63.9%,1.001 85.9%,1);
+    --m3-spring-spatial-slow:linear(0,0.004,0.016 3%,0.064 6.2%,0.387 19.2%,0.619 28.5%,0.775 37%,0.879 45.5%,0.941 54.3%,0.977 63.6%,0.995 73.8%,1.003 85.3%,1);
+  }
+}
+
+/* Tactile state-layer overlay on .fab (replaces flat filter:brightness) */
+.fab{
+  position:relative;
+  overflow:hidden;
+  transition:transform var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),border-radius var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),box-shadow var(--m3-dur-effect-fast) var(--m3-spring-effect-fast);
+}
+.fab::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:currentColor;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity var(--m3-dur-effect-fast) var(--m3-spring-effect-fast);
+}
+.fab:hover::after{opacity:var(--m3-state-hover)}
+.fab:focus-visible::after{opacity:var(--m3-state-focus)}
+.fab:active::after{opacity:var(--m3-state-press)}
+.fab:active{transform:scale(.95);border-radius:var(--m3-r-m)}
+
+/* Emphasized heading feel using existing Roboto Flex variable font */
+.top h1{font-weight:580;letter-spacing:var(--m3-track-emp)}
+
+/* Respect reduced motion across new Phase 1 transitions */
+@media (prefers-reduced-motion:reduce){
+  .fab,.fab::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .fab:active{transform:none}
+}
+
+/* === Material 3 Expressive — Phase 2: Navigation, FAB Menu, Connected Button Groups, Split Action & Floating Toolbar === */
+
+/* 1. Navigation (.rail / .ni / .pill) — spring active indicator + state layers */
+.ni{
+  position:relative;
+  transition:color var(--m3-dur-effect-fast) var(--m3-spring-effect-fast),transform var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast);
+}
+.ni .pill{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--m3-r-full);
+  transition:background-color var(--m3-dur-effect-default) var(--m3-spring-effect-default),color var(--m3-dur-effect-fast) var(--m3-spring-effect-fast),border-radius var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),transform var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast);
+}
+.ni .pill::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:currentColor;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity var(--m3-dur-effect-fast) var(--m3-spring-effect-fast);
+}
+.ni:hover .pill::after{opacity:var(--m3-state-hover)}
+.ni:focus-visible .pill::after{opacity:var(--m3-state-focus)}
+.ni:active .pill{transform:scale(.9);border-radius:var(--m3-r-m)}
+.ni:active .pill::after{opacity:var(--m3-state-press)}
+.ni.on .pill{
+  background:var(--pc)!important;
+  color:var(--onpc)!important;
+  border-radius:var(--m3-r-full)!important;
+  transform:scaleX(1.04);
+}
+.ni.on .i{
+  font-variation-settings:"FILL" 1,"wght" 500;
+  transition:transform var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),font-variation-settings var(--m3-dur-effect-fast) var(--m3-spring-effect-fast);
+}
+
+/* 2. FAB Menu (#mobileFab + #mobileQuickMenu + .mobile-quick-option) — spring morph & stagger */
+.mobile-fab{
+  border-radius:var(--m3-r-l-inc)!important;
+  transition:transform var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),border-radius var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),background-color var(--m3-dur-effect-default) var(--m3-spring-effect-default),color var(--m3-dur-effect-fast) var(--m3-spring-effect-fast)!important;
+}
+.mobile-fab>span{
+  transition:transform var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast)!important;
+}
+.mobile-fab:active{transform:scale(.92)!important;border-radius:var(--m3-r-m)!important}
+.mobile-fab.is-open{
+  border-radius:var(--m3-r-full)!important;
+  background:var(--secc)!important;
+  color:var(--onsecc)!important;
+  transform:rotate(0deg)!important;
+}
+.mobile-fab.is-open>span{transform:rotate(135deg) translateY(0)!important}
+
+.mobile-quick-backdrop:not([hidden]){
+  animation:m3eScrimIn var(--m3-dur-effect-default) var(--m3-spring-effect-default) both;
+}
+@keyframes m3eScrimIn{from{opacity:0}to{opacity:1}}
+
+.mobile-quick-menu:not([hidden]) .mobile-quick-option{
+  border-radius:var(--m3-r-full)!important;
+  background:var(--m3-surface-container-highest);
+  color:var(--tx);
+  border:1px solid color-mix(in srgb,var(--ol) 55%,transparent);
+  transform-origin:100% 100%;
+  animation:m3eFabItemIn var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast) both;
+  transition:transform var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),border-radius var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),background-color var(--m3-dur-effect-fast) var(--m3-spring-effect-fast);
+}
+.mobile-quick-menu:not([hidden]) .mobile-quick-option:nth-last-child(1){animation-delay:0ms}
+.mobile-quick-menu:not([hidden]) .mobile-quick-option:nth-last-child(2){animation-delay:42ms}
+.mobile-quick-menu:not([hidden]) .mobile-quick-option:nth-last-child(3){animation-delay:84ms}
+.mobile-quick-menu:not([hidden]) .mobile-quick-option:nth-last-child(4){animation-delay:126ms}
+.mobile-quick-menu .mobile-quick-option:active{transform:scale(.94)!important;border-radius:var(--m3-r-m)!important}
+@keyframes m3eFabItemIn{
+  from{opacity:0;transform:translateY(14px) scale(.82)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* 3. Connected Button Groups (.seg) — outer full, inner --m3-r-s, morph on selection & press */
+.seg{
+  display:inline-flex!important;
+  gap:2px!important;
+  padding:3px!important;
+  border:1px solid color-mix(in srgb,var(--ol) 65%,transparent)!important;
+  border-radius:var(--m3-r-full)!important;
+  background:var(--m3-surface-container-low)!important;
+  overflow:visible!important;
+}
+.seg button{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--m3-r-s)!important;
+  transition:background-color var(--m3-dur-effect-default) var(--m3-spring-effect-default),color var(--m3-dur-effect-fast) var(--m3-spring-effect-fast),border-radius var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),transform var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast)!important;
+}
+.seg button:first-child{border-start-start-radius:var(--m3-r-full)!important;border-end-start-radius:var(--m3-r-full)!important}
+.seg button:last-child{border-start-end-radius:var(--m3-r-full)!important;border-end-end-radius:var(--m3-r-full)!important}
+.seg button:active{transform:scale(.95);border-radius:var(--m3-r-m)!important}
+.seg button.on{
+  background:var(--pc)!important;
+  color:var(--onpc)!important;
+  border-radius:var(--m3-r-full)!important;
+  font-weight:600!important;
+}
+
+/* 4. Split Action & Expressive Top Floating Toolbar (.top buttons + Gemini Assist) */
+@media (min-width:721px){
+  #appTop .btn{
+    position:relative;
+    overflow:hidden;
+    border-radius:var(--m3-r-full);
+    transition:transform var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),border-radius var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),background-color var(--m3-dur-effect-fast) var(--m3-spring-effect-fast);
+  }
+  #appTop .btn:active{transform:scale(.95);border-radius:var(--m3-r-m)}
+  #appTop #addT{
+    border-start-end-radius:var(--m3-r-s);
+    border-end-end-radius:var(--m3-r-s);
+    background:var(--p);
+    color:var(--onp);
+    font-weight:600;
+  }
+  #appTop #addE{
+    margin-inline-start:-8px;
+    border-start-start-radius:var(--m3-r-s);
+    border-end-start-radius:var(--m3-r-s);
+    background:var(--secc);
+    color:var(--onsecc);
+  }
+  #appTop #aiModeButton{
+    background:var(--tertc);
+    color:var(--ontertc);
+    border:1px solid color-mix(in srgb,var(--tert) 28%,transparent);
+  }
+  #appTop #aiModeButton .gemini-mark{color:var(--tert)}
+}
+
+/* Desktop Floating Toolbar feel on .home-week-actions */
+.home-week-actions{
+  background:var(--m3-surface-container);
+  padding:4px;
+  border-radius:var(--m3-r-full);
+  border:1px solid color-mix(in srgb,var(--ol) 45%,transparent);
+}
+
+/* Reduced motion guard for all Phase 2 rules */
+@media (prefers-reduced-motion:reduce){
+  .ni,.ni .pill,.ni .pill::after,.ni.on .i,
+  .mobile-fab,.mobile-fab>span,.mobile-quick-backdrop,.mobile-quick-option,
+  .seg button,#appTop .btn{
+    transition-duration:.01ms!important;
+    animation:none!important;
+  }
+  .ni:active .pill,.ni.on .pill,.mobile-fab:active,.mobile-quick-option:active,.seg button:active,#appTop .btn:active{
+    transform:none!important;
+  }
+}
+
+/* === Material 3 Expressive — Phase 3: Cards, Chips, Checkboxes, Sheets, Morphing Loader & Expressive Progress === */
+
+/* 1. Cards, Chips & Habit Checkboxes — tactile state layers & spring shape morphing */
+.card{
+  border-radius:var(--m3-r-xl);
+  background:var(--m3-surface-container-low);
+  transition:border-radius var(--m3-dur-spatial-default) var(--m3-spring-spatial-default),background-color var(--m3-dur-effect-default) var(--m3-spring-effect-default),box-shadow var(--m3-dur-effect-default) var(--m3-spring-effect-default);
+}
+.card.acc{
+  background:color-mix(in srgb,var(--pc) 22%,var(--m3-surface-container));
+  border-color:color-mix(in srgb,var(--p) 28%,transparent);
+}
+
+.chip{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--m3-r-full);
+  transition:border-radius var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),transform var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),background-color var(--m3-dur-effect-fast) var(--m3-spring-effect-fast),color var(--m3-dur-effect-fast) var(--m3-spring-effect-fast);
+}
+.chip::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:currentColor;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity var(--m3-dur-effect-fast) var(--m3-spring-effect-fast);
+}
+.chip:hover::after{opacity:var(--m3-state-hover)}
+.chip:focus-visible::after{opacity:var(--m3-state-focus)}
+.chip:active{transform:scale(.94);border-radius:var(--m3-r-s)}
+.chip:active::after{opacity:var(--m3-state-press)}
+
+.chk{
+  border-radius:var(--m3-r-s);
+  transition:border-radius var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),transform var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),background-color var(--m3-dur-effect-fast) var(--m3-spring-effect-fast),border-color var(--m3-dur-effect-fast) var(--m3-spring-effect-fast);
+}
+.chk:active{transform:scale(.86);border-radius:var(--m3-r-xs)}
+.chk.on,.chk[aria-checked="true"]{
+  border-radius:var(--m3-r-full);
+  animation:m3eCheckMorph var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast) both;
+}
+@keyframes m3eCheckMorph{
+  0%{transform:scale(.84);border-radius:var(--m3-r-xs)}
+  60%{transform:scale(1.1);border-radius:var(--m3-r-m)}
+  100%{transform:scale(1);border-radius:var(--m3-r-full)}
+}
+
+.habit-check-row{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--m3-r-m);
+  transition:border-radius var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),transform var(--m3-dur-spatial-fast) var(--m3-spring-spatial-fast),background-color var(--m3-dur-effect-fast) var(--m3-spring-effect-fast);
+}
+.habit-check-row:active{transform:scale(.98);border-radius:var(--m3-r-l-inc)}
+
+/* 2. Modals & Bottom Sheets (#ov / .md / .entry-sheet) — M3 Expressive spatial spring open */
+.ov.on{
+  animation:m3eOverlayIn var(--m3-dur-effect-default) var(--m3-spring-effect-default) both!important;
+}
+@keyframes m3eOverlayIn{
+  from{opacity:0;backdrop-filter:blur(0)}
+  to{opacity:1;backdrop-filter:blur(4px)}
+}
+.ov.on .md{
+  border-radius:var(--m3-r-xl)!important;
+  animation:m3eModalIn var(--m3-dur-spatial-default) var(--m3-spring-spatial-default) both!important;
+}
+@keyframes m3eModalIn{
+  from{opacity:0;transform:translateY(18px) scale(.94)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media (max-width:720px){
+  .ov.entry-sheet.on .md{
+    border-radius:var(--m3-r-xl) var(--m3-r-xl) 0 0!important;
+    animation:m3eSheetUp var(--m3-dur-spatial-default) var(--m3-spring-spatial-default) both!important;
+  }
+  @keyframes m3eSheetUp{
+    from{opacity:.85;transform:translateY(44px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+
+/* 3. Expressive Shape-Morphing Loading Indicator (for [aria-busy="true"] Gemini / Cloud / Sync actions) */
+[aria-busy="true"]{
+  position:relative;
+  pointer-events:none;
+}
+[aria-busy="true"] .i{
+  display:inline-grid!important;
+  place-items:center;
+  color:currentColor;
+  animation:m3eLoaderSpin 1.8s linear infinite!important;
+}
+[aria-busy="true"]::after{
+  content:"";
+  display:inline-block;
+  width:14px;
+  height:14px;
+  margin-inline-start:6px;
+  vertical-align:-2px;
+  background:currentColor;
+  opacity:.85;
+  animation:m3eShapeMorph 1.35s var(--m3-spring-spatial-default) infinite;
+}
+@keyframes m3eLoaderSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes m3eShapeMorph{
+  0%{border-radius:var(--m3-r-full);transform:rotate(0deg) scale(1)}
+  25%{border-radius:30% 70% 70% 30% / 30% 30% 70% 70%;transform:rotate(90deg) scale(.86)}
+  50%{border-radius:var(--m3-r-xs);transform:rotate(180deg) scale(1.04)}
+  75%{border-radius:70% 30% 30% 70% / 60% 40% 60% 40%;transform:rotate(270deg) scale(.88)}
+  100%{border-radius:var(--m3-r-full);transform:rotate(360deg) scale(1)}
+}
+
+/* 4. Expressive / Wavy Progress Feel on .bars / .bar */
+.bars .bar{
+  border-radius:var(--m3-r-full);
+  overflow:hidden;
+  transition:width var(--m3-dur-spatial-slow) var(--m3-spring-spatial-slow),background-color var(--m3-dur-effect-default) var(--m3-spring-effect-default);
+}
+.bars .bar::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    -55deg,
+    transparent 0 8px,
+    rgba(255,255,255,.10) 8px 14px
+  );
+  background-size:28px 100%;
+  opacity:.5;
+  pointer-events:none;
+  animation:m3eWaveShift 2.6s linear infinite;
+}
+@keyframes m3eWaveShift{
+  from{background-position:0 0}
+  to{background-position:28px 0}
+}
+
+/* Strict reduced-motion guard for all Phase 3 rules */
+@media (prefers-reduced-motion:reduce){
+  .card,.chip,.chip::after,.chk,.habit-check-row,.ov.on,.ov.on .md,
+  [aria-busy="true"] .i,[aria-busy="true"]::after,.bars .bar,.bars .bar::after{
+    transition-duration:.01ms!important;
+    animation:none!important;
+  }
+  .chip:active,.chk:active,.habit-check-row:active{
+    transform:none!important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="christmas-atmosphere-overlay" aria-hidden="true">
